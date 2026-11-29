@@ -1118,7 +1118,7 @@
             const x0 = m.x0 || m.W * 0.092, want = new RegExp(`^\\s*(0?${it.q}\\.?)(\\s|$)`);
             for (const t of tc.items) {
               const s = t.str || "", mt = s.match(want), x = t.transform[4], base = top - t.transform[5], size = Math.hypot(t.transform[2], t.transform[3]) || t.height || 11;
-              if (mt && x < x0 + 30 && base > band[1] && base < band[1] + 60) {
+              if (mt && x < x0 + 60 && base > band[1] && base < band[1] + 60) {
                 /* a run like "5. The curve…": cover just the number */
                 const w = s.trim().length > mt[1].length ? (t.width || 0) * (mt[0].trimEnd().length / s.length) : (t.width || size * 0.6 * mt[1].length);
                 return { x0: x - 1.5, x1: x + (w || size * 0.55 * mt[1].length) + 1, y0: base - size * 0.85, y1: base + size * 0.3 };
@@ -1127,6 +1127,79 @@
             return null;
           });
         } catch (e) { return null; }
+      };
+
+      /* the paper's own furniture inside a band, to cover: the grey rules down the sides of the writing area, and the
+         line under a question's total. Found on the rendered page: a thin line running down most of the band within
+         24 pt of either side, or one running across most of it at its foot (only under the question's last band) */
+      const furniture = async (it, m, pn, x0, x1, t, b, last, findNum) => {
+        try {
+          return await window.Viewer.withDoc(it.src, async doc => {
+            const S = 2, page = await doc.getPage(pn), vp = page.getViewport({ scale: S });
+            const cx = m.cx || 0, cy = m.cy || 0;
+            const c0 = Math.max(0, Math.floor((x0 - cx) * S)), c1 = Math.min(Math.ceil(vp.width), Math.ceil((x1 - cx) * S));
+            const r0 = Math.max(0, Math.floor((t - cy) * S)), r1 = Math.min(Math.ceil(vp.height), Math.ceil((b - cy) * S));
+            const W = c1 - c0, H = r1 - r0; if (W < 20 || H < 20) return [];
+            const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+            const g = cv.getContext("2d", { willReadFrequently: true });
+            g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+            await page.render({ canvasContext: g, viewport: vp, transform: [1, 0, 0, 1, -c0, -r0] }).promise;
+            const px = g.getImageData(0, 0, W, H).data, inked = (x, y) => { const i = (y * W + x) * 4; return px[i] + px[i + 1] + px[i + 2] < 600; };
+            const rects = [], pt = v => v / S, edge = Math.min(W, 24 * S);
+            /* sides: columns inked down 75% of the band (short bands too: a total line with the rule beside it), in runs at most 4 pt wide */
+            if (H > 12 * S) {
+              const col = x => { let n = 0; for (let y = 0; y < H; y++) if (inked(x, y)) n++; return n; };
+              const runs = (from, to) => { let start = -1; for (let x = from; x <= to; x++) {
+                const on = x < to && col(x) > 0.75 * H;
+                if (on && start < 0) start = x;
+                if (!on && start >= 0) { if (x - start <= 4 * S) {
+                  /* the rule, closely (answer lines can start just beside it), and wider at its ends, where it hooks round */
+                  const l = x0 + pt(start), r = x0 + pt(x);
+                  rects.push({ x0: l - 2, x1: r + 2, y0: t - 1, y1: b + 1 }, { x0: l - 7, x1: r + 7, y0: t - 1, y1: t + 6 }, { x0: l - 7, x1: r + 7, y0: b - 6, y1: b + 1 });
+                } start = -1; }
+              } };
+              runs(0, edge); runs(W - edge, W);
+            }
+            /* foot: a row inked across 70% of the width, in the last 16 pt, at most 3 pt thick */
+            if (last) {
+              const row = y => { let n = 0; for (let x = 0; x < W; x++) if (inked(x, y)) n++; return n; };
+              let start = -1;
+              for (let y = Math.max(0, H - 16 * S); y <= H; y++) {
+                const on = y < H && row(y) > 0.7 * W;
+                if (on && start < 0) start = y;
+                if (!on && start >= 0) { if (y - start <= 3 * S) {
+                  /* the line and anything under it, starting just above it (a total can sit 1.5 pt over it); wider at its two
+                     ends, where it meets the side rules' hooks */
+                  const top = t + pt(start);
+                  rects.push({ x0: x0 - 1, x1: x1 + 1, y0: top - 0.6, y1: b + 1 }, { x0: x0 - 1, x1: x0 + 10, y0: top - 3, y1: b + 1 }, { x0: x1 - 10, x1: x1 + 1, y0: top - 3, y1: b + 1 });
+                } start = -1; }
+              }
+            }
+            /* a scanned paper has no text to find the question's number in: on its first line, a short run of ink near
+               the left with a clear gap after it is the number (the question's text starts further in) */
+            if (findNum) {
+              const sides = rects.filter(r => r.y1 - r.y0 > (b - t) * 0.5).map(r => [Math.floor((r.x0 - x0) * S), Math.ceil((r.x1 - x0) * S)]);
+              const free = x => !sides.some(([a, z]) => x >= a && x <= z);
+              const lim = Math.min(W, 80 * S), rowInk = y => { for (let x = 0; x < lim; x++) if (free(x) && inked(x, y)) return true; return false; };
+              let ya = -1, yb = -1;
+              for (let y = 0; y < Math.min(H, 40 * S); y++) { if (rowInk(y)) { if (ya < 0) ya = y; yb = y; } else if (ya >= 0) break; }
+              if (ya >= 0 && yb - ya < 20 * S) {
+                const cols = []; for (let x = 0; x < W; x++) { let on = false; for (let y = ya; y <= yb && !on; y++) on = free(x) && inked(x, y); cols.push(on); }
+                const runs = []; let st = -1, gapAt = -1;
+                for (let x = 0; x <= W; x++) {
+                  const on = x < W && cols[x];
+                  if (on) { if (st < 0) st = x; gapAt = -1; }
+                  else if (st >= 0) { if (gapAt < 0) gapAt = x; if (x - gapAt >= 3 * S || x === W) { runs.push([st, gapAt]); st = -1; gapAt = -1; } }
+                }
+                const [n, next] = runs;
+                if (n && n[0] < 45 * S && n[1] - n[0] < 22 * S && (!next || next[0] - n[1] >= 6 * S))
+                  rects.push({ x0: x0 + pt(n[0]) - 1.5, x1: x0 + pt(n[1]) + 1.5, y0: t + pt(ya) - 1.5, y1: t + pt(yb) + 1.5 });
+              }
+            }
+            cv.width = cv.height = 0;
+            return rects;
+          });
+        } catch (e) { return []; }
       };
 
       /* page layout */
@@ -1143,7 +1216,7 @@
       };
       /* draw a band of a source page at the cursor, scaled to the column, starting a new page when it doesn't fit */
       /* x0, x1, t, b are measured on the page as it is seen (some mark scheme pages are stored on their side, /Rotate) */
-      const drawBand = async (srcDoc, pn, x0, x1, t, b, cover) => {
+      const drawBand = async (srcDoc, pn, x0, x1, t, b, covers) => {
         const sp = srcDoc.getPage(pn - 1), mb = sp.getMediaBox(), rot = ((sp.getRotation().angle % 360) + 360) % 360;
         const box = rot === 90 ? { left: mb.x + t, right: mb.x + b, bottom: mb.y + x0, top: mb.y + x1 }
           : rot === 270 ? { left: mb.x + mb.width - b, right: mb.x + mb.width - t, bottom: mb.y + mb.height - x1, top: mb.y + mb.height - x0 }
@@ -1152,12 +1225,17 @@
         const ep = await out.embedPage(sp, box);
         let sc = Math.min(1, COLW / (x1 - x0)), h = (b - t) * sc;
         if (h > TOP - BOTTOM) { sc *= (TOP - BOTTOM) / h; h = TOP - BOTTOM; }
+        /* a page-high band just under its heading: shrink it to fit there, rather than leave the heading alone on a page */
+        if (page && room() < h && y >= TOP - 30) { sc *= room() / h; h = room(); }
         if (!page || room() < h) newPage();
         const left = M, by = y - h, w = (x1 - x0) * sc;
         const at = rot === 90 ? { x: left, y: by + h, rotate: degrees(-90) } : rot === 270 ? { x: left + w, y: by, rotate: degrees(90) }
           : rot === 180 ? { x: left + w, y: by + h, rotate: degrees(180) } : { x: left, y: by };
         page.drawPage(ep, { ...at, xScale: sc, yScale: sc });
-        if (cover) page.drawRectangle({ x: left + (cover.x0 - x0) * sc, y: by + (b - cover.y1) * sc, width: (cover.x1 - cover.x0) * sc, height: (cover.y1 - cover.y0) * sc, color: white });
+        for (const cv of covers || []) {
+          const cx0 = Math.max(x0 - 1, cv.x0), cx1 = Math.min(x1 + 1, cv.x1), cy0 = Math.max(t - 1, cv.y0), cy1 = Math.min(b + 1, cv.y1);   /* 1 pt past the edge: no hairline left at the seam */
+          if (cx1 > cx0 && cy1 > cy0) page.drawRectangle({ x: left + (cx0 - x0) * sc, y: by + (b - cy1) * sc, width: (cx1 - cx0) * sc, height: (cy1 - cy0) * sc, color: white });
+        }
         y = by - 6;
       };
 
@@ -1193,7 +1271,11 @@
         const x0 = (m.x0 || m.W * 0.092) - 4, x1 = (m.x1 || m.W * 0.905) + 6;
         const num = await numberBox(it, bands[0], m);
         heading(k + 1, ref(it), (bands[0][2] - bands[0][1]) * Math.min(1, COLW / (x1 - x0)));
-        for (const [j, [pn, t, b]] of bands.entries()) await drawBand(doc, pn, x0, x1, t - 3, b + 6, j === 0 ? num : null);
+        for (const [j, [pn, t, b]] of bands.entries()) {
+          const covers = await furniture(it, m, pn, x0, x1, t - 3, b + 6, j === bands.length - 1, j === 0 && !num);
+          if (j === 0 && num) covers.push(num);
+          await drawBand(doc, pn, x0, x1, t - 3, b + 6, covers);
+        }
         y -= 18;
       }
 
