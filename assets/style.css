@@ -1349,3 +1349,8 @@ body.mk-on .page{padding-bottom:300px}
 .ln-q .qb-xspace{border-radius:10px;border:1px solid var(--line);overflow:hidden}
 .ln-q.has-space .ln-workbtn{display:none}
 @media (max-width:640px){.ln-q .qb-inkbar,.ln-q .qb-xtop,.ln-q .qb-xspace,.ln-q .qb-xbot{margin-left:0}}
+/* one-time tip on iPhone and iPad: add the site to the Home Screen so Safari keeps writing saved on the device */
+.ink-tip{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:260;display:flex;align-items:center;gap:14px;width:min(560px,calc(100vw - 24px));padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:13.5px;line-height:1.45}
+.ink-tip p{margin:0}.ink-tip p b:first-child{display:block;margin-bottom:2px;font-size:14px}
+.ink-tip .qb-btn{flex:none}
+@media (max-width:520px){.ink-tip{flex-direction:column;align-items:stretch}}

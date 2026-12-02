@@ -408,8 +408,8 @@
 
   /* ---------- One scrollable PDF ---------- */
   class Pane {
-    constructor(el, { src, title, annotate, startPage, startY, onChange, only }) {
-      Object.assign(this, { el, src, title, annotate, onChange });
+    constructor(el, { src, title, annotate, startPage, startY, onChange, only, work }) {
+      Object.assign(this, { el, src, title, annotate, onChange, work: work || null });
       /* question view: only these page numbers are shown (notes still belong to the real page numbers) */
       this.only = only && only.length ? only : null;
       this.startPage = startPage || 1; this.startY = startY || 0;
@@ -418,8 +418,28 @@
       this.esize = ESIZES.some(([v]) => v === store.get(ESIZE_KEY)) ? store.get(ESIZE_KEY) : 0.024;
       this.sel = null;   /* lasso selection: { i: page, idx: [item indexes] } */
       this.pages = []; this.bytes = null; this.current = 1;
-      this.key = "gsh-ann:" + src;
-      this.ann = (annotate && store.get(this.key)) || {};
+      /* notes: this browser's (inkstore.js, packed in its larger store), under "gsh-ann:<paper>"; on a paper set as
+         work, the work's own copy, also sent to the account (work.sync), started from the account's (work.preset)
+         unless this browser has newer notes still to send; read-only for a teacher looking at a student's */
+      this.key = work?.key || "gsh-ann:" + src;
+      const Store = window.InkStore, unsentKey = "gsh-ann-unsent:" + this.key;
+      this.unsentKey = unsentKey;
+      let unsent = false; try { unsent = !!localStorage.getItem(unsentKey); } catch (e) {}
+      if (work?.readOnly) { this.ann = work.preset || {}; this.annotate = false; }
+      else if (!annotate) this.ann = {};
+      else if (work && !unsent && work.preset !== undefined) { this.ann = work.preset || {}; Store.set(this.key, this.ann); }
+      else {
+        const have = Store.peek(this.key);
+        this.ann = have || {};
+        if (have === undefined) Store.get(this.key).then(got => {
+          if (!got) return;
+          /* written on before the notes arrived (a fraction of a second): keep both */
+          for (const [pg, items] of Object.entries(got)) this.ann[pg] = [...items, ...(this.ann[pg] || [])];
+          this.redrawAll();
+          if (unsent) this.save();
+        });
+        else if (unsent) setTimeout(() => this.save(), 0);
+      }
       this.undo = []; this.redo = [];
       this.matches = []; this.matchIdx = -1;
       this.cancelInk = []; this.pinching = false;
@@ -835,7 +855,13 @@
     flush() {
       clearTimeout(this._t);
       if (!this.dirty || !this.annotate) return;
-      this.dirty = false; this.saved = store.set(this.key, this.ann); this.onChange?.();
+      this.dirty = false;
+      const ann = this.ann, key = this.key, Store = window.InkStore;
+      Store.set(key, ann).then(ok => { this.saved = ok; this.onChange?.(); if (ok && !this.work && this.hasNotes()) Store.deviceOnly(); });
+      if (this.work?.sync) {
+        try { localStorage.setItem(this.unsentKey, "1"); } catch (e) {}
+        Promise.resolve(this.work.sync(this.hasNotes() ? ann : null)).then(ok => { if (ok !== false) try { localStorage.removeItem(this.unsentKey); } catch (e) {} });
+      }
     }
     redrawAll() { this.pages.forEach((p, i) => this.drawInk(p, i)); this.onChange?.(); }
     setDark(on) {
@@ -1254,7 +1280,7 @@
 
   function open(info) {
     close();
-    const { src, title = "Paper", desc = "", ms = "", page = 1, y = 0, msPage = 1, msY = 0, pages = null, msPages = null, wholeLabel = "Whole paper" } = info || {};
+    const { src, title = "Paper", desc = "", ms = "", page = 1, y = 0, msPage = 1, msY = 0, pages = null, msPages = null, wholeLabel = "Whole paper", work = null } = info || {};
     if (!src) return;
     const root = document.createElement("div");
     root.className = "pv-scrim";
@@ -1345,7 +1371,7 @@
       const bm = n && Bookmarks.has(src, p.current), bb = $('[data-do="bookmark"]');
       bb.classList.toggle("on", !!bm); bb.innerHTML = `${svg("bookmark", bm)}<span>${bm ? "Bookmarked" : "Bookmark"}</span>`; bb.disabled = !n;
       $('[data-do="annotate"]').classList.toggle("on", st.annotating);
-      $('[data-do="annotate"]').disabled = !n;
+      $('[data-do="annotate"]').disabled = !n || !p.annotate;
       $(".pv-tools").hidden = !st.annotating;
       root.querySelectorAll("[data-tool]").forEach(b => b.classList.toggle("on", b.dataset.tool === p.tool));
       const sizeFor = p.drawTool === "highlighter" ? "highlighter" : "pen";
@@ -1367,11 +1393,11 @@
       $('[data-do="download"]').disabled = !p.bytes;
       $("[data-zoom]").textContent = Math.round(p.zoom * 100) + "%";
       $("[data-save]").textContent = p.flash ? p.flash : p.sel ? "Drag the box to move it · tap a colour to recolour it" : p.tool === "lasso" ? "Draw a loop round writing to select it"
-        : (!window.GSHPalm.touchScreen ? "" : window.GSHPalm.fingerWrite ? "Finger writes · " : "Stylus writes, finger scrolls · ") + (!p.hasNotes() ? "Notes save in this browser" : p.saved === false ? "Couldn't save notes" : "Saved");
+        : (!window.GSHPalm.touchScreen ? "" : window.GSHPalm.fingerWrite ? "Finger writes · " : "Stylus writes, finger scrolls · ") + (!p.annotate ? "Read only" : !p.hasNotes() ? (p.work ? "Notes save to your account" : "Notes save in this browser") : p.saved === false ? "Couldn't save notes" : "Saved");
       const q = $("#pv-find-input").value.trim();
       $("[data-count]").textContent = !q ? "" : p.matches.length ? `${p.matchIdx + 1} of ${p.matches.length}` : "No matches";
     };
-    st.main = new Pane($(".vw-pane.main"), { src, title, annotate: true, startPage: page, startY: y, onChange: sync, only: pages });
+    st.main = new Pane($(".vw-pane.main"), { src, title, annotate: true, startPage: page, startY: y, onChange: sync, only: pages, work });
     applyDark(siteDark());
     sync();
 

@@ -18,7 +18,7 @@ const K = (...p) => p.join("/");
    a new one, and each page names the site's version (gsh-version), which the site compares with /version.json to
    load afresh after an update. So run this after ANY change to assets/*.js or style.css, not just data. */
 const crypto = require("crypto");
-const ASSETS = ["data.js", "viewer.js", "cardink.js", "account.js", "app.js", "style.css"];
+const ASSETS = ["data.js", "inkstore.js", "viewer.js", "cardink.js", "account.js", "app.js", "style.css"];
 const hashOf = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets", f))).digest("hex").slice(0, 10);
 const VER = Object.fromEntries(ASSETS.map(f => [f, hashOf(f)]));
 const SITE_VERSION = crypto.createHash("sha256").update(JSON.stringify(VER)).digest("hex").slice(0, 10);

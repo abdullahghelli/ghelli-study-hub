@@ -209,7 +209,7 @@
       <div class="qb-dlg-btns"><button type="button" class="qb-btn" data-x>Close</button>${isDone ? `<button type="button" class="qb-btn" data-aw-undo>Not done after all</button>` : ""}<button type="submit" class="qb-btn primary">${isDone ? "Save marks" : "Mark as done"}</button></div></form>`,
       async (e, close) => {
         const o = e.target.closest("[data-aw-open]");
-        if (o) { close(); if (o.dataset.awOpen === "ms") window.Viewer?.open({ src: p.ms, title: `${p.name} mark scheme`, desc: p.desc }); else window.Viewer?.open({ src: p.src, title: p.name, desc: p.desc, ms: p.ms }); return; }
+        if (o) { close(); if (o.dataset.awOpen === "ms") window.Viewer?.open({ src: p.ms, title: `${p.name} mark scheme`, desc: p.desc }); else openWorkPaper(a, p); return; }
         if (e.target.closest("[data-aw-undo]")) { try { await api(`assignments/${a.id}/done`, "PUT", { undo: true }); close(); mountMyWork(); } catch (err) { G.toast(err.message); } }
       });
     d.querySelector("form").onsubmit = async e => {
@@ -219,21 +219,10 @@
     };
   }
 
-  /* ---------- Writing on papers of set work: saved to the account (gzip-packed) so the teacher can see it ---------- */
+  /* ---------- Writing on set work: saved to the account (packed by inkstore.js) so the teacher can see it ---------- */
   const hasInk = ann => Object.values(ann || {}).some(a => a && a.length);
-  const b64 = buf => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
-  async function pack(ann) {
-    if (!hasInk(ann)) return "";
-    const j = JSON.stringify(ann);
-    if (!window.CompressionStream) return "js:" + j;
-    return "gz:" + b64(await new Response(new Blob([j]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
-  }
-  async function unpack(d) {
-    if (!d) return null;
-    if (d.startsWith("js:")) return JSON.parse(d.slice(3));
-    const bytes = Uint8Array.from(atob(d.slice(3)), c => c.charCodeAt(0));
-    return JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-  }
+  const pack = ann => hasInk(ann) ? window.InkStore.pack(ann) : Promise.resolve("");
+  const unpack = d => window.InkStore.unpack(d);
   /* writing on question cards of set work ("q:<question id>"), the student's own or one student's for the teacher */
   A.loadCardInks = async (workId, studentId) => {
     const j = await api(`assignments/${workId}/ink?all=1${studentId ? "&student=" + +studentId : ""}`), out = {};
@@ -250,6 +239,25 @@
       if (!inkFailed.has(k)) G.toast("Couldn't save your writing to your account yet (" + e.message + "). It's kept on this device and will be sent again automatically.");
       inkFailed.add(k); return false;
     }
+  };
+  /* writing on a set paper itself ("p:<paper>"): the student's own, or one student's for the teacher */
+  A.loadPaperInk = async (workId, src, studentId) => {
+    const j = await api(`assignments/${workId}/ink?src=${encodeURIComponent("p:" + src)}${studentId ? "&student=" + +studentId : ""}`);
+    return j.data ? await unpack(j.data) : null;
+  };
+  A.savePaperInk = async (workId, src, ann) => {
+    const k = workId + ":p";
+    try { await api(`assignments/${workId}/ink`, "PUT", { src: "p:" + src, data: ann ? await pack(ann) : "" }); inkFailed.delete(k); return true; }
+    catch (e) {
+      if (!inkFailed.has(k)) G.toast("Couldn't save your writing to your account yet (" + e.message + "). It's kept on this device and will be sent next time you open the paper.");
+      inkFailed.add(k); return false;
+    }
+  };
+  /* a set paper, opened with the work's own notes (sent to the account as they're written) */
+  const openWorkPaper = async (a, p) => {
+    let preset; try { preset = await A.loadPaperInk(a.id, p.src); } catch (e) { preset = undefined; }   /* offline: this device's copy */
+    window.Viewer?.open({ src: p.src, title: p.name, desc: p.desc, ms: p.ms,
+      work: { key: `gsh-ann:work:${a.id}:${p.src}`, preset, sync: ann => A.savePaperInk(a.id, p.src, ann) } });
   };
   A.loadReview = async (id, sid) => {
     const j = await api("assignments/" + +id), s = j.students.find(x => x.id === +sid);
@@ -347,7 +355,8 @@
       const isDone = w.status === "done", n = a.kind === "qs" ? a.payload.items.length : 0;
       const state = a.kind === "paper" ? (isDone ? `Done${w.score != null ? ` · ${w.score}${w.total ? "/" + w.total : ""} marks` : ""}` : "Not done yet")
         : isDone ? `Done · ${w.got} of ${n} got it${w.part ? `, ${w.part} partly` : ""}` : w.marked ? `${w.marked} of ${n} marked` : "Not started";
-      const go = a.kind === "qs" && (w.marked || w.inked) ? `<a class="qb-btn aw-ink" href="${workHref(a)}&s=${s.id}">Go through${w.inked ? " their work" : ""}</a>` : "";
+      const go = a.kind === "qs" && (w.marked || w.inked) ? `<a class="qb-btn aw-ink" href="${workHref(a)}&s=${s.id}">Go through${w.inked ? " their work" : ""}</a>`
+        : a.kind === "paper" && w.inked ? `<button type="button" class="qb-btn aw-ink" data-aw-seeink="${a.id}:${s.id}">See their writing</button>` : "";
       return `<li class="aw-row aw-t ${isDone ? "done" : ""}" data-aw-a="${a.id}" data-aw-sid="${s.id}">
         <span class="aw-main"><b>${G.esc(a.title)}</b><small>${G.esc(what(a))}</small><small class="aw-state">${dueTag(a, isDone)}${G.esc(state)}</small></span>
         ${go}<button type="button" class="qb-btn aw-more" data-aw-more aria-expanded="false" aria-label="More for ${G.esc(a.title)}">⋯</button>
@@ -361,6 +370,16 @@
         <ul class="aw-list">${work.map(({ a, w }) => row(a, w, s)).join("")}</ul></section>`;
     }).join("") + (idle.length ? `<p class="aw-hint">No work set yet: ${idle.map(g => G.esc(g.s.name || g.s.email)).join(", ")}</p>` : "") + how;
     body.onclick = async e => {
+      const si = e.target.closest("[data-aw-seeink]");
+      if (si) {
+        const [aid, sid] = si.dataset.awSeeink.split(":").map(Number), a = list.find(x => x.id === aid), st = (sts || []).find(x => x.id === sid) || {};
+        try {
+          const ann = await A.loadPaperInk(aid, a.payload.src, sid);
+          window.Viewer?.open({ src: a.payload.src, title: `${a.payload.name || "Past paper"} · ${st.name || st.email || "student"}`, desc: a.payload.desc, ms: a.payload.ms,
+            work: { key: `gsh-ann:review:${aid}:${sid}`, preset: ann || {}, readOnly: true } });
+        } catch (err) { G.toast(err.message); }
+        return;
+      }
       const mb = e.target.closest("[data-aw-more]");
       if (mb) {
         const li = mb.closest("[data-aw-a]"), det = li.querySelector(".aw-detail"), open = det.hidden;

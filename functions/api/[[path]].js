@@ -226,7 +226,7 @@ async function route(ctx, parts) {
             (SELECT COUNT(*) FROM marks m WHERE m.assignment_id = x.assignment_id AND m.student_id = x.student_id AND m.mark = 'got') AS got,
             (SELECT COUNT(*) FROM marks m WHERE m.assignment_id = x.assignment_id AND m.student_id = x.student_id AND m.mark = 'part') AS part,
             (SELECT COUNT(*) FROM marks m WHERE m.assignment_id = x.assignment_id AND m.student_id = x.student_id AND m.mark = 'miss') AS miss,
-            (SELECT COUNT(*) FROM ink k WHERE k.assignment_id = x.assignment_id AND k.student_id = x.student_id AND k.src LIKE 'q:%') AS inked
+            (SELECT COUNT(*) FROM ink k WHERE k.assignment_id = x.assignment_id AND k.student_id = x.student_id) AS inked
           FROM assignees x JOIN users u ON u.id = x.student_id JOIN assignments a ON a.id = x.assignment_id WHERE a.teacher_id = ?`).bind(me.id).all();
         return json({ assignments: results.map(r => ({ ...shape(r), students: r.students, done: r.done, who: who.filter(w => w.assignment_id === r.id) })) });
       }
@@ -292,9 +292,12 @@ async function route(ctx, parts) {
     if (teacher) return fail(403, "students_only", "That's for students.");
     if (c === "ink" && method === "PUT") {
       const p = await body(), src = clean(p.src, 300), data = typeof p.data === "string" ? p.data : "";
-      /* only writing on the question cards of set questions ("q:<question id>") is kept */
-      const card = src.startsWith("q:") && as.kind === "qs" && JSON.parse(as.payload).items.some(x => x.id === src.slice(2));
-      if (!card) return fail(400, "bad_src", "That question isn't part of this work.");
+      /* kept: writing on the question cards of set questions ("q:<question id>"), and on a set paper itself
+         ("p:<the paper's address>") */
+      const pl = JSON.parse(as.payload);
+      const card = src.startsWith("q:") && as.kind === "qs" && pl.items.some(x => x.id === src.slice(2));
+      const paper = as.kind === "paper" && src === "p:" + pl.src;
+      if (!card && !paper) return fail(400, "bad_src", "That isn't part of this work.");
       if (data.length > 1900000) return fail(413, "too_big", "There's too much writing on this paper to save online. It's still saved in this browser.");
       if (!data) await db.prepare("DELETE FROM ink WHERE assignment_id = ? AND student_id = ? AND src = ?").bind(aid, me.id, src).run();
       else await db.batch([

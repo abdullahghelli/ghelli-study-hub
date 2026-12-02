@@ -3,8 +3,9 @@
 
    Each question's writing: { s: [items on the question], x: [items in the extra space], n: extra blocks }.
    Items are the paper viewer's own ink items; points are fractions of the card's width (x and y alike), so the
-   writing stays in place at any screen size. Kept in this browser; set work also saves it to the account
-   (app.js passes a sync), and a teacher reviewing a student's work sees it read-only. */
+   writing stays in place at any screen size. Kept in this browser (inkstore.js: packed, in the browser's larger
+   store); set work also saves it to the account (app.js passes a sync), and a teacher reviewing a student's work
+   sees it read-only. A card's writing is loaded as the card appears (mount), then drawn. */
 (() => {
   /* practice in the question bank keeps the original key; quizzes and each piece of set work have their own,
      so homework never picks up (or overwrites) practice writing on the same question */
@@ -46,13 +47,16 @@
     if (!state[id]) {
       const pre = ctx.preset ? ctx.preset[id] : undefined;
       const unsent = !ctx.readOnly && ctx.sync && get(UNSENT(id));
-      const d = unsent ? get(KEY(id)) : pre !== undefined ? pre : (ctx.readOnly ? null : get(KEY(id)));
+      const d = unsent ? Store.peek(KEY(id)) : pre !== undefined ? pre : (ctx.readOnly ? null : Store.peek(KEY(id)));
       if (unsent) retrySoon();
       /* set work and quizzes: a writing space under every question from the start, for the answer */
       state[id] = { data: Object.assign({ s: [], x: [], n: ctx.sync || ctx.space ? 1 : 0 }, d || {}), undo: [], redo: [] };
     }
     return state[id];
   }
+  const Store = window.InkStore;
+  /* this browser's copy of a card's writing, read in before the card is drawn (not needed for a teacher's review) */
+  const load = id => ctx.readOnly ? Promise.resolve() : Store.get(KEY(id));
   const timers = {}, pending = {};
   const cardOf = id => document.querySelector(`[data-qb-card="${CSS.escape(id)}"]`);
   function save(id) {
@@ -63,7 +67,7 @@
       delete pending[id]; clearTimeout(timers[id]);
       const d = st.data, keep = has(d) || d.n ? d : null;
       let stored = true;
-      if (keep) stored = put(key, keep); else { try { localStorage.removeItem(key); } catch (e) {} }
+      if (keep) { stored = await Store.set(key, keep); if (!sync && stored) Store.deviceOnly(); } else await Store.del(key);
       if (!stored) { const c = cardOf(id); if (c) hint(c, sync ? "This browser's storage is full · your writing is still being sent to your account" : "Couldn't save · this browser's storage is full"); }
       if (!sync) return;
       put(unsent, 1);
@@ -82,8 +86,7 @@
     for (const k of keys) {
       const id = k.slice(pre.length);
       if (pending[id]) continue;
-      if (!state[id]) dataFor(id);
-      save(id); pending[id]?.();
+      load(id).then(() => { if (pending[id]) return; if (!state[id]) dataFor(id); save(id); pending[id]?.(); });
     }
   }
   window.addEventListener("online", () => retrySoon(500));
@@ -472,14 +475,25 @@
       box.querySelectorAll("[data-qb-card]").forEach(card => {
         const wrap = card.querySelector(".qb-inkwrap"); if (!wrap || wrap._ink) return;
         wrap._ink = true; ro.observe(wrap);
-        if (has(dataFor(card.dataset.qbCard).data) || dataFor(card.dataset.qbCard).data.n) paint(card);
+        const id = card.dataset.qbCard, draw = () => { if (has(dataFor(id).data) || dataFor(id).data.n) paint(card); onChange(card); };
+        if (ctx.readOnly || Store.peek(KEY(id)) !== undefined) return draw();
         onChange(card);
+        const k = ctx.key;
+        load(id).then(() => {
+          if (ctx.key !== k || !card.isConnected) return;
+          /* drawn on before its writing arrived (a fraction of a second): keep both */
+          const st = state[id], got = Store.peek(KEY(id));
+          if (st && got && (st.undo.length || has(st.data))) {
+            st.data.s = [...(got.s || []), ...st.data.s]; st.data.x = [...(got.x || []), ...st.data.x]; st.data.n = Math.max(st.data.n || 0, got.n || 0); save(id);
+          } else if (st && !st.undo.length) delete state[id];
+          draw();
+        });
       });
     },
     has: id => has(dataFor(id).data),
     /* a new quiz starts with clean cards */
     resetQuiz(ids) {
-      for (const id of ids) { try { localStorage.removeItem(`gsh-cink:quiz:${id}`); } catch (e) {} if (ctx.key === "quiz") delete state[id]; }
+      for (const id of ids) { Store.del(`gsh-cink:quiz:${id}`); if (ctx.key === "quiz") delete state[id]; }
     },
     button: id => ctx.readOnly ? "" : `<button type="button" class="qb-btn qb-write" data-qb-write="${esc(id)}" aria-pressed="false">✎ Write</button>`,
     repaintAll() { document.querySelectorAll("[data-qb-card]").forEach(paint); },
