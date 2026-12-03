@@ -161,12 +161,37 @@
   /* Scribble to rub out, shared by the paper viewer and question cards. P: the pen stroke; items: strokes as point
      lists ({ p, w }, or null to skip); x and y in the same unit (fractions of the width). Returns the indexes of the
      strokes the scribble rubs out — none if it isn't a scribble.
-     A scribble swings back and forth at least 4 times, each swing a good part of its own size (35%, and at least
-     0.8% of the width), so the wobble of a hand-drawn line or underline never counts; and it lays down far more ink
-     than the area it covers. It rubs out only strokes that lie mostly inside its box and that it passes over, so
-     an underline, or a line drawn back over once or twice, leaves the writing above it alone. */
+     Any size or shape counts — one word, a whole line, several lines — as long as:
+     · it swings back and forth at least 4 times, each swing a good part of its own size, so the wobble of a line or
+       an underline never counts;
+     · most of it is drawn over writing that's already there. Joined-up handwriting swings back and forth too, but
+       it goes on empty paper (or just brushes the line above), so it is never taken for a scribble;
+     · it rubs out only strokes it covers: most of each stroke has the scribble on both sides of it, up and down
+       and left and right, so writing it only grazes (the line above or below) stays.
+     Students can switch it off (scratchOn), and Undo brings back anything rubbed out. */
+  const SCRATCH_KEY = "gsh-scratch";
+  const scratchOn = () => { try { return localStorage.getItem(SCRATCH_KEY) !== "off"; } catch (e) { return true; } };
+  const setScratch = on => { try { on ? localStorage.removeItem(SCRATCH_KEY) : localStorage.setItem(SCRATCH_KEY, "off"); } catch (e) {} };
+  /* points along a stroke, at most `step` apart */
+  const resample = (pts, step) => {
+    const out = [];
+    pts.forEach((q, k) => {
+      if (k) { const [x0, y0] = pts[k - 1], n = Math.ceil(Math.hypot(q[0] - x0, q[1] - y0) / step); for (let j = 1; j < n; j++) out.push([x0 + (q[0] - x0) * j / n, y0 + (q[1] - y0) * j / n]); }
+      out.push([q[0], q[1]]);
+    });
+    return out;
+  };
+  /* a grid of points, to find the ones near a spot quickly */
+  const grid = (pts, cell) => {
+    const g = new Map();
+    pts.forEach(q => { const k = Math.floor(q[0] / cell) + "," + Math.floor(q[1] / cell); (g.get(k) || g.set(k, []).get(k)).push(q); });
+    return (x, y, r, fn) => {
+      for (let i = Math.floor((x - r) / cell); i <= Math.floor((x + r) / cell); i++)
+        for (let j = Math.floor((y - r) / cell); j <= Math.floor((y + r) / cell); j++) { const c = g.get(i + "," + j); if (c) for (const q of c) if (fn(q) === false) return; }
+    };
+  };
   function scribbleHits(P, items) {
-    if (P.length < 14 || !items.length) return [];
+    if (!scratchOn() || P.length < 14 || !items.length) return [];
     let len = 0, b = [Infinity, Infinity, -Infinity, -Infinity];
     P.forEach(([x, y], k) => {
       b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)];
@@ -184,13 +209,62 @@
       }
       return n;
     };
-    if (Math.max(turns(0), turns(1)) < 4 || len < Math.hypot(b[2] - b[0], b[3] - b[1]) * 2.5) return [];
-    return items.map((it, i) => {
-      if (!it || !it.p || !it.p.length) return -1;
-      const pad = Math.max((it.w || 0) / 2, 0.004), d = Math.max((it.w || 0) / 2 + 0.006, 0.01);
-      const inBox = ([x, y]) => x >= b[0] - pad && x <= b[2] + pad && y >= b[1] - pad && y <= b[3] + pad;
-      return it.p.filter(inBox).length >= it.p.length * 0.6 && it.p.some(q => inBox(q) && P.some(z => (z[0] - q[0]) ** 2 + (z[1] - q[1]) ** 2 < d * d)) ? i : -1;
-    }).filter(i => i >= 0);
+    if (Math.max(turns(0), turns(1)) < 4 || len < Math.hypot(b[2] - b[0], b[3] - b[1]) * 1.3) return [];
+    /* how far apart its swings are: the area it covers shared out along its length */
+    const gap = Math.max((b[2] - b[0]) * (b[3] - b[1]) / len, 0.002);
+    const S = resample(P, 0.0015);
+    /* the writing near it */
+    const near = items.map((it, i) => it && it.p && it.p.length && it.p.some(([x, y]) => x > b[0] - 0.02 && x < b[2] + 0.02 && y > b[1] - 0.02 && y < b[3] + 0.02) ? i : -1).filter(i => i >= 0);
+    if (!near.length) return [];
+    /* the size of the writing there: how far the pen goes up or down before turning, the middle of all of them
+       (the height of its small letters; whole strokes are no good: a joined-up word with an l or a g is three times taller) */
+    const hs = [];
+    near.forEach(i => {
+      const ys = items[i].p.map(q => q[1]); let lo = ys[0], hi = ys[0], dir = 0, n = 0;
+      ys.forEach(y => { lo = Math.min(lo, y); hi = Math.max(hi, y); });
+      const tiny = Math.max((hi - lo) * 0.15, 0.001);
+      let h = ys[0], l = ys[0], last = ys[0];
+      ys.forEach(y => {
+        if (dir >= 0) h = Math.max(h, y);
+        if (dir <= 0) l = Math.min(l, y);
+        if (dir >= 0 && h - y >= tiny) { if (dir) { hs.push(h - last); n++; } last = h; dir = -1; l = y; }
+        else if (dir <= 0 && y - l >= tiny) { if (dir) { hs.push(last - l); n++; } last = l; dir = 1; h = y; }
+      });
+      if (!n) hs.push(hi - lo);
+    });
+    hs.sort((x, y) => x - y);
+    const size = Math.max(hs[hs.length >> 1] || 0, 0.006);
+    /* 1. drawn over writing: most of the scribble runs over the ink it would rub out */
+    const ink = near.flatMap(i => resample(items[i].p, 0.0015)), reach = Math.min(Math.max(size * 0.5, 0.003), 0.015);
+    const inkNear = grid(ink, reach);
+    let over = 0;
+    S.forEach(([x, y]) => { let hit = false; inkNear(x, y, reach, q => { if ((q[0] - x) ** 2 + (q[1] - y) ** 2 <= reach * reach) { hit = true; return false; } }); if (hit) over++; });
+    if (over < S.length * 0.5) return [];
+    /* 2. what it covers: strokes with the scribble on all four sides of most of their points */
+    const R = Math.max(gap * 2.5, size * 1.5), sNear = grid(S, R);
+    const covered = (x, y, t) => {
+      let l = false, r = false, u = false, d = false;
+      sNear(x, y, R, q => {
+        const dx = q[0] - x, dy = q[1] - y; if (dx * dx + dy * dy > R * R) return;
+        if (dx <= t) l = true; if (dx >= -t) r = true; if (dy <= t) u = true; if (dy >= -t) d = true;
+        if (l && r && u && d && Math.abs(dx) > t && Math.abs(dy) > t) return false;
+      });
+      if (!(l && r && u && d)) return false;
+      /* and a pass of the scribble goes close by it */
+      const D = Math.max(gap * 1, t * 2), D2 = D * D; let hit = false;
+      sNear(x, y, D, q => { if ((q[0] - x) ** 2 + (q[1] - y) ** 2 <= D2) { hit = true; return false; } });
+      return hit;
+    };
+    const gone = near.filter(i => {
+      const it = items[i], t = Math.max((it.w || 0) / 2, 0.002), pts = resample(it.p, 0.002);
+      return pts.filter(([x, y]) => covered(x, y, t)).length >= pts.length * 0.6;
+    });
+    if (!gone.length) return [];
+    /* 3. and most of the scribble lies over what it rubs out (new writing that clips an old word mostly isn't on it) */
+    const goneNear = grid(gone.flatMap(i => resample(items[i].p, 0.0015)), reach);
+    let on = 0;
+    S.forEach(([x, y]) => { let hit = false; goneNear(x, y, reach, q => { if ((q[0] - x) ** 2 + (q[1] - y) ** 2 <= reach * reach) { hit = true; return false; } }); if (hit) on++; });
+    return on >= S.length * 0.5 ? gone : [];
   }
 
   /* thickness choices (times the normal width), remembered separately for the pen and the highlighter */
@@ -1243,6 +1317,7 @@
 
   /* ---------- Pop-up ---------- */
   const I = {
+    scratch: '<path d="M3 13.5l3.2-6 2.4 6 3-7 2.6 7 2.8-6"/>',
     finger: '<path d="M8 10.5V4.6a1.3 1.3 0 0 1 2.6 0V9"/><path d="M10.6 8.6a1.3 1.3 0 0 1 2.6 0V10"/><path d="M13.2 9.4a1.3 1.3 0 0 1 2.6 0v3.3a5 5 0 0 1-5 5h-.5a5 5 0 0 1-3.9-1.9L4.1 13a1.3 1.3 0 0 1 2-1.6L8 13.4"/>',
     file: '<path d="M5.5 2.5h6l3 3v12h-9Z"/><path d="M11.5 2.5v3h3"/>',
     pages: '<path d="M7.5 4.5h6l2.5 2.5v10.5h-8.5Z"/><path d="M5 15.5V2.5h6"/>',
@@ -1265,7 +1340,7 @@
     moon: '<path d="M15.5 12A6 6 0 0 1 8 4.5a6 6 0 1 0 7.5 7.5Z"/>',
   };
   const svg = (n, fill) => `<svg viewBox="0 0 20 20" fill="${fill ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
-  const TOOL_NAMES = { pen: "Pen (P) · scribble over writing to rub it out", highlighter: "Highlighter (H)", text: "Text (T)", eraser: "Eraser (E)", lasso: "Lasso (L) · circle writing to move, recolour or delete it" };
+  const TOOL_NAMES = { pen: "Pen (P)", highlighter: "Highlighter (H)", text: "Text (T)", eraser: "Eraser (E)", lasso: "Lasso (L) · circle writing to move, recolour or delete it" };
 
   let active = null;
   /* save unsaved notes if the tab is hidden or closed */
@@ -1322,6 +1397,7 @@
         ${Object.keys(PALETTE).map(c => `<button class="vw-color" data-color="${c}" title="${PALETTE[c].name}" aria-label="${PALETTE[c].name}"><i></i></button>`).join("")}
         <button class="vw-color wheel" data-do="wheel" title="More colours" aria-label="More colours" aria-haspopup="dialog"><i></i></button>
         <span class="vw-sep"></span>
+        <button class="vw-ico" data-do="scratch" title="Scratch out to rub out: on" aria-label="Scratch out to rub out" aria-pressed="true">${svg("scratch")}</button>
         <button class="vw-ico vw-finger" data-do="finger" title="Write with finger (otherwise only a stylus writes)" aria-label="Write with finger" aria-pressed="false" ${window.GSHPalm.touchScreen ? "" : "hidden"}>${svg("finger")}</button>
         <button class="vw-size" data-do="sizes" title="Line thickness" aria-label="Line thickness" aria-haspopup="true"><i></i></button>
         <span class="vw-sep"></span>
@@ -1387,6 +1463,8 @@
       root.querySelectorAll("[data-color]").forEach(b => { b.classList.toggle("on", b.dataset.color === p.color); b.firstElementChild.style.background = colorOf(b.dataset.color, st.dark); });
       const custom = !PALETTE[p.color], wb = $('[data-do="wheel"]');
       wb.classList.toggle("on", custom); wb.classList.toggle("has", custom); wb.firstElementChild.style.setProperty("--c", custom ? p.color : "transparent");
+      const sc = $('[data-do="scratch"]'), son = scratchOn(); sc.classList.toggle("on", son); sc.setAttribute("aria-pressed", son);
+      sc.title = `Scratch out to rub out: ${son ? "on · scribble over writing to rub it out" : "off · use the eraser"}`; sc.hidden = p.tool !== "pen";
       const fb = $('[data-do="finger"]'); fb.classList.toggle("on", window.GSHPalm.fingerWrite); fb.setAttribute("aria-pressed", window.GSHPalm.fingerWrite);
       $('[data-do="undo"]').disabled = !p.undo.length;
       $('[data-do="redo"]').disabled = !p.redo.length;
@@ -1517,6 +1595,7 @@
       switch (b.dataset.do) {
         case "close": close(); break;
         case "finger": window.GSHPalm.setFingerWrite(!window.GSHPalm.fingerWrite); sync(); break;
+        case "scratch": setScratch(!scratchOn()); p.flash = scratchOn() ? "Scratch out is on · scribble over writing to rub it out" : "Scratch out is off · use the eraser to rub out"; sync(); setTimeout(() => { p.flash = ""; sync(); }, 2500); break;
         case "dark": applyDark(!root.querySelector(".pv").classList.contains("dark-pages")); break;
         case "prev": p.goToPage(p.current - 1); break;
         case "next": p.goToPage(p.current + 1); break;
@@ -1630,6 +1709,6 @@
   }
 
   /* the ink drawing, for writing on question cards (cardink.js) */
-  const Ink = { draw: (ctx, items, w, h, dark) => Pane.prototype.drawItems.call({ dark }, ctx, items, w, h, dark), colorOf, PALETTE, scribbleHits };
+  const Ink = { draw: (ctx, items, w, h, dark) => Pane.prototype.drawItems.call({ dark }, ctx, items, w, h, dark), colorOf, PALETTE, scribbleHits, scratchOn, setScratch };
   window.Viewer = { Ink, open: info => { const r = open(info); window.dispatchEvent(new Event("gsh-viewer-open")); trimDocs(0); return r; }, close, Bookmarks, isOpen: () => !!active, withDoc, openDocs: () => docs.size, loadPdfLib: () => loadScript(PDFLIB) };
 })();
