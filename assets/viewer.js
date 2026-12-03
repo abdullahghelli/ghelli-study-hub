@@ -1317,7 +1317,7 @@
 
   /* ---------- Pop-up ---------- */
   const I = {
-    scratch: '<path d="M3 13.5l3.2-6 2.4 6 3-7 2.6 7 2.8-6"/>',
+    check: '<rect x="3.5" y="3.5" width="13" height="13" rx="3.5"/><path class="tick" d="M6.8 10.2l2.2 2.3 4.3-4.8"/>',
     finger: '<path d="M8 10.5V4.6a1.3 1.3 0 0 1 2.6 0V9"/><path d="M10.6 8.6a1.3 1.3 0 0 1 2.6 0V10"/><path d="M13.2 9.4a1.3 1.3 0 0 1 2.6 0v3.3a5 5 0 0 1-5 5h-.5a5 5 0 0 1-3.9-1.9L4.1 13a1.3 1.3 0 0 1 2-1.6L8 13.4"/>',
     file: '<path d="M5.5 2.5h6l3 3v12h-9Z"/><path d="M11.5 2.5v3h3"/>',
     pages: '<path d="M7.5 4.5h6l2.5 2.5v10.5h-8.5Z"/><path d="M5 15.5V2.5h6"/>',
@@ -1397,7 +1397,7 @@
         ${Object.keys(PALETTE).map(c => `<button class="vw-color" data-color="${c}" title="${PALETTE[c].name}" aria-label="${PALETTE[c].name}"><i></i></button>`).join("")}
         <button class="vw-color wheel" data-do="wheel" title="More colours" aria-label="More colours" aria-haspopup="dialog"><i></i></button>
         <span class="vw-sep"></span>
-        <button class="vw-ico" data-do="scratch" title="Scratch out to rub out: on" aria-label="Scratch out to rub out" aria-pressed="true">${svg("scratch")}</button>
+        <button class="pv-pill pv-scratch" data-do="scratch" role="switch" aria-checked="true" title="Scribble over writing with the pen to rub it out" hidden>${svg("check")}<span>Scribble to erase</span></button>
         <button class="vw-ico vw-finger" data-do="finger" title="Write with finger (otherwise only a stylus writes)" aria-label="Write with finger" aria-pressed="false" ${window.GSHPalm.touchScreen ? "" : "hidden"}>${svg("finger")}</button>
         <button class="vw-size" data-do="sizes" title="Line thickness" aria-label="Line thickness" aria-haspopup="true"><i></i></button>
         <span class="vw-sep"></span>
@@ -1463,8 +1463,9 @@
       root.querySelectorAll("[data-color]").forEach(b => { b.classList.toggle("on", b.dataset.color === p.color); b.firstElementChild.style.background = colorOf(b.dataset.color, st.dark); });
       const custom = !PALETTE[p.color], wb = $('[data-do="wheel"]');
       wb.classList.toggle("on", custom); wb.classList.toggle("has", custom); wb.firstElementChild.style.setProperty("--c", custom ? p.color : "transparent");
-      const sc = $('[data-do="scratch"]'), son = scratchOn(); sc.classList.toggle("on", son); sc.setAttribute("aria-pressed", son);
-      sc.title = `Scratch out to rub out: ${son ? "on · scribble over writing to rub it out" : "off · use the eraser"}`; sc.hidden = p.tool !== "pen";
+      /* with the eraser: whether a scribble with the pen rubs out too (on unless switched off) */
+      const sc = $('[data-do="scratch"]'), son = scratchOn(); sc.classList.toggle("on", son); sc.setAttribute("aria-checked", son);
+      sc.title = son ? "On: scribble over writing with the pen to rub it out" : "Off: a scribble with the pen stays as ink"; sc.hidden = p.tool !== "eraser";
       const fb = $('[data-do="finger"]'); fb.classList.toggle("on", window.GSHPalm.fingerWrite); fb.setAttribute("aria-pressed", window.GSHPalm.fingerWrite);
       $('[data-do="undo"]').disabled = !p.undo.length;
       $('[data-do="redo"]').disabled = !p.redo.length;
@@ -1595,7 +1596,7 @@
       switch (b.dataset.do) {
         case "close": close(); break;
         case "finger": window.GSHPalm.setFingerWrite(!window.GSHPalm.fingerWrite); sync(); break;
-        case "scratch": setScratch(!scratchOn()); p.flash = scratchOn() ? "Scratch out is on · scribble over writing to rub it out" : "Scratch out is off · use the eraser to rub out"; sync(); setTimeout(() => { p.flash = ""; sync(); }, 2500); break;
+        case "scratch": setScratch(!scratchOn()); p.flash = scratchOn() ? "Scribble to erase is on · scribble over writing with the pen to rub it out" : "Scribble to erase is off · a scribble with the pen stays as ink"; sync(); setTimeout(() => { p.flash = ""; sync(); }, 2500); break;
         case "dark": applyDark(!root.querySelector(".pv").classList.contains("dark-pages")); break;
         case "prev": p.goToPage(p.current - 1); break;
         case "next": p.goToPage(p.current + 1); break;

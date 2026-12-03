@@ -1354,3 +1354,9 @@ body.mk-on .page{padding-bottom:300px}
 .ink-tip p{margin:0}.ink-tip p b:first-child{display:block;margin-bottom:2px;font-size:14px}
 .ink-tip .qb-btn{flex:none}
 @media (max-width:520px){.ink-tip{flex-direction:column;align-items:stretch}}
+
+/* "Scribble to erase", shown with the eraser: a checkbox that is ticked when on */
+.pv-scratch:not(.on) .tick,.qb-scratch:not(.on) .tick{display:none}
+.qb-scratch{display:inline-flex;align-items:center;gap:6px}
+.qb-scratch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.qb-scratch.on{color:var(--accent)}

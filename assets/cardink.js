@@ -30,7 +30,7 @@
     undo: '<path d="M7.5 6 4 9.5 7.5 13"/><path d="M4.5 9.5h7a4 4 0 0 1 0 8H9"/>',
     redo: '<path d="M12.5 6 16 9.5 12.5 13"/><path d="M15.5 9.5h-7a4 4 0 0 0 0 8H11"/>',
     lasso: '<path d="M10 3.8c4 0 6.8 1.9 6.8 4.3S14 12.4 10 12.4 3.2 10.5 3.2 8.1 6 3.8 10 3.8Z" stroke-dasharray="2.2 2"/><path d="M6.2 11.6c-.9 1.2-.7 2.9.6 3.6 1.1.6 1.7 1.7 1.4 2.7"/>',
-    scratch: '<path d="M3 13.5l3.2-6 2.4 6 3-7 2.6 7 2.8-6"/>',
+    check: '<rect x="3.5" y="3.5" width="13" height="13" rx="3.5"/><path class="tick" d="M6.8 10.2l2.2 2.3 4.3-4.8"/>',
     finger: '<path d="M8 10.5V4.6a1.3 1.3 0 0 1 2.6 0V9"/><path d="M10.6 8.6a1.3 1.3 0 0 1 2.6 0V10"/><path d="M13.2 9.4a1.3 1.3 0 0 1 2.6 0v3.3a5 5 0 0 1-5 5h-.5a5 5 0 0 1-3.9-1.9L4.1 13a1.3 1.3 0 0 1 2-1.6L8 13.4"/>',
     trash: '<path d="M5 6h10M8 6V4.5h4V6M6.5 6l.7 9.5h5.6l.7-9.5"/>',
   };
@@ -380,9 +380,9 @@
     const id = card.dataset.qbCard, st = dataFor(id), dark = siteDark();
     return `<div class="qb-inkbar" role="toolbar" aria-label="Writing tools">
       ${["pen", "highlighter", "eraser", "lasso"].map(t => `<button type="button" class="qb-ibtn ${prefs.tool === t ? "on" : ""}" data-ink-tool="${t}" title="${{ pen: "Pen", highlighter: "Highlighter", eraser: "Eraser", lasso: "Lasso · circle writing to move, recolour or delete it" }[t]}" aria-label="${t}" aria-pressed="${prefs.tool === t}">${svg(t)}</button>`).join("")}
-      ${prefs.tool === "pen" ? (on => `<button type="button" class="qb-ibtn ${on ? "on" : ""}" data-ink-scratch title="Scratch out to rub out: ${on ? "on · scribble over writing to rub it out" : "off · use the eraser"}" aria-label="Scratch out to rub out" aria-pressed="${on}">${svg("scratch")}</button>`)(window.Viewer.Ink.scratchOn()) : ""}
       ${window.GSHPalm?.touchScreen ? `<button type="button" class="qb-ibtn ${fingerOff() ? "" : "on"}" data-ink-finger title="Write with finger (otherwise only a stylus writes)" aria-label="Write with finger" aria-pressed="${!fingerOff()}">${svg("finger")}</button>` : ""}
       ${prefs.tool === "eraser" ? `<span class="qb-esizes" role="group" aria-label="Eraser size">${ESIZES.map(([name, v], k) => `<button type="button" class="qb-esize ${prefs.esize === v ? "on" : ""}" data-ink-esize="${v}" title="${name}" aria-label="${name}" aria-pressed="${prefs.esize === v}"><i style="--d:${[8, 13, 20][k]}px"></i></button>`).join("")}</span>` : ""}
+      ${prefs.tool === "eraser" ? (on => `<button type="button" class="qb-itext qb-scratch ${on ? "on" : ""}" data-ink-scratch role="switch" aria-checked="${on}" title="${on ? "On: scribble over writing with the pen to rub it out" : "Off: a scribble with the pen stays as ink"}">${svg("check")}Scribble to erase</button>`)(window.Viewer.Ink.scratchOn()) : ""}
       ${st.sel ? `<button type="button" class="qb-itext qb-idel" data-ink-delsel>${svg("trash")}Delete</button>` : ""}
       <span class="qb-isep"></span>
       ${COLORS.map(c => `<button type="button" class="qb-icol ${prefs.color === c ? "on" : ""}" data-ink-color="${c}" title="${esc(c === "ink" ? (dark ? "White" : "Black") : window.Viewer.Ink.PALETTE[c].name)}" aria-label="${esc(c === "ink" ? (dark ? "White" : "Black") : window.Viewer.Ink.PALETTE[c].name)}" aria-pressed="${prefs.color === c}"><i style="background:${window.Viewer.Ink.colorOf(c, dark)}"></i></button>`).join("")}
@@ -430,7 +430,7 @@
     const snap = () => snapshot(st);
     const t = e.target.closest("[data-ink-tool]");
     if (t) { prefs.tool = t.dataset.inkTool; put("gsh-cink-prefs", prefs); if (prefs.tool !== "lasso" && st.sel) { st.sel = null; paint(card); } onChange(card); return; }
-    if (e.target.closest("[data-ink-scratch]")) { const I = window.Viewer.Ink; I.setScratch(!I.scratchOn()); document.querySelectorAll(".qb-card.writing").forEach(onChange); hint(card, I.scratchOn() ? "Scratch out is on · scribble over writing to rub it out" : "Scratch out is off · use the eraser to rub out"); return; }
+    if (e.target.closest("[data-ink-scratch]")) { const I = window.Viewer.Ink; I.setScratch(!I.scratchOn()); document.querySelectorAll(".qb-card.writing").forEach(onChange); hint(card, I.scratchOn() ? "Scribble to erase is on · scribble over writing with the pen to rub it out" : "Scribble to erase is off · a scribble with the pen stays as ink"); return; }
     if (e.target.closest("[data-ink-finger]")) { window.GSHPalm?.setFingerWrite(fingerOff()); document.querySelectorAll(".qb-card.writing").forEach(onChange); return; }
     const es = e.target.closest("[data-ink-esize]"); if (es) { prefs.esize = +es.dataset.inkEsize; put("gsh-cink-prefs", prefs); onChange(card); return; }
     const c = e.target.closest("[data-ink-color]");
