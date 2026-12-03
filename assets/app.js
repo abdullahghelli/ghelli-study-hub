@@ -1244,18 +1244,28 @@
         const pg = out.addPage([PW, PH]), total = items.reduce((a, it) => a + qMarks(it), 0);
         /* exam pace: about 1.2 minutes a mark for written questions, a multiple-choice question about 1.9 */
         const mins = Math.max(5, Math.round(items.reduce((a, it) => a + (it.mcq ? 1.875 : 1.2 * qMarks(it)), 0) / 5) * 5);
-        pg.drawText(clean(opts.title || "Worksheet"), { x: 56, y: 760, size: 24, font: bold, color: ink, maxWidth: 480 });
-        pg.drawText(clean(data.label || ""), { x: 56, y: 736, size: 11, font, color: grey });
+        /* the title, wrapped to the page (smaller if it needs more than two lines); everything below moves down to fit */
+        const wrap = (txt, f, sz, w) => txt.split(/\s+/).reduce((ls, word) => {
+          const tryL = ls.length ? ls[ls.length - 1] + " " + word : word;
+          if (ls.length && f.widthOfTextAtSize(tryL, sz) <= w) ls[ls.length - 1] = tryL; else ls.push(word);
+          return ls;
+        }, []);
+        const title = clean(opts.title || "Worksheet");
+        let tsz = 24, tl = wrap(title, bold, tsz, 483);
+        if (tl.length > 2) { tsz = 19; tl = wrap(title, bold, tsz, 483); }
+        tl.forEach((l, k) => pg.drawText(l, { x: 56, y: 760 - k * tsz * 1.2, size: tsz, font: bold, color: ink }));
+        const ty = 760 - (tl.length - 1) * tsz * 1.2, d = 760 - ty;
+        pg.drawText(clean(data.label || ""), { x: 56, y: ty - 24, size: 11, font, color: grey });
         const line = (label, x, yy, w) => { pg.drawText(label, { x, y: yy, size: 11, font, color: ink }); const lx = x + font.widthOfTextAtSize(label, 11) + 6; pg.drawLine({ start: { x: lx, y: yy - 2 }, end: { x: x + w, y: yy - 2 }, thickness: 0.7, color: rgb(0.55, 0.57, 0.57) }); };
-        line("Name", 56, 690, 300); line("Date", 376, 690, 163);
+        line("Name", 56, 690 - d, 300); line("Date", 376, 690 - d, 163);
         const tile = (label, val, x) => {
-          pg.drawRectangle({ x, y: 600, width: 150, height: 58, borderColor: rgb(0.8, 0.82, 0.82), borderWidth: 1 });
-          pg.drawText(label, { x: x + 12, y: 640, size: 9, font, color: grey });
-          pg.drawText(val, { x: x + 12, y: 612, size: 18, font: bold, color: ink });
+          pg.drawRectangle({ x, y: 600 - d, width: 150, height: 58, borderColor: rgb(0.8, 0.82, 0.82), borderWidth: 1 });
+          pg.drawText(label, { x: x + 12, y: 640 - d, size: 9, font, color: grey });
+          pg.drawText(val, { x: x + 12, y: 612 - d, size: 18, font: bold, color: ink });
         };
         tile("Total marks", String(total), 56); tile("Suggested time", `${mins} min`, 222); tile("Your mark", `       / ${total}`, 388);
-        pg.drawText("Questions", { x: 56, y: 560, size: 13, font: bold, color: ink });
-        let yy = 536; const fits = Math.floor((536 - 70) / 19);
+        pg.drawText("Questions", { x: 56, y: 560 - d, size: 13, font: bold, color: ink });
+        let yy = 536 - d; const fits = Math.floor((536 - d - 70) / 19);
         items.slice(0, fits).forEach((it, k) => {
           pg.drawText(clean(`${k + 1}.  ${ref(it)}`), { x: 56, y: yy, size: 11, font, color: ink });
           const mk = qMarks(it), t = `${mk} mark${mk === 1 ? "" : "s"}`;
