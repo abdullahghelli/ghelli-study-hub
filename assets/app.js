@@ -1077,6 +1077,220 @@
      diagrams between them) and laid onto clean A4 pages, numbered 1, 2, 3… in worksheet order under a line naming
      its source. The paper's own question number is covered, and parts not picked are left out. Pages get their own
      numbers and the footer. Mark schemes follow, cut the same way; multiple-choice answers go in one table. */
+  /* ----- Slicing a question the way the worksheet builder does: its bands (lines kept together with the working
+     space between them), and what to cover in each (the paper's side rules, the line under the question's total, and
+     the question's own number). Shared by the builder and by tools/qimg (which cuts every question into pictures). */
+  function qbSlicer(data, partsSel = {}) {
+    const clean = t => String(t).replace(/[^\x20-\x7E\u00a0-\u00ff]/g, "-");
+  /* parts picked: a part card is its own part; a question with chosen parts uses those; otherwise the whole question */
+  const whole = it => it.part ? data.items.find(x => x.src === it.src && x.q === it.q && !x.part) : it;
+  const pick = it => { const w = whole(it); if (!w || !(w.parts || []).length) return null;
+    const sel = it.part ? [it.part] : partsSel[it.id]; return sel && w.parts.some(p => sel.includes(p.l)) ? { w, sel } : null; };
+  const ref = it => { const pk = pick(it);
+    return `${it.series} ${it.paper.replace(/^Paper\s*/, "P")} Q${String(it.q).padStart(2, "0")}${pk ? pk.sel.map(l => `(${l})`).join("") : it.part ? `(${it.part})` : ""}`; };
+  const qMarks = it => { const pk = pick(it); return pk ? pk.w.parts.filter(p => pk.sel.includes(p.l)).reduce((a, p) => a + (p.m || 0), 0) : it.marks || 0; };
+
+  /* the bands of a question to show, each [page, top, bottom] in points from the top of the paper's page.
+     Lines next to each other stay together with whatever lies between them (working space, diagrams);
+     a part not picked breaks the run, so it and the space around it drop out. */
+  const bandsOf = it => {
+    const pk = pick(it);
+    let groups;    /* runs of segments, each group shown in order; a new group starts after something left out */
+    if (pk) {
+      const parts = pk.w.parts, keep = [{ k: -1, s: pk.w.stem || [] }, ...parts.map((p, k) => ({ k, s: p.s })).filter(g => pk.sel.includes(parts[g.k].l))];
+      groups = []; let prev = null;
+      for (const g of keep) { if (!g.s.length) continue; if (prev !== null && g.k === prev + 1) groups[groups.length - 1].push(...g.s); else groups.push([...g.s]); prev = g.k; }
+    } else {
+      const w = whole(it), stem = it.part && w && w.stem ? w.stem : null;
+      groups = stem ? [stem, it.segs.filter(sg => !stem.some(x => x[0] === sg[0] && Math.abs(x[1] - sg[1]) < 0.5))] : [it.segs];
+    }
+    const bands = [];
+    for (const g of groups) {
+      const byPage = {};
+      g.forEach(([pn, y0, y1]) => { const b = byPage[pn] ||= [pn, y0, y1]; b[1] = Math.min(b[1], y0); b[2] = Math.max(b[2], y1); });
+      bands.push(...Object.values(byPage).sort((a, b) => a[0] - b[0]));
+    }
+    /* a whole question starting with a sliver at the foot of a page (a stray line) leaves that sliver out */
+    if (!pk && !it.part && bands.length > 1 && bands[0][2] - bands[0][1] < 25) bands.shift();
+    return bands;
+  };
+  /* where the paper prints the question's own number (to cover it): from the page's text, near the left edge on its first line */
+  const numberBox = async (it, band, m) => {
+    try {
+      return await window.Viewer.withDoc(it.src, async doc => {
+        /* the bank measures from the top of the full page (media box); the text from the visible part (crop box) is cy higher */
+        const page = await doc.getPage(band[0]), tc = await page.getTextContent(), top = page.view[3] + (m.cy || 0);
+        const x0 = m.x0 || m.W * 0.092, want = new RegExp(`^\\s*(0?${it.q}\\.?)(\\s|$)`);
+        for (const t of tc.items) {
+          const s = t.str || "", mt = s.match(want), x = t.transform[4], base = top - t.transform[5], size = Math.hypot(t.transform[2], t.transform[3]) || t.height || 11;
+          if (mt && x < x0 + 60 && base > band[1] && base < band[1] + 60) {
+            /* a run like "5. The curve…": cover just the number */
+            const w = s.trim().length > mt[1].length ? (t.width || 0) * (mt[0].trimEnd().length / s.length) : (t.width || size * 0.6 * mt[1].length);
+            return { x0: x - 1.5, x1: x + (w || size * 0.55 * mt[1].length) + 1, y0: base - size * 0.85, y1: base + size * 0.3 };
+          }
+        }
+        return null;
+      });
+    } catch (e) { return null; }
+  };
+
+  /* the paper's own furniture inside a band, to cover: the grey rules down the sides of the writing area, and the
+     line under a question's total. Found on the rendered page: a thin line running down most of the band within
+     24 pt of either side, or one running across most of it at its foot (only under the question's last band) */
+  const furniture = async (it, m, pn, x0, x1, t, b, last, findNum) => {
+    try {
+      return await window.Viewer.withDoc(it.src, async doc => {
+        const S = 2, page = await doc.getPage(pn), vp = page.getViewport({ scale: S });
+        const cx = m.cx || 0, cy = m.cy || 0;
+        const c0 = Math.max(0, Math.floor((x0 - cx) * S)), c1 = Math.min(Math.ceil(vp.width), Math.ceil((x1 - cx) * S));
+        const r0 = Math.max(0, Math.floor((t - cy) * S)), r1 = Math.min(Math.ceil(vp.height), Math.ceil((b - cy) * S));
+        const W = c1 - c0, H = r1 - r0; if (W < 20 || H < 20) return [];
+        const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        const g = cv.getContext("2d", { willReadFrequently: true });
+        g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+        await page.render({ canvasContext: g, viewport: vp, transform: [1, 0, 0, 1, -c0, -r0] }).promise;
+        const px = g.getImageData(0, 0, W, H).data, inked = (x, y) => { const i = (y * W + x) * 4; return px[i] + px[i + 1] + px[i + 2] < 600; };
+        const rects = [], pt = v => v / S, edge = Math.min(W, 24 * S);
+        /* sides: columns inked down 75% of the band (short bands too: a total line with the rule beside it), in runs at most 4 pt wide */
+        if (H > 12 * S) {
+          const col = x => { let n = 0; for (let y = 0; y < H; y++) if (inked(x, y)) n++; return n; };
+          const runs = (from, to) => { let start = -1; for (let x = from; x <= to; x++) {
+            const on = x < to && col(x) > 0.75 * H;
+            if (on && start < 0) start = x;
+            if (!on && start >= 0) { if (x - start <= 4 * S) {
+              /* the rule, closely (answer lines can start just beside it), and wider at its ends, where it hooks round */
+              const l = x0 + pt(start), r = x0 + pt(x);
+              rects.push({ x0: l - 2, x1: r + 2, y0: t - 1, y1: b + 1 }, { x0: l - 7, x1: r + 7, y0: t - 1, y1: t + 6 }, { x0: l - 7, x1: r + 7, y0: b - 6, y1: b + 1 });
+            } start = -1; }
+          } };
+          runs(0, edge); runs(W - edge, W);
+        }
+        /* foot: a row inked across 70% of the width, in the last 16 pt, at most 3 pt thick */
+        if (last) {
+          const row = y => { let n = 0; for (let x = 0; x < W; x++) if (inked(x, y)) n++; return n; };
+          let start = -1;
+          for (let y = Math.max(0, H - 16 * S); y <= H; y++) {
+            const on = y < H && row(y) > 0.7 * W;
+            if (on && start < 0) start = y;
+            if (!on && start >= 0) { if (y - start <= 3 * S) {
+              /* the line and anything under it, starting just above it (a total can sit 1.5 pt over it); wider at its two
+                 ends, where it meets the side rules' hooks */
+              const top = t + pt(start);
+              rects.push({ x0: x0 - 1, x1: x1 + 1, y0: top - 0.6, y1: b + 1 }, { x0: x0 - 1, x1: x0 + 10, y0: top - 3, y1: b + 1 }, { x0: x1 - 10, x1: x1 + 1, y0: top - 3, y1: b + 1 });
+            } start = -1; }
+          }
+        }
+        /* slivers at the band's edges: the band reaches a little above and below the question, so it can catch the feet
+           of the line above (the paper's "Answer ALL questions" heading) or the tops of the line below. Ink touching an
+           edge, short, with a clear gap between it and the question, is covered. */
+        {
+          const sides = rects.filter(r => r.y1 - r.y0 > (b - t) * 0.5).map(r => [Math.floor((r.x0 - x0) * S), Math.ceil((r.x1 - x0) * S)]);
+          const free = x => !sides.some(([a, z]) => x >= a - 2 && x <= z + 2);
+          const rowInk = y => { for (let x = 0; x < W; x++) if (free(x) && inked(x, y)) return true; return false; };
+          const left = y => { for (let x = 0; x < W; x++) if (free(x) && inked(x, y)) return x; return W; };
+          const sliver = (from, step) => {
+            /* ink at the edge itself, then a gap of 2 pt or more, all within 6 pt of the edge */
+            if (!rowInk(from) && !rowInk(from + step)) return null;
+            let y = from, end = -1, x = W;
+            for (let k = 0; k < 6 * S && y >= 0 && y < H; k++, y += step) {
+              if (rowInk(y)) { end = y; x = Math.min(x, left(y)); continue; }
+              let gap = 0, z = y; while (gap < 2 * S && z >= 0 && z < H && !rowInk(z)) { gap++; z += step; }
+              /* ink only at the far right is a part's mark count, "(2)": the question's own, left as it is */
+              return gap >= 2 * S && x < W * 0.8 ? end : null;
+            }
+            return null;
+          };
+          const top = sliver(0, 1), bot = sliver(H - 1, -1);
+          if (top !== null) rects.push({ x0: x0 - 1, x1: x1 + 1, y0: t - 1, y1: t + pt(top + 1) + 0.4 });
+          if (bot !== null) rects.push({ x0: x0 - 1, x1: x1 + 1, y0: t + pt(bot) - 0.4, y1: b + 1 });
+        }
+        /* a scanned paper has no text to find the question's number in: on its first line, a short run of ink near
+           the left with a clear gap after it is the number (the question's text starts further in) */
+        if (findNum) {
+          const sides = rects.filter(r => r.y1 - r.y0 > (b - t) * 0.5).map(r => [Math.floor((r.x0 - x0) * S), Math.ceil((r.x1 - x0) * S)]);
+          const free = x => !sides.some(([a, z]) => x >= a && x <= z);
+          const lim = Math.min(W, 80 * S), rowInk = y => { for (let x = 0; x < lim; x++) if (free(x) && inked(x, y)) return true; return false; };
+          let ya = -1, yb = -1;
+          for (let y = 0; y < Math.min(H, 40 * S); y++) { if (rowInk(y)) { if (ya < 0) ya = y; yb = y; } else if (ya >= 0) break; }
+          if (ya >= 0 && yb - ya < 20 * S) {
+            const cols = []; for (let x = 0; x < W; x++) { let on = false; for (let y = ya; y <= yb && !on; y++) on = free(x) && inked(x, y); cols.push(on); }
+            const runs = []; let st = -1, gapAt = -1;
+            for (let x = 0; x <= W; x++) {
+              const on = x < W && cols[x];
+              if (on) { if (st < 0) st = x; gapAt = -1; }
+              else if (st >= 0) { if (gapAt < 0) gapAt = x; if (x - gapAt >= 3 * S || x === W) { runs.push([st, gapAt]); st = -1; gapAt = -1; } }
+            }
+            const [n, next] = runs;
+            if (n && n[0] < 45 * S && n[1] - n[0] < 22 * S && (!next || next[0] - n[1] >= 6 * S))
+              rects.push({ x0: x0 + pt(n[0]) - 1.5, x1: x0 + pt(n[1]) + 1.5, y0: t + pt(ya) - 1.5, y1: t + pt(yb) + 1.5 });
+          }
+        }
+        cv.width = cv.height = 0;
+        return rects;
+      });
+    } catch (e) { return []; }
+  };
+
+
+    /* every band of a question to cut, with its covers, as the builder draws it */
+    const slices = async (it, bands) => {
+      const m = data.pdfs[it.src], x0 = (m.x0 || m.W * 0.092) - 4, x1 = (m.x1 || m.W * 0.905) + 6;
+      bands = bands || bandsOf(it); if (!bands.length) return [];
+      const num = await numberBox(it, bands[0], m), out = [];
+      for (const [j, [pn, t, b]] of bands.entries()) {
+        const covers = await furniture(it, m, pn, x0, x1, t - 3, b + 6, j === bands.length - 1, j === 0 && !num);
+        if (j === 0 && num) covers.push(num);
+        out.push({ pn, x0, x1, t: t - 3, b: b + 6, covers });
+      }
+      return out;
+    };
+    return { clean, whole, pick, ref, qMarks, bandsOf, numberBox, furniture, slices };
+  }
+
+  /* ----- The cutting plan for tools/qimg: every question's pictures, as the builder would cut them ----- */
+  /* For each whole question: the whole question; when it has parts, its opening lines and each part on its own (so a
+     part card, or a worksheet keeping some parts, is put together from them); and the rows of the mark scheme for
+     the question, each part, and each part card. Only for the teacher (it opens the papers). */
+  async function qbCutPlan(src, ids) {
+    const data = await (await fetch(src)).json(), S = qbSlicer(data), out = { spec: data.spec, items: {} };
+    const merge = segs => { const byPage = {}; for (const [pn, y0, y1] of segs || []) { const b = byPage[pn] ||= [pn, y0, y1]; b[1] = Math.min(b[1], y0); b[2] = Math.max(b[2], y1); } return Object.values(byPage).sort((a, b) => a[0] - b[0]); };
+    /* a run of bands, cut with the builder's covers: number on the first band if asked, the foot line on the last if asked */
+    const cut = async (it, bands, { num = false, foot = false } = {}) => {
+      const m = data.pdfs[it.src], x0 = (m.x0 || m.W * 0.092) - 4, x1 = (m.x1 || m.W * 0.905) + 6, nb = num && bands.length ? await S.numberBox(it, bands[0], m) : null, res = [];
+      for (const [j, [pn, t, b]] of bands.entries()) {
+        const covers = await S.furniture(it, m, pn, x0, x1, t - 3, b + 6, foot && j === bands.length - 1, num && j === 0 && !nb);
+        if (num && j === 0 && nb) covers.push(nb);
+        res.push({ pn, x0, x1, t: t - 3, b: b + 6, covers });
+      }
+      return res;
+    };
+    const ans = async (it, picked) => {
+      if (it.mcq || !it.ms || !it.msPage) return [];
+      return window.Viewer.withDoc(it.ms, async doc => {
+        const sizes = {}; for (let pn = 1; pn <= doc.numPages; pn++) { const v = (await doc.getPage(pn)).getViewport({ scale: 1 }); sizes[pn] = [v.width, v.height]; }
+        return qbAnsBands(it, data, pn => sizes[pn] || sizes[1], doc.numPages, picked).map(([pn, t, b]) => ({ pn, x0: sizes[pn][0] * 0.04, x1: sizes[pn][0] * 0.96, t, b, covers: [] }));
+      });
+    };
+    for (const it of data.items) {
+      if (ids && !ids.includes(it.id)) continue;
+      const rec = out.items[it.id] = { src: it.src, ms: it.ms || "" };
+      if (!it.part) {
+        rec.q = await S.slices(it);
+        rec.a = await ans(it);
+        if ((it.parts || []).length && it.stem) {
+          rec.stem = await cut(it, merge(it.stem), { num: true });
+          rec.parts = {};
+          for (const [k, p] of it.parts.entries()) rec.parts[p.l] = { q: await cut(it, merge(p.s), { foot: k === it.parts.length - 1 }),
+            a: it.parts.every(x => x.mp) ? await ans(it, [p.l]) : [] };
+        }
+      } else {
+        rec.a = await ans(it);
+      }
+    }
+    return out;
+  }
+  window.GSHCut = { plan: (src, ids) => seesPapers() ? qbCutPlan(src, ids) : Promise.reject(new Error("teacher only")) };
+
   async function qbWsBuild(btn, opts = { cover: false, ms: true, title: "" }) {
     opts = { ...opts, footer: WS_FOOTER };
     const data = qbWs.data, items = qbWs.ids.map(id => data.items.find(i => i.id === id)).filter(Boolean);
@@ -1089,131 +1303,7 @@
       const load = async src => cache[src] ||= PDFDocument.load(await (await fetch(src)).arrayBuffer(), { ignoreEncryption: true });
       const font = await out.embedFont(StandardFonts.Helvetica), bold = await out.embedFont(StandardFonts.HelveticaBold);
       const ink = rgb(0.11, 0.12, 0.12), grey = rgb(0.4, 0.42, 0.42), white = rgb(1, 1, 1);
-      const clean = t => String(t).replace(/[^\x20-\x7E -ÿ]/g, "-");
-      /* parts picked: a part card is its own part; a question with chosen parts uses those; otherwise the whole question */
-      const whole = it => it.part ? data.items.find(x => x.src === it.src && x.q === it.q && !x.part) : it;
-      const pick = it => { const w = whole(it); if (!w || !(w.parts || []).length) return null;
-        const sel = it.part ? [it.part] : qbWs.parts[it.id]; return sel && w.parts.some(p => sel.includes(p.l)) ? { w, sel } : null; };
-      const ref = it => { const pk = pick(it);
-        return `${it.series} ${it.paper.replace(/^Paper\s*/, "P")} Q${String(it.q).padStart(2, "0")}${pk ? pk.sel.map(l => `(${l})`).join("") : it.part ? `(${it.part})` : ""}`; };
-      const qMarks = it => { const pk = pick(it); return pk ? pk.w.parts.filter(p => pk.sel.includes(p.l)).reduce((a, p) => a + (p.m || 0), 0) : it.marks || 0; };
-
-      /* the bands of a question to show, each [page, top, bottom] in points from the top of the paper's page.
-         Lines next to each other stay together with whatever lies between them (working space, diagrams);
-         a part not picked breaks the run, so it and the space around it drop out. */
-      const bandsOf = it => {
-        const pk = pick(it);
-        let groups;    /* runs of segments, each group shown in order; a new group starts after something left out */
-        if (pk) {
-          const parts = pk.w.parts, keep = [{ k: -1, s: pk.w.stem || [] }, ...parts.map((p, k) => ({ k, s: p.s })).filter(g => pk.sel.includes(parts[g.k].l))];
-          groups = []; let prev = null;
-          for (const g of keep) { if (!g.s.length) continue; if (prev !== null && g.k === prev + 1) groups[groups.length - 1].push(...g.s); else groups.push([...g.s]); prev = g.k; }
-        } else {
-          const w = whole(it), stem = it.part && w && w.stem ? w.stem : null;
-          groups = stem ? [stem, it.segs.filter(sg => !stem.some(x => x[0] === sg[0] && Math.abs(x[1] - sg[1]) < 0.5))] : [it.segs];
-        }
-        const bands = [];
-        for (const g of groups) {
-          const byPage = {};
-          g.forEach(([pn, y0, y1]) => { const b = byPage[pn] ||= [pn, y0, y1]; b[1] = Math.min(b[1], y0); b[2] = Math.max(b[2], y1); });
-          bands.push(...Object.values(byPage).sort((a, b) => a[0] - b[0]));
-        }
-        /* a whole question starting with a sliver at the foot of a page (a stray line) leaves that sliver out */
-        if (!pk && !it.part && bands.length > 1 && bands[0][2] - bands[0][1] < 25) bands.shift();
-        return bands;
-      };
-      /* where the paper prints the question's own number (to cover it): from the page's text, near the left edge on its first line */
-      const numberBox = async (it, band, m) => {
-        try {
-          return await window.Viewer.withDoc(it.src, async doc => {
-            /* the bank measures from the top of the full page (media box); the text from the visible part (crop box) is cy higher */
-            const page = await doc.getPage(band[0]), tc = await page.getTextContent(), top = page.view[3] + (m.cy || 0);
-            const x0 = m.x0 || m.W * 0.092, want = new RegExp(`^\\s*(0?${it.q}\\.?)(\\s|$)`);
-            for (const t of tc.items) {
-              const s = t.str || "", mt = s.match(want), x = t.transform[4], base = top - t.transform[5], size = Math.hypot(t.transform[2], t.transform[3]) || t.height || 11;
-              if (mt && x < x0 + 60 && base > band[1] && base < band[1] + 60) {
-                /* a run like "5. The curve…": cover just the number */
-                const w = s.trim().length > mt[1].length ? (t.width || 0) * (mt[0].trimEnd().length / s.length) : (t.width || size * 0.6 * mt[1].length);
-                return { x0: x - 1.5, x1: x + (w || size * 0.55 * mt[1].length) + 1, y0: base - size * 0.85, y1: base + size * 0.3 };
-              }
-            }
-            return null;
-          });
-        } catch (e) { return null; }
-      };
-
-      /* the paper's own furniture inside a band, to cover: the grey rules down the sides of the writing area, and the
-         line under a question's total. Found on the rendered page: a thin line running down most of the band within
-         24 pt of either side, or one running across most of it at its foot (only under the question's last band) */
-      const furniture = async (it, m, pn, x0, x1, t, b, last, findNum) => {
-        try {
-          return await window.Viewer.withDoc(it.src, async doc => {
-            const S = 2, page = await doc.getPage(pn), vp = page.getViewport({ scale: S });
-            const cx = m.cx || 0, cy = m.cy || 0;
-            const c0 = Math.max(0, Math.floor((x0 - cx) * S)), c1 = Math.min(Math.ceil(vp.width), Math.ceil((x1 - cx) * S));
-            const r0 = Math.max(0, Math.floor((t - cy) * S)), r1 = Math.min(Math.ceil(vp.height), Math.ceil((b - cy) * S));
-            const W = c1 - c0, H = r1 - r0; if (W < 20 || H < 20) return [];
-            const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-            const g = cv.getContext("2d", { willReadFrequently: true });
-            g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
-            await page.render({ canvasContext: g, viewport: vp, transform: [1, 0, 0, 1, -c0, -r0] }).promise;
-            const px = g.getImageData(0, 0, W, H).data, inked = (x, y) => { const i = (y * W + x) * 4; return px[i] + px[i + 1] + px[i + 2] < 600; };
-            const rects = [], pt = v => v / S, edge = Math.min(W, 24 * S);
-            /* sides: columns inked down 75% of the band (short bands too: a total line with the rule beside it), in runs at most 4 pt wide */
-            if (H > 12 * S) {
-              const col = x => { let n = 0; for (let y = 0; y < H; y++) if (inked(x, y)) n++; return n; };
-              const runs = (from, to) => { let start = -1; for (let x = from; x <= to; x++) {
-                const on = x < to && col(x) > 0.75 * H;
-                if (on && start < 0) start = x;
-                if (!on && start >= 0) { if (x - start <= 4 * S) {
-                  /* the rule, closely (answer lines can start just beside it), and wider at its ends, where it hooks round */
-                  const l = x0 + pt(start), r = x0 + pt(x);
-                  rects.push({ x0: l - 2, x1: r + 2, y0: t - 1, y1: b + 1 }, { x0: l - 7, x1: r + 7, y0: t - 1, y1: t + 6 }, { x0: l - 7, x1: r + 7, y0: b - 6, y1: b + 1 });
-                } start = -1; }
-              } };
-              runs(0, edge); runs(W - edge, W);
-            }
-            /* foot: a row inked across 70% of the width, in the last 16 pt, at most 3 pt thick */
-            if (last) {
-              const row = y => { let n = 0; for (let x = 0; x < W; x++) if (inked(x, y)) n++; return n; };
-              let start = -1;
-              for (let y = Math.max(0, H - 16 * S); y <= H; y++) {
-                const on = y < H && row(y) > 0.7 * W;
-                if (on && start < 0) start = y;
-                if (!on && start >= 0) { if (y - start <= 3 * S) {
-                  /* the line and anything under it, starting just above it (a total can sit 1.5 pt over it); wider at its two
-                     ends, where it meets the side rules' hooks */
-                  const top = t + pt(start);
-                  rects.push({ x0: x0 - 1, x1: x1 + 1, y0: top - 0.6, y1: b + 1 }, { x0: x0 - 1, x1: x0 + 10, y0: top - 3, y1: b + 1 }, { x0: x1 - 10, x1: x1 + 1, y0: top - 3, y1: b + 1 });
-                } start = -1; }
-              }
-            }
-            /* a scanned paper has no text to find the question's number in: on its first line, a short run of ink near
-               the left with a clear gap after it is the number (the question's text starts further in) */
-            if (findNum) {
-              const sides = rects.filter(r => r.y1 - r.y0 > (b - t) * 0.5).map(r => [Math.floor((r.x0 - x0) * S), Math.ceil((r.x1 - x0) * S)]);
-              const free = x => !sides.some(([a, z]) => x >= a && x <= z);
-              const lim = Math.min(W, 80 * S), rowInk = y => { for (let x = 0; x < lim; x++) if (free(x) && inked(x, y)) return true; return false; };
-              let ya = -1, yb = -1;
-              for (let y = 0; y < Math.min(H, 40 * S); y++) { if (rowInk(y)) { if (ya < 0) ya = y; yb = y; } else if (ya >= 0) break; }
-              if (ya >= 0 && yb - ya < 20 * S) {
-                const cols = []; for (let x = 0; x < W; x++) { let on = false; for (let y = ya; y <= yb && !on; y++) on = free(x) && inked(x, y); cols.push(on); }
-                const runs = []; let st = -1, gapAt = -1;
-                for (let x = 0; x <= W; x++) {
-                  const on = x < W && cols[x];
-                  if (on) { if (st < 0) st = x; gapAt = -1; }
-                  else if (st >= 0) { if (gapAt < 0) gapAt = x; if (x - gapAt >= 3 * S || x === W) { runs.push([st, gapAt]); st = -1; gapAt = -1; } }
-                }
-                const [n, next] = runs;
-                if (n && n[0] < 45 * S && n[1] - n[0] < 22 * S && (!next || next[0] - n[1] >= 6 * S))
-                  rects.push({ x0: x0 + pt(n[0]) - 1.5, x1: x0 + pt(n[1]) + 1.5, y0: t + pt(ya) - 1.5, y1: t + pt(yb) + 1.5 });
-              }
-            }
-            cv.width = cv.height = 0;
-            return rects;
-          });
-        } catch (e) { return []; }
-      };
+      const { clean, whole, pick, ref, qMarks, bandsOf, numberBox, furniture } = qbSlicer(data, qbWs.parts);
 
       /* page layout */
       const PW = 595.28, PH = 841.89, M = 42, TOP = PH - 46, BOTTOM = 58, COLW = PW - 2 * M;
@@ -1288,8 +1378,42 @@
         if (items.length > fits) pg.drawText(`… and ${items.length - fits} more`, { x: 56, y: 56, size: 10, font, color: grey });
       }
 
+      /* students build from the question pictures (cut the same way; the papers aren't theirs to open); the teacher
+         from the papers themselves, which stay sharp at any zoom */
+      const usePics = !seesPapers();
+      const picBytes = async p => {
+        const r = await fetch(qbPicUrl(p.src, p.n, data)); if (!r.ok) throw new Error(r.status);
+        const bmp = await createImageBitmap(await r.blob()), c = document.createElement("canvas");
+        const y0 = p.crop ? Math.round(bmp.height * p.crop[0] / 1000) : 0, y1 = p.crop ? Math.round(bmp.height * p.crop[1] / 1000) : bmp.height;
+        c.width = bmp.width; c.height = Math.max(1, y1 - y0); c.getContext("2d").drawImage(bmp, 0, y0, bmp.width, y1 - y0, 0, 0, bmp.width, y1 - y0); bmp.close?.();
+        const png = await new Promise(ok => c.toBlob(ok, "image/png")); c.width = c.height = 0;
+        return new Uint8Array(await png.arrayBuffer());
+      };
+      const drawPic = async p => {
+        const img = await out.embedPng(await picBytes(p));
+        let w = COLW, h = COLW * p.h / 1000;
+        if (h > TOP - BOTTOM) { w *= (TOP - BOTTOM) / h; h = TOP - BOTTOM; }
+        if (page && room() < h && y >= TOP - 30) { w *= room() / h; h = room(); }
+        if (!page || room() < h) newPage();
+        page.drawImage(img, { x: M, y: y - h, width: w, height: h });
+        y -= h + 6;
+      };
+      /* a question's pictures for the worksheet: its opening lines and the parts kept, or the question (or part) as shown */
+      const wsPics = it => {
+        const pk = pick(it);
+        if (pk && pk.w.pp) return [...(pk.w.ps || []).map(r => qbPic(pk.w.src, r)),
+          ...pk.w.parts.filter(p => pk.sel.includes(p.l)).flatMap(p => ((pk.w.pp[p.l] || {}).q || []).map(r => qbPic(pk.w.src, r)))];
+        return qbPics(it, data);
+      };
+
       /* the questions */
       for (const [k, it] of items.entries()) {
+        if (usePics) {
+          const pics = wsPics(it); if (!pics || !pics.length) continue;
+          heading(k + 1, ref(it), COLW * pics[0].h / 1000);
+          for (const p of pics) await drawPic(p);
+          y -= 18; continue;
+        }
         const m = data.pdfs[it.src], doc = await load(it.src), bands = bandsOf(it); if (!bands.length) continue;
         const x0 = (m.x0 || m.W * 0.092) - 4, x1 = (m.x1 || m.W * 0.905) + 6;
         const num = await numberBox(it, bands[0], m);
@@ -1322,6 +1446,13 @@
             y -= 40;
           }
           for (const [n, it] of written) {
+            if (usePics) {
+              const pk = pick(it), pics = pk ? qbAnsPics(pk.w, data, pk.sel) : qbAnsPics(it, data);
+              if (!pics || !pics.length) continue;
+              heading(n, `${ref(it)} mark scheme`, COLW * pics[0].h / 1000);
+              for (const p of pics) await drawPic(p);
+              y -= 18; continue;
+            }
             const msDoc = await load(it.ms), pc = msDoc.getPageCount();
             /* the page as seen: a page stored on its side is seen the other way round */
             const seen = pn => { const pg = msDoc.getPage(pn - 1), r = pg.getRotation().angle % 180 !== 0; return r ? [pg.getHeight(), pg.getWidth()] : [pg.getWidth(), pg.getHeight()]; };
@@ -1471,6 +1602,42 @@
     const h = box.querySelector("[data-qb-hprog]"); if (h) h.innerHTML = qbHeadProg(inTopic);
     qbSummary(data, key);
   }
+  /* ----- Questions as pictures (tools/qimg/cut.py): every question cut the way the worksheet builder cuts it (side
+     rules, total line and the question's number covered), packed one file per paper and sent one picture at a time
+     (/qi/..., functions/_middleware.js). So nobody needs the paper itself to see a question. ----- */
+  const qbPicUrl = (src, n, data) => `/qi/${src.replace(/^\/files\//, "").replace(/\.pdf$/, "")}/${n}?v=${(data.packs || {})[src] || ""}`;
+  const qbWholeOf = (it, data) => it.part ? data.items.find(x => x.src === it.src && x.q === it.q && !x.part) : it;
+  /* a picture reference: [n, h] is picture n of the pack (h: its height per 1000 of its width); [n, h, top, bottom] is
+     a crop of it (a part, or a question's opening lines, cut from the whole question), top and bottom per 1000 of its height.
+     As shown: { src, n, h (shown height per 1000 of width), full (the whole picture's), crop, ctx } */
+  const qbPic = (src, [n, h, top, bot], extra) => ({ src, n, full: h, h: top == null ? h : h * (bot - top) / 1000, crop: top == null ? null : [top, bot], ...extra });
+  /* a question's pictures, in order (a part card: the question's opening lines, any earlier part it needs, then itself) */
+  function qbPics(it, data) {
+    if (it.pq) return it.pq.map(r => qbPic(it.src, r));
+    const w = it.part && qbWholeOf(it, data), own = w && w.pp && w.pp[it.part];
+    if (!own || !own.q) return null;
+    const ctx = (it.ctx && it.ctx.parts || []).flatMap(l => ((w.pp[l] || {}).q || []).map(r => qbPic(it.src, r, { ctx: l })));
+    return [...(w.ps || []).map(r => qbPic(it.src, r)), ...ctx, ...own.q.map(r => qbPic(it.src, r))];
+  }
+  /* its mark scheme rows as pictures; a worksheet keeping some parts: just theirs */
+  function qbAnsPics(it, data, picked) {
+    const w = qbWholeOf(it, data);
+    if (picked && w && w.pp && picked.every(l => w.pp[l] && w.pp[l].a)) return picked.flatMap(l => w.pp[l].a.map(r => qbPic(w.ms, r)));
+    return it.pa ? it.pa.map(r => qbPic(it.ms, r)) : null;
+  }
+  /* the element for a picture: the picture itself, or a frame showing just its crop */
+  const qbPicImg = (p, data, cls = "") => {
+    const im = new Image(1000, p.full); im.decoding = "async"; im.alt = ""; im.draggable = false;
+    im.src = qbPicUrl(p.src, p.n, data);
+    if (!p.crop) { im.className = "qb-pic" + (cls ? " " + cls : ""); return im; }
+    const fr = document.createElement("div"); fr.className = "qb-pic qb-crop" + (cls ? " " + cls : "");
+    fr.style.aspectRatio = `1000 / ${Math.max(1, p.h).toFixed(1)}`;
+    im.style.marginTop = `${(-p.crop[0] * p.full / 10000).toFixed(3)}%`;   /* % of the width: top/1000 of a picture full/1000 of the width tall */
+    fr.appendChild(im); return fr;
+  };
+  /* all of them loaded (or failed): a card is shown when its pictures are ready, like the drawn slices were */
+  const qbLoaded = els => Promise.all(els.map(el => el.tagName === "IMG" ? el : el.querySelector("img")).map(im => im.complete && im.naturalWidth ? 1 : new Promise((ok, no) => { im.onload = ok; im.onerror = no; })));
+
   /* ----- Show answer: the question's own rows of its mark scheme, cut out and drawn under the question ----- */
   const qbHasAns = i => !i.mcq && i.ms && i.msPage;
   /* where a question's answer runs in its mark scheme: [page, top, bottom] in points on the page as seen.
@@ -1514,6 +1681,21 @@
   async function qbAnswer(el, it, data) {
     el.innerHTML = `<p class="qb-ans-msg">Loading the mark scheme…</p>`;
     const token = el._ans = Math.random();
+    const note = () => { const n = document.createElement("p"); n.className = "qb-ans-note";
+      n.innerHTML = `Mark scheme · ${esc(it.series)} ${esc(it.paper)} Q${it.q}${it.part ? ` part (${it.part})` : ""}. Then mark how it went below.`; return n; };
+    const pics = qbAnsPics(it, data);
+    if (pics) {
+      try {
+        const ims = pics.map(p => qbPicImg(p, data));
+        await qbLoaded(ims);
+        if (el._ans !== token) return;
+        el.replaceChildren(note(), ...ims);
+      } catch (e) {
+        if (el._ans === token) el.innerHTML = `<p class="qb-ans-msg">The mark scheme couldn't load. Check your connection and try again.</p>`;
+      }
+      return;
+    }
+    if (!seesPapers()) { el.innerHTML = `<p class="qb-ans-msg">This question's mark scheme rows aren't available.</p>`; return; }
     try {
       await window.Viewer.withDoc(it.ms, async doc => {
         const sizes = {};
@@ -1549,6 +1731,8 @@
     </div>`;
   }
   function qbAspect(i, data) {
+    const pics = qbPics(i, data);
+    if (pics) return (1000 / Math.max(1, pics.reduce((a, p) => a + p.h, 0))).toFixed(4);
     const m = data.pdfs[i.src]; const w = (m.x1 || m.W * 0.905) - (m.x0 || m.W * 0.092);
     const h = i.segs.reduce((a, s) => a + (s[2] - s[1]), 0) + 4 * Math.max(0, i.segs.length - 1);
     return (w / Math.max(h, 1)).toFixed(4);
@@ -1597,7 +1781,31 @@
     }
   }
   async function qbDraw(el, data, token) {
-    const it = data.items.find(x => x.id === el.dataset.qbSnip); if (!it || !window.Viewer?.withDoc) return;
+    const it = data.items.find(x => x.id === el.dataset.qbSnip); if (!it) return;
+    const pics = qbPics(it, data);
+    if (pics) {
+      try {
+        const frag = document.createDocumentFragment(), ims = [];
+        let lastCtx = null;
+        for (const p of pics) {
+          /* earlier parts this part needs: labelled and faded, so the part itself stands out */
+          if (p.ctx && !lastCtx) { const lb = document.createElement("p"); lb.className = "qb-ctx-label"; lb.textContent = `From part${it.ctx.parts.length > 1 ? "s" : ""} ${it.ctx.parts.map(l => `(${l})`).join(" ")}`; frag.appendChild(lb); }
+          lastCtx = p.ctx || null;
+          const im = qbPicImg(p, data, p.ctx ? "qb-ctx" : ""); ims.push(im); frag.appendChild(im);
+        }
+        await qbLoaded(ims);
+        if (el._qb !== token) return;
+        el.dataset.ar = el.style.getPropertyValue("--ar") || el.dataset.ar || "";
+        el.replaceChildren(frag); el.classList.add("ready"); el.style.removeProperty("--ar");
+      } catch (e) {
+        if (el._qb !== token) return;
+        el.innerHTML = `<p class="qb-err">This question couldn't load. Check your connection and reload the page.</p>`;
+      }
+      return;
+    }
+    /* no pictures: the teacher's page draws from the paper; a student's says so (the papers aren't theirs to open) */
+    if (!seesPapers()) { if (el._qb === token) el.innerHTML = `<p class="qb-err">This question isn't available yet.</p>`; return; }
+    if (!window.Viewer?.withDoc) return;
     const m = data.pdfs[it.src], x0 = m.x0 || m.W * 0.092, x1 = m.x1 || m.W * 0.905, cx = m.cx || 0, cy = m.cy || 0;
     const frag = document.createDocumentFragment();
     const drop = () => frag.querySelectorAll("canvas").forEach(c => { c.width = 0; c.height = 0; });

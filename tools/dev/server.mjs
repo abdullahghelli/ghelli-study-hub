@@ -1,60 +1,45 @@
-/* Local test server: the static site plus the /api function, with a SQLite file standing in for Cloudflare D1.
-   Sign-in without Google is allowed (DEV_LOGIN), so never expose this server to the internet.
+/* Local test server, standing in for Cloudflare Pages: the static site, the login wall (functions/_middleware.js, with
+   the routes in _routes.json), the /api function, Cloudflare's ASSETS binding, and SQLite standing in for D1.
+   Sign-in without Google is allowed (DEV_LOGIN: POST /api/auth/dev with an email), so never expose this server to the
+   internet; DEV_LOGIN must never be set on the live site.
 
    node --no-warnings tools/dev/server.mjs [port] [db file]
-     TEACHER_EMAILS=you@example.com  sets the teacher accounts (default teacher@example.com) */
-import http from "node:http";
-import fs from "node:fs";
-import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
-const PORT = +process.argv[2] || 8790;
-const sqlite = new DatabaseSync(process.argv[3] || ":memory:");
-const api = await import(pathToFileURL(path.join(ROOT, "functions/api/[[path]].js")).href);
-
-/* the parts of D1's API the function uses */
+     TEACHER_EMAILS=you@example.com  sets the teacher accounts (default teacher@test.local) */
+import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", ".."), PORT = +process.argv[2] || 8790;
+const { onRequest } = await import(path.join(ROOT, "functions/api/[[path]].js") + "?t=" + Date.now());
+const mwFile = path.join(ROOT, "functions/_middleware.js");
+const mw = fs.existsSync(mwFile) ? (await import(mwFile + "?t=" + Date.now())).onRequest : null;
+/* the routes Cloudflare sends past the functions (_routes.json exclude) */
+const routes = fs.existsSync(path.join(ROOT, "_routes.json")) ? JSON.parse(fs.readFileSync(path.join(ROOT, "_routes.json"))) : { exclude: [] };
+const excluded = p => routes.exclude.some(r => r.endsWith("/*") ? p.startsWith(r.slice(0, -1)) : p === r);
+const sql = new DatabaseSync(process.argv[3] || ":memory:");
 class Stmt {
-  constructor(sql, args = []) { this.sql = sql; this.args = args; }
-  bind(...args) { return new Stmt(this.sql, args); }
-  _s() { return sqlite.prepare(this.sql); }
-  async first() { return this._s().get(...this.args) ?? null; }
-  async all() { return { results: this._s().all(...this.args) }; }
-  async run() { const r = this._s().run(...this.args); return { meta: { last_row_id: Number(r.lastInsertRowid), changes: r.changes } }; }
+  constructor(q, args = []) { this.q = q; this.args = args; }
+  bind(...a) { return new Stmt(this.q, a); }
+  async first() { return this.run_("get") ?? null; }
+  async all() { return { results: this.run_("all") }; }
+  async run() { const r = sql.prepare(this.q).run(...this.args); return { meta: { last_row_id: Number(r.lastInsertRowid), changes: r.changes } }; }
+  run_(m) { const p = sql.prepare(this.q); const r = p[m](...this.args); return m === "all" ? r.map(x => ({ ...x })) : r ? { ...r } : r; }
 }
-const DB = {
-  prepare: sql => new Stmt(sql),
-  async batch(stmts) {
-    sqlite.exec("BEGIN");
-    try { const out = []; for (const s of stmts) out.push(await (/^\s*select/i.test(s.sql) ? s.all() : s.run())); sqlite.exec("COMMIT"); return out; }
-    catch (e) { sqlite.exec("ROLLBACK"); throw e; }
-  },
-};
-const env = { DB, GOOGLE_CLIENT_ID: "", TEACHER_EMAILS: process.env.TEACHER_EMAILS || "teacher@example.com", DEV_LOGIN: "1" };
-
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
-  ".svg": "image/svg+xml", ".png": "image/png", ".pdf": "application/pdf", ".xml": "application/xml", ".txt": "text/plain" };
-function staticFile(p) {
-  const safe = path.normalize(decodeURIComponent(p)).replace(/^(\.\.[/\\])+/, "");
-  for (const f of [safe, safe + ".html", path.join(safe, "index.html")]) {
-    const full = path.join(ROOT, f);
-    if (full.startsWith(ROOT) && fs.existsSync(full) && fs.statSync(full).isFile()) return full;
-  }
-  return path.join(ROOT, "index.html");   /* like Cloudflare Pages: an unknown address gets the app */
+const DB = { prepare: q => new Stmt(q), batch: async st => { const out = []; for (const s of st) out.push(await s.run()); return out; } };
+const env = { DB, DEV_LOGIN: "1", TEACHER_EMAILS: process.env.TEACHER_EMAILS || "teacher@test.local" };
+const TYPES = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".json": "application/json", ".pdf": "application/pdf", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".xml": "text/xml", ".txt": "text/plain", ".mjs": "text/javascript", ".webp": "image/webp" };
+function staticFile(u) {
+  let f = path.join(ROOT, decodeURIComponent(u.pathname));
+  if (fs.existsSync(f + ".html")) f += ".html";
+  else if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) f = fs.existsSync(path.join(f, "index.html")) ? path.join(f, "index.html") : path.join(ROOT, "index.html");
+  return new Response(fs.readFileSync(f), { status: 200, headers: { "content-type": TYPES[path.extname(f)] || "application/octet-stream" } });
 }
-
-http.createServer(async (req, res) => {
-  const u = new URL(req.url, `http://${req.headers.host}`);
-  if (u.pathname.startsWith("/api/")) {
-    const chunks = []; for await (const c of req) chunks.push(c);
-    const request = new Request(u, { method: req.method, headers: req.headers, body: ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks) });
-    const r = await api.onRequest({ request, env, params: {} });
-    const headers = {}; r.headers.forEach((v, k) => { headers[k] = v; });
-    res.writeHead(r.status, headers); res.end(Buffer.from(await r.arrayBuffer()));
-    return;
-  }
-  const f = staticFile(u.pathname);
-  res.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream", "cache-control": "no-store" });
-  fs.createReadStream(f).pipe(res);
-}).listen(PORT, () => console.log(`http://localhost:${PORT}  (teachers: ${env.TEACHER_EMAILS})`));
+env.ASSETS = { fetch: async r => staticFile(new URL(typeof r === "string" ? r : r.url)) };
+http.createServer(async (rq, rs) => {
+  const u = new URL(rq.url, "http://localhost:" + PORT);
+  const chunks = []; for await (const c of rq) chunks.push(c);
+  const req = new Request(u, { method: rq.method, headers: rq.headers, body: ["GET", "HEAD"].includes(rq.method) ? undefined : Buffer.concat(chunks) });
+  const inner = async () => u.pathname.startsWith("/api/") ? onRequest({ request: req, env, params: { path: u.pathname.slice(5).split("/") } }) : staticFile(u);
+  let res;
+  try { res = mw && !excluded(u.pathname) ? await mw({ request: req, env, next: inner }) : await inner(); }
+  catch (e) { console.error(e); res = new Response("server error: " + e.message, { status: 500 }); }
+  const h = {}; res.headers.forEach((v, k) => h[k] = v); rs.writeHead(res.status, h); rs.end(Buffer.from(await res.arrayBuffer()));
+}).listen(PORT, () => console.log("local site on", PORT));
