@@ -19,7 +19,28 @@ const K = (...p) => p.join("/");
    a new one, and each page names the site's version (gsh-version), which the site compares with /version.json to
    load afresh after an update. So run this after ANY change to assets/*.js or style.css, not just data. */
 const crypto = require("crypto");
-const ASSETS = ["data.js", "inkstore.js", "viewer.js", "cardink.js", "account.js", "app.js", "style.css"];
+/* Question banks: the site never shows a question's text (only the tagging tools read it) or the "checked" flag,
+   and they were over a third of every bank. Moved here to tools/qbank/text/<bank>.json ({ id: { text, checked } },
+   added to, never emptied), so a bank rebuilt by any tools/qbank script is slimmed the next time this runs. */
+{
+  const QB = path.join(ROOT, "assets/qbank"), SIDE = path.join(ROOT, "tools/qbank/text");
+  fs.mkdirSync(SIDE, { recursive: true });
+  let moved = 0;
+  for (const f of fs.readdirSync(QB).filter(f => f.endsWith(".json"))) {
+    const d = JSON.parse(fs.readFileSync(path.join(QB, f), "utf8"));
+    if (!Array.isArray(d.items) || !d.items.some(i => "text" in i || "checked" in i)) continue;
+    const sp = path.join(SIDE, f), side = fs.existsSync(sp) ? JSON.parse(fs.readFileSync(sp, "utf8")) : {};
+    for (const i of d.items) {
+      if (!("text" in i) && !("checked" in i)) continue;
+      side[i.id] = { ...(side[i.id] || {}), ...("text" in i ? { text: i.text } : {}), ...("checked" in i ? { checked: i.checked } : {}) };
+      delete i.text; delete i.checked; moved++;
+    }
+    fs.writeFileSync(sp, JSON.stringify(side));
+    fs.writeFileSync(path.join(QB, f), JSON.stringify(d));
+  }
+  if (moved) console.log("question banks: text of", moved, "questions moved to tools/qbank/text");
+}
+const ASSETS = ["data.js", "inkstore.js", "viewer.js", "viewer-ui.js", "cardink.js", "account.js", "app.js", "style.css"];
 const hashOf = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets", f))).digest("hex").slice(0, 10);
 const VER = Object.fromEntries(ASSETS.map(f => [f, hashOf(f)]));
 const SITE_VERSION = crypto.createHash("sha256").update(JSON.stringify(VER)).digest("hex").slice(0, 10);

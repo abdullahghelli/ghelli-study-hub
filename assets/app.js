@@ -269,7 +269,7 @@
       ${acct ? `<div class="home-acct" id="home-acct" aria-live="polite"></div>` : ""}
       <h1>What are you revising?</h1>
       <p class="lede">Every past paper question, sorted by topic and checked against the mark scheme.</p>
-      <p class="home-free"><span>Free</span><span>No ads</span><span>No sign-up needed</span></p>
+      <p class="home-free"><span>For Ghelli tutoring students</span><span>No ads</span><span>Write your answers on any question</span></p>
       ${cont}
       <section class="home-sec">
         <div class="sec-head"><h2>Your specs</h2><button type="button" class="qb-btn ${homePicking ? "primary" : ""}" data-home-edit>${homePicking ? "Done" : chosen.length ? "Change" : "Choose your specs"}</button></div>

@@ -8,6 +8,7 @@
      signed out, it comes back empty, enough to draw the sign-in page and nothing more.
    · Signed out: pages go to /sign-in (and come back after), the question banks and chapters answer 401.
    · Students: no past-papers pages (they go home); the teacher keeps them.
+   · The repo's working files (/tools, /functions, README.md, _routes.json, _headers) answer 404, even signed in.
    · Every page is told who is looking (<meta name="gsh-role">: teacher, student or empty) so it can show the right
      things straight away, and is kept out of search engines (the site isn't meant to be found). */
 
@@ -45,6 +46,8 @@ export async function onRequest(ctx) {
   const { request: req, env, next } = ctx;
   const url = new URL(req.url), p = url.pathname;
   if (p.startsWith("/api/")) return next();
+  /* the repo's own working files (tools, server code, notes, Cloudflare settings) are never served, to anyone */
+  if (/^\/(tools|functions)\/|^\/(README\.md|_routes\.json|_headers)$/.test(p)) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store", "x-robots-tag": NOINDEX } });
   const isData = p === "/assets/data.js";
   const role = isOpen(p) && !isData && !p.endsWith(".html") && p !== "/sign-in" && p !== "/privacy" ? null : await roleOf(req, env);
   if (isData && !role) return new Response(EMPTY_DATA, { status: 200, headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store", "x-robots-tag": NOINDEX } });
