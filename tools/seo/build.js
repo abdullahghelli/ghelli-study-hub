@@ -1,10 +1,11 @@
-/* Pages for search engines: for every page worth finding (home, the subjects with past papers or a question bank,
-   their topics, question banks and past paper pages) a copy of index.html with that page's own title, description,
-   canonical link and a plain-HTML summary inside #page (the site's script replaces it as soon as it runs), plus
-   sitemap.xml and robots.txt.
+/* The site's page files, and the version stamps every page uses.
 
-   Each page is written as <path>.html (Cloudflare Pages serves /a/b from /a/b.html). Run it after changing
-   assets/data.js or a question bank:   node tools/seo/build.js
+   The site is only for signed-in students (functions/_middleware.js) and isn't listed by search engines, so there
+   are no longer copies of each page with its contents written in for them: index.html is an empty shell, which
+   Cloudflare serves for every address, and the app draws the page once someone is signed in. The only other page is
+   the privacy policy, which anyone can read. Copies written before are removed (they held each page's summary).
+
+   Run it after ANY change to assets/*.js, style.css or a question bank:   node tools/seo/build.js
 */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const ROOT = path.join(__dirname, "..", "..");
@@ -130,9 +131,14 @@ for (const [key, L] of Object.entries(S.learn || {})) {
 add("/privacy", "Privacy policy", "What Ghelli Study Hub records when you use it or sign in, why, and how to have it deleted.",
   fs.readFileSync(path.join(ROOT, "assets/privacy.html"), "utf8"), "0.3");
 
-/* write the pages */
-let written = 0;
+/* write the pages: the home shell (empty: nothing to see until signed in) and the privacy policy; remove the rest */
+let written = 0, removed = 0;
 for (const p of pages) {
+  if (p.route !== "/" && p.route !== "/privacy") {
+    try { fs.unlinkSync(path.join(ROOT, p.route.slice(1) + ".html")); removed++; } catch (e) {}
+    continue;
+  }
+  if (p.route === "/") { p.title = "Ghelli Study Hub"; p.desc = "For students and teachers of Ghelli tutoring."; p.body = ""; }
   const canon = BASE + (p.route === "/" ? "/" : p.route);
   const head = `${START}<title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
@@ -149,4 +155,4 @@ for (const p of pages) {
 /* no sitemap: the site is only for signed-in students and isn't meant to be found */
 try { fs.unlinkSync(path.join(ROOT, "sitemap.xml")); } catch (e) {}
 fs.writeFileSync(path.join(ROOT, "robots.txt"), `# The site is only for signed-in students; nothing here is meant to be found by search engines.\nUser-agent: *\nDisallow: /\n`);
-console.log(written, "pages,", subjects.length, "subjects; robots.txt written (no sitemap)");
+console.log(written, "pages written,", removed, "old page copies removed; robots.txt written (no sitemap)");

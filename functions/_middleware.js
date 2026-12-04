@@ -4,6 +4,8 @@
    · Open to anyone: /sign-in, /privacy, the site's code and styles (/assets, except the question banks and
      chapters), /api (it checks sign-in itself), and the paper PDFs (/files): the papers are the exam boards' own and
      stay freely available at their addresses. Only the site's own features sit behind the sign-in.
+   · The site's contents list (/assets/data.js: subjects, topics, chapters, papers) goes only to signed-in people;
+     signed out, it comes back empty, enough to draw the sign-in page and nothing more.
    · Signed out: pages go to /sign-in (and come back after), the question banks and chapters answer 401.
    · Students: no past-papers pages (they go home); the teacher keeps them.
    · Every page is told who is looking (<meta name="gsh-role">: teacher, student or empty) so it can show the right
@@ -36,11 +38,16 @@ async function roleOf(req, env) {
 
 const NOINDEX = "noindex, nofollow, noarchive";
 
+/* the contents list as a signed-out visitor gets it: the site's name and nothing in it */
+const EMPTY_DATA = `window.SITE = { name: "Ghelli Study Hub", subjects: {}, levels: [], resourceTypes: [], files: {}, papers: {}, years: [], learn: {}, qbanks: {}, formulaSheets: {} };\n`;
+
 export async function onRequest(ctx) {
   const { request: req, env, next } = ctx;
   const url = new URL(req.url), p = url.pathname;
   if (p.startsWith("/api/")) return next();
-  const role = isOpen(p) && !p.endsWith(".html") && p !== "/sign-in" && p !== "/privacy" ? null : await roleOf(req, env);
+  const isData = p === "/assets/data.js";
+  const role = isOpen(p) && !isData && !p.endsWith(".html") && p !== "/sign-in" && p !== "/privacy" ? null : await roleOf(req, env);
+  if (isData && !role) return new Response(EMPTY_DATA, { status: 200, headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store", "x-robots-tag": NOINDEX } });
 
   if (role === "") {
     if (!isOpen(p)) {
@@ -58,7 +65,7 @@ export async function onRequest(ctx) {
   if (!type.includes("text/html")) {
     const out = new Response(res.body, res);
     out.headers.set("x-robots-tag", NOINDEX);
-    if (p.startsWith("/assets/qbank/") || p.startsWith("/assets/learn/")) out.headers.set("cache-control", "private, no-cache");
+    if (isData || p.startsWith("/assets/qbank/") || p.startsWith("/assets/learn/")) out.headers.set("cache-control", "private, no-cache");
     return out;
   }
   /* a page: say who is looking, and keep it out of search engines and shared caches */
