@@ -1360,3 +1360,6 @@ body.mk-on .page{padding-bottom:300px}
 .qb-scratch{display:inline-flex;align-items:center;gap:6px}
 .qb-scratch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .qb-scratch.on{color:var(--accent)}
+
+/* signed out: only signing in (the rest of the site needs it) */
+body.signed-out #searchBtn, body.signed-out #homeBtn { display: none; }

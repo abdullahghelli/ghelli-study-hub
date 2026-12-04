@@ -71,6 +71,15 @@
     for (const L of S.levels) for (const t in L.tracks) for (const s in L.tracks[t].subjects) fn(L, t, s, L.tracks[t].subjects[s]);
   }
 
+  /* ---------- Who is looking ---------- */
+  /* The site is for the teacher's own students (functions/_middleware.js): the server tells each page who is
+     looking. Signed out: only the sign-in and privacy pages. Students: everything but the papers themselves
+     (no past-papers pages, no paper viewer; questions come as cards, quizzes and worksheets). The teacher: all. */
+  const ROLE_TAG = document.querySelector('meta[name="gsh-role"]');
+  const role = () => ROLE_TAG ? ROLE_TAG.content : (window.GSHAccount?.user()?.role || "");
+  const seesPapers = () => role() === "teacher";
+  const OPEN_PAGES = ["sign-in", "privacy"];
+
   /* ---------- Routing ---------- */
   const ACCT = ["sign-in", "my-work", "teacher", "privacy"];   /* pages drawn by account.js */
   function parse(path) {
@@ -125,6 +134,7 @@
   function renderSide(r) {
     if (r.mode === "papers") r = { kind: r.kind, l: r.l, mode: r.mode, quiet: true };
     const path = location.pathname;
+    if (!role()) { $("#side").innerHTML = `<a class="brand" href="/sign-in"><img src="/assets/favicon.svg" alt="">${esc(S.name)}</a><div class="side-foot"><a href="/privacy">Privacy</a></div>`; return; }
     let h = `<a class="brand" href="/"><img src="/assets/favicon.svg" alt="">${esc(S.name)}</a>
       <a class="nav ${path === "/" ? "on" : ""}" href="/">${icon.home}Home</a>
       <button class="nav" data-act="search">${icon.search}Search</button>`;
@@ -143,7 +153,7 @@
     const tools = [Object.keys(S.formulaSheets || {}).length && `<a class="nav ${path === "/formula-sheets" ? "on" : ""}" href="/formula-sheets">${icon.sigma}Formula sheets</a>`,
       (S.examDates || []).length && `<a class="nav ${path === "/exam-dates" ? "on" : ""}" href="/exam-dates">${icon.clock}Exam dates</a>`].filter(Boolean);
     if (tools.length) h += `<div class="side-label">Exam prep</div>` + tools.join("");
-    const bms = window.Viewer ? window.Viewer.Bookmarks.all() : [];
+    const bms = window.Viewer && seesPapers() ? window.Viewer.Bookmarks.all() : [];
     if (bms.length) h += `<div class="side-label">PDF bookmarks</div>`;
     h += bms.length
       ? bms.slice(0, 12).map(b => `<div class="bm"><button class="nav" data-bm='${esc(JSON.stringify({ src: b.src, page: b.page }))}' title="${esc(b.title)} · page ${b.page}">${bmIcon}<span class="bm-t">${esc(b.title)}</span><span class="bm-p">p.${b.page}</span></button><button class="bm-x" data-bm-x='${esc(JSON.stringify({ src: b.src, page: b.page }))}' aria-label="Remove bookmark">×</button></div>`).join("")
@@ -171,7 +181,7 @@
           <span class="lvl-boards">${L.groups.flatMap(g => g.tracks.map(t => esc(L.tracks[t].name))).join(" · ")}</span>
           ${icon.arrow}
         </a>`).join("") + `</div>`;
-  const paperCount = (l, t, s) => Object.keys(S.papers[K(l, t, s)] || {}).length;
+  const paperCount = (l, t, s) => seesPapers() ? Object.keys(S.papers[K(l, t, s)] || {}).length : 0;
   /* only what has something in it is shown: a subject with papers, a question bank or files; the boards and levels
      holding one. The rest stay in data.js and appear by themselves once they get content. */
   const hasBank = (l, t, s) => !!(S.qbanks || {})[K(l, t, s)];
@@ -364,7 +374,7 @@
     return h + `<nav class="pager">${prev}${next}</nav>`;
   }
 
-  let paperChoices = null;
+  let paperChoices = null, paperBank = "";
   function vPapers({ l, t, s }) {
     const c = course(l, t, s), T = track(l, t);
     crumbs([...trackCrumbs(l, t), { t: subj(s).name, href: url.subject(l, t, s) }, { t: "Past papers" }]); setTitle(`${T.full} ${subj(s).name} past papers`);
@@ -386,6 +396,7 @@
     /* teachers: set one of these papers as work */
     paperChoices = window.GSHAccount?.isTeacher() ? seriesRows.flatMap(ser => cols.filter(([id]) => links[`${ser}|${id}|QP`]).map(([id, label]) => ({
       name: `${label} · ${ser}`, src: links[`${ser}|${id}|QP`], ms: links[`${ser}|${id}|MS`] || "", desc: `${T.full} ${subj(s).name} ${c.code}` }))) : null;
+    paperBank = K(l, t, s);
     return subjHead(l, t, s, "papers") + `
       <div class="pp-head"><h2>By series</h2>${paperChoices && paperChoices.length ? `<button type="button" class="qb-btn" data-assign-paper>Assign a paper</button>` : ""}</div>
       <div class="pp"><table><thead><tr><th>Series</th>${cols.map(([, label]) => `<th>${esc(label)}</th>`).join("")}${hasER ? "<th>Report</th>" : ""}</tr></thead><tbody>${rows}</tbody></table></div>
@@ -490,11 +501,13 @@
         inks = await window.GSHAccount.loadCardInks(id, review ? reviewSid : null).catch(() => ({}));
       }
       catch (e) { qbToast(e.message); qz = null; render(); return; }
-      const ids = w.kind === "qs" ? w.payload.items.map(x => x.id).filter(iid => data.items.some(i => i.id === iid)) : [];
+      /* a set paper (from before papers were set as their questions) is its questions, in order */
+      const ids = w.kind === "qs" ? w.payload.items.map(x => x.id).filter(iid => data.items.some(i => i.id === iid))
+        : w.kind === "paper" ? data.items.filter(i => i.src === w.payload.src && !i.part).sort((a, b) => a.q - b.q).map(i => i.id) : [];
       if (!ids.length) { qbToast("That work has no questions from this bank"); qz = null; render(); return; }
       const res = {}; ids.forEach(iid => { if (w.marks[iid]) res[iid] = w.marks[iid]; });
       const first = ids.findIndex(iid => !res[iid]);
-      const parts = Object.fromEntries(w.payload.items.filter(x => x.parts && x.parts.length).map(x => [x.id, x.parts]));
+      const parts = Object.fromEntries((w.payload.items || []).filter(x => x.parts && x.parts.length).map(x => [x.id, x.parts]));
       qz = { ids, k: first < 0 ? ids.length - 1 : first, res, end: first < 0, work: { id: w.id, title: w.title, due: w.due, parts, sent: first < 0, inks } };
       /* a teacher looking over a student's work: their marks and writing, nothing can be changed */
       if (review) { qz.k = 0; qz.end = false; qz.work.sent = true; qz.work.review = w.student; qbProg = { key: "", map: { ...res } }; }
@@ -809,7 +822,7 @@
       if (tb) { st.topic = tb.dataset.qbTopic; st._sopen = false; render(); box.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
       if (e.target.closest("[data-qb-clear]")) { st.specs[st.topic] = []; render(); return; }
       if (e.target.closest("[data-qb-all]")) { st.specs[st.topic] = [...box.querySelectorAll("[data-qb-spec]:not(:disabled)")].map(x => x.dataset.qbSpec); render(); return; }
-      const act = e.target.closest("[data-qb-open]");
+      const act = seesPapers() && e.target.closest("[data-qb-open]");
       if (act) act.closest("[data-qb-card]")?.classList.add("seen");
       if (act) {
         const it = data.items.find(x => x.id === act.dataset.qbId);
@@ -1382,7 +1395,7 @@
         ${qbHasAns(i) ? `<button class="qb-btn ans" data-qb-ans="${i.id}" aria-expanded="false">Show answer</button>` : ""}
         ${i.ms && !qbHasAns(i) && !i.mcq ? `<button class="qb-btn ms" data-qb-open="ms" data-qb-id="${i.id}">Mark scheme</button>` : ""}
         ${window.CardInk ? window.CardInk.button(i.id) : ""}
-        <button class="qb-btn" data-qb-open="paper" data-qb-id="${i.id}">Open paper</button>
+        ${seesPapers() ? `<button class="qb-btn" data-qb-open="paper" data-qb-id="${i.id}">Open paper</button>` : ""}
         ${qbPartsHtml(i)}${qbWsButton(i.id)}
       </footer>
     </article>`;
@@ -1614,7 +1627,7 @@
     } catch (e) {
       drop();
       if (el._qb !== token) return;
-      el.innerHTML = `<p class="qb-err">This question couldn't load. <button class="qb-btn" data-qb-open="paper" data-qb-id="${it.id}">Open question</button></p>`;
+      el.innerHTML = `<p class="qb-err">This question couldn't load. ${seesPapers() ? `<button class="qb-btn" data-qb-open="paper" data-qb-id="${it.id}">Open question</button>` : "Check your connection and reload the page."}</p>`;
     }
   }
   /* While a paper is open the question bank stops drawing (questions already drawn stay, so closing is instant)
@@ -1692,7 +1705,18 @@
   }
 
   function render() {
-    const r = parse(location.pathname);
+    let r = parse(location.pathname);
+    /* signed out: the sign-in page, then back here */
+    if (!role() && !OPEN_PAGES.includes(r.kind)) {
+      const here = location.pathname + location.search;
+      history.replaceState(null, "", "/sign-in" + (here !== "/" ? "?next=" + encodeURIComponent(here) : ""));
+      r = parse("/sign-in");
+    }
+    /* the papers are the teacher's: a student asking for them goes home */
+    if (!seesPapers() && (r.kind === "papers" || r.kind === "past-papers" || r.mode === "papers" || r.kind === "viewer")) {
+      history.replaceState(null, "", "/"); r = parse("/");
+    }
+    document.body.classList.toggle("signed-out", !role());
     $("#app").classList.remove("nav-open");
     if (r.kind !== "qbank") { $("#qb-ws-bar")?.remove(); document.body.classList.remove("ws-on"); }
     const page = $("#page");
@@ -1712,8 +1736,10 @@
     page.innerHTML = views[r.kind] ? views[r.kind](r) : ACCT.includes(r.kind) && window.GSHAccount ? window.GSHAccount.view(r.kind) : vTool(r.kind);
     renderSide(r);   /* after the page: it lists the subjects opened lately, this one included */
     /* search engines: a page that isn't there isn't indexed; the address of this page without a trailing slash */
+    /* the site isn't meant to be found: no page is listed by search engines */
     let rb = document.querySelector('meta[name="robots"]');
-    if (r.kind === "notfound" || (ACCT.includes(r.kind) && r.kind !== "privacy")) { if (!rb) { rb = document.createElement("meta"); rb.name = "robots"; document.head.appendChild(rb); } rb.content = "noindex"; } else rb?.remove();
+    if (!rb) { rb = document.createElement("meta"); rb.name = "robots"; document.head.appendChild(rb); }
+    rb.content = "noindex, nofollow, noarchive";
     const cl = document.querySelector('link[rel="canonical"]'); if (cl) cl.href = location.origin + (location.pathname.replace(/\/+$/, "").replace(/\.html$/, "").replace(/\/index$/, "") || "/");
   }
 
@@ -1749,7 +1775,7 @@
     $("#results").innerHTML = h;
     $("#results .sel")?.scrollIntoView({ block: "nearest" });
   }
-  const openSearch = () => { $("#scrim").hidden = false; $("#q").value = ""; runSearch(); $("#q").focus(); };
+  const openSearch = () => { if (!role()) return; $("#scrim").hidden = false; $("#q").value = ""; runSearch(); $("#q").focus(); };
   const closeSearch = () => { $("#scrim").hidden = true; };
 
   /* ---------- Events ---------- */
@@ -1757,7 +1783,11 @@
     /* an open menu (Quiz me, Worksheet) closes on a click anywhere else */
     document.querySelectorAll("details.qb-menu[open]").forEach(d => { if (!d.contains(e.target)) d.open = false; });
     const pdf = e.target.closest("[data-pdf]");
-    if (pdf && !e.metaKey && !e.ctrlKey && !e.shiftKey && window.Viewer) { e.preventDefault(); window.Viewer.open(JSON.parse(pdf.dataset.pdf)); return; }
+    if (pdf && !e.metaKey && !e.ctrlKey && !e.shiftKey && window.Viewer) {
+      e.preventDefault();
+      if (seesPapers()) window.Viewer.open(JSON.parse(pdf.dataset.pdf)); else window.open(pdf.getAttribute("href"), "_blank", "noopener");
+      return;
+    }
     const bmX = e.target.closest("[data-bm-x]");
     if (bmX) { const b = JSON.parse(bmX.dataset.bmX); window.Viewer.Bookmarks.remove(b.src, b.page); return; }
     const bm = e.target.closest("[data-bm]");
@@ -1766,7 +1796,7 @@
       if (b) { $("#app").classList.remove("nav-open"); window.Viewer.open(b); }
       return;
     }
-    if (e.target.closest("[data-assign-paper]") && paperChoices) { window.GSHAccount.assignDialog({ kind: "paper", papers: paperChoices }); return; }
+    if (e.target.closest("[data-assign-paper]") && paperChoices) { window.GSHAccount.assignDialog({ kind: "paper", papers: paperChoices, bank: paperBank }); return; }
     if (e.target.closest("[data-home-edit]")) { homePicking = !homePicking; const y = scrollY; render(); scrollTo(0, y); return; }
     const hp = e.target.closest("[data-home-pick]");
     if (hp) { const k = hp.dataset.homePick, c = chosenSpecs(); store.set("qb-mine", c.includes(k) ? c.filter(x => x !== k) : [...c, k]); const y = scrollY; render(); scrollTo(0, y); return; }
@@ -1840,7 +1870,7 @@
   window.addEventListener("gsh-bookmarks", () => renderSide(parse(location.pathname)));
   /* accounts (account.js): what it needs from here, and redraws when who's signed in changes */
   window.GSHAccount?.init({
-    S, esc, url, crumbs, setTitle, qbLabel, toast: m => qbToast(m),
+    S, esc, url, crumbs, setTitle, qbLabel, role, toast: m => qbToast(m),
     go: (href, replace) => { if (replace) { history.replaceState(null, "", href); render(); window.scrollTo(0, 0); } else go(href); },
     refresh: () => {
       const k = parse(location.pathname).kind;

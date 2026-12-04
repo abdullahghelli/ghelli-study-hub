@@ -146,11 +146,7 @@ for (const p of pages) {
   fs.mkdirSync(path.dirname(path.join(ROOT, file)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, file), html); written++;
 }
-fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(p => `  <url><loc>${BASE}${p.route === "/" ? "/" : p.route}</loc><lastmod>${today}</lastmod><priority>${p.priority}</priority></url>`).join("\n")}
-</urlset>
-`);
-fs.writeFileSync(path.join(ROOT, "version.json"), JSON.stringify({ v: SITE_VERSION }) + "\n");
-fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /sign-in\nDisallow: /my-work\nDisallow: /teacher\n\nSitemap: ${BASE}/sitemap.xml\n`);
-console.log(written, "pages,", subjects.length, "subjects; sitemap.xml and robots.txt written");
+/* no sitemap: the site is only for signed-in students and isn't meant to be found */
+try { fs.unlinkSync(path.join(ROOT, "sitemap.xml")); } catch (e) {}
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `# The site is only for signed-in students; nothing here is meant to be found by search engines.\nUser-agent: *\nDisallow: /\n`);
+console.log(written, "pages,", subjects.length, "subjects; robots.txt written (no sitemap)");

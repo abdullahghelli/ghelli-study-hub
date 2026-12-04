@@ -1,0 +1,5 @@
+# The site isn't meant to be found by search engines (it's for signed-in students); the papers stay open to anyone with the link.
+/files/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/assets/*
+  X-Robots-Tag: noindex, nofollow, noarchive

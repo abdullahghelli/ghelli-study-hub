@@ -117,6 +117,10 @@ async function signIn(db, env, g) {
 }
 
 /* ---------- Work ---------- */
+/* a question is part of a piece of work: set questions list theirs; a set paper (students do it as its questions)
+   holds every question cut from it, whose ids start with the paper's file name ("9fm0-p1-qp-jun2019-q3") */
+const inWork = (kind, pl, id) => kind === "qs" ? pl.items.some(x => x.id === id)
+  : kind === "paper" && /^[\w.-]+$/.test(id) && id.startsWith(String(pl.src || "").split("/").pop().replace(/\.pdf$/, "") + "-");
 /* the questions or paper an assignment holds, as sent by the teacher's page */
 function readPayload(kind, p) {
   if (kind === "qs") {
@@ -295,7 +299,7 @@ async function route(ctx, parts) {
       /* kept: writing on the question cards of set questions ("q:<question id>"), and on a set paper itself
          ("p:<the paper's address>") */
       const pl = JSON.parse(as.payload);
-      const card = src.startsWith("q:") && as.kind === "qs" && pl.items.some(x => x.id === src.slice(2));
+      const card = src.startsWith("q:") && inWork(as.kind, pl, src.slice(2));
       const paper = as.kind === "paper" && src === "p:" + pl.src;
       if (!card && !paper) return fail(400, "bad_src", "That isn't part of this work.");
       if (data.length > 1900000) return fail(413, "too_big", "There's too much writing on this paper to save online. It's still saved in this browser.");
@@ -308,7 +312,7 @@ async function route(ctx, parts) {
     /* a student marking a question of the work, or finishing it */
     if (c === "mark" && method === "PUT") {
       const p = await body(), item = clean(p.item, 80), mark = p.mark;
-      if (as.kind !== "qs" || !JSON.parse(as.payload).items.some(x => x.id === item)) return fail(400, "bad_item", "That question isn't part of this work.");
+      if (!inWork(as.kind, JSON.parse(as.payload), item)) return fail(400, "bad_item", "That question isn't part of this work.");
       const st = [mark ? db.prepare("INSERT INTO marks (assignment_id, student_id, item, mark, at) VALUES (?, ?, ?, ?, ?) ON CONFLICT (assignment_id, student_id, item) DO UPDATE SET mark = excluded.mark, at = excluded.at")
           .bind(aid, me.id, item, ["got", "part", "miss"].includes(mark) ? mark : "skip", now())
         : db.prepare("DELETE FROM marks WHERE assignment_id = ? AND student_id = ? AND item = ?").bind(aid, me.id, item),

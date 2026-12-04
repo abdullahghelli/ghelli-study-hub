@@ -1,5 +1,5 @@
 /* Accounts: sign in with Google, the teacher's page (students, work set, how each student got on) and the
-   student's My work. Talks to /api (functions/api). The rest of the site works the same signed in or not.
+   student's My work. Talks to /api (functions/api). The rest of the site needs signing in (functions/_middleware.js).
    app.js calls GSHAccount.init(helpers) and hands it the /sign-in, /my-work, /teacher and /privacy pages. */
 (() => {
   const A = window.GSHAccount = {};
@@ -45,7 +45,7 @@
   async function signOut() {
     try { await api("auth/logout", "POST", {}); } catch (e) {}
     try { window.google?.accounts?.id?.disableAutoSelect(); } catch (e) {}
-    remember(null); header(); G.go("/");
+    remember(null); location.assign("/sign-in");
   }
   document.addEventListener("click", e => {
     document.querySelectorAll("details.acct-menu[open]").forEach(d => { if (!d.contains(e.target) || e.target.closest(".acct-pop a")) d.open = false; });
@@ -82,14 +82,16 @@
   };
   const dueTag = (a, done) => !a.due ? "" : `<span class="aw-due ${!done && a.due < today() ? "late" : ""}">${!done && a.due < today() ? "Overdue · " : "Due "}${day(a.due)}</span>`;
   const bankName = k => { try { return G.qbLabel(k); } catch (e) { return ""; } };
-  const what = a => a.kind === "paper" ? `Past paper${a.payload.desc ? " · " + a.payload.desc : ""}` : `${a.payload.items.length} question${a.payload.items.length === 1 ? "" : "s"}${a.payload.marks ? ` · ${a.payload.marks} marks` : ""}${a.bank ? " · " + bankName(a.bank) : ""}`;
+  const what = a => a.kind === "paper" ? `${A.isTeacher() ? "Past paper" : "A whole paper's questions"}${a.payload.desc ? " · " + a.payload.desc : ""}` : `${a.payload.items.length} question${a.payload.items.length === 1 ? "" : "s"}${a.payload.marks ? ` · ${a.payload.marks} marks` : ""}${a.bank ? " · " + bankName(a.bank) : ""}`;
   /* WhatsApp: opens a chat picker with the message written; the teacher chooses who gets it */
   const WA_ICON = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3.2a6.8 6.8 0 0 0-5.9 10.2L3.3 16.8l3.5-.8A6.8 6.8 0 1 0 10 3.2Z" stroke-linejoin="round"/></svg>`;
   const waLink = (text, label) => `<a class="qb-btn wa" href="https://wa.me/?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${WA_ICON}${label}</a>`;
   const first = s => String(s.name || "").trim().split(/\s+/)[0];
   const inviteText = s => `Hi${first(s) ? " " + first(s) : ""}, I've added you on Ghelli Study Hub, where I'll set your work. Sign in with your Google account (${s.email}) here: ${location.origin}/sign-in`;
   const workText = a => `New work on Ghelli Study Hub: ${a.title}${a.due ? `, due ${day(a.due)}` : ""}. Sign in to start: ${location.origin}/my-work`;
-  const workHref = a => { const [l, t, s] = (a.bank || "").split("/"); return `${G.url.qbank(l, t, s)}?a=${a.id}`; };
+  /* a set paper from before papers were set as their questions: its subject is the folder the paper is kept in */
+  const bankOf = a => a.bank || ((a.payload?.src || "").match(/^\/files\/([^/]+)\/([^/]+)\/([^/]+)\//) || []).slice(1).join("/");
+  const workHref = a => { const [l, t, s] = bankOf(a).split("/"); return `${G.url.qbank(l, t, s)}?a=${a.id}`; };
   /* got it / partly / missed out of n, as a bar */
   const tally = (marks, n) => { const c = { got: 0, part: 0, miss: 0, skip: 0 }; Object.values(marks || {}).forEach(v => c[v] = (c[v] || 0) + 1); c.n = n; c.marked = c.got + c.part + c.miss + c.skip; return c; };
   const bar = c => c.n ? `<span class="qb-bar aw-bar">${["got", "part", "miss"].map(v => c[v] ? `<b class="b-${v}" style="width:${c[v] / c.n * 100}%"></b>` : "").join("")}</span>` : "";
@@ -127,7 +129,7 @@
   /* Sign in: Google's button (its script loads only on this page) */
   async function mountSignIn() {
     const box = page(); if (!box) return;
-    if (user) return G.go(user.role === "teacher" ? "/teacher" : "/my-work", true);
+    if (user && G.role()) return G.go(user.role === "teacher" ? "/teacher" : "/my-work", true);
     box.innerHTML = `<div class="acct-card">
       <h1>Sign in</h1>
       <p class="lede">For students and teachers of Ghelli tutoring. Teachers set work here, and students see what's due and mark how they got on.</p>
@@ -135,7 +137,7 @@
       <p class="acct-err" id="acct-err" role="alert" hidden></p>
       <ul class="acct-notes">
         <li><b>Students:</b> use the Google account your teacher added. If you don't have one, ask your teacher or a parent.</li>
-        <li>You don't need an account for the rest of the site: question banks, past papers and quizzes are free and open.</li>
+        <li>The question banks, quizzes and worksheets are for Ghelli tutoring students: sign in to use them.</li>
         <li>We only get your name and email from Google. Read the <a class="link" href="/privacy">privacy policy</a>.</li>
       </ul></div>`;
     const err = m => { const el = $("#acct-err"); if (el) { el.hidden = !m; el.textContent = m || ""; } };
@@ -143,7 +145,11 @@
     catch (e) { $("#acct-g").innerHTML = errBox(e.status === 404 || e.status === 503 ? "Signing in isn't switched on yet." : e); return; }
     const done = async (path, body) => {
       err("");
-      try { const j = await api(path, "POST", body); remember(j.user); header(); G.go(j.user.role === "teacher" ? "/teacher" : "/my-work", true); }
+      try {
+        const j = await api(path, "POST", body); remember(j.user);
+        const next = new URLSearchParams(location.search).get("next") || "";
+        location.assign(next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/sign-in") ? next : j.user.role === "teacher" ? "/teacher" : "/my-work");
+      }
       catch (e) { err(e.message); }
     };
     const g = $("#acct-g");
@@ -178,11 +184,10 @@
     const todo = list.filter(a => a.status !== "done").sort((a, b) => (a.due || "9999").localeCompare(b.due || "9999") || a.created - b.created);
     const done = list.filter(a => a.status === "done").sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
     const row = a => {
-      const isDone = a.status === "done", n = a.kind === "qs" ? a.payload.items.length : 0;
-      const state = a.kind === "paper" ? (isDone ? `Done${a.score != null ? ` · ${a.score}${a.total ? "/" + a.total : ""} marks` : ""}` : "Not done yet")
-        : isDone ? `Done · ${a.marked} of ${n} marked` : a.marked ? `${a.marked} of ${n} marked` : "Not started";
-      const go = a.kind === "paper" ? `<button type="button" class="qb-btn ${isDone ? "" : "primary"}" data-aw-paper="${a.id}">${isDone ? "Open" : "Start"}</button>`
-        : `<a class="qb-btn ${isDone ? "" : "primary"}" href="${workHref(a)}">${isDone ? "Review" : a.marked ? "Continue" : "Start"}</a>`;
+      /* a set paper is done as its questions, the same as set questions */
+      const isDone = a.status === "done", n = a.kind === "qs" ? a.payload.items.length : 0, of = n ? ` of ${n}` : "";
+      const state = isDone ? (a.kind === "paper" && !a.marked ? "Done" : `Done · ${a.marked}${of} marked`) : a.marked ? `${a.marked}${of} marked` : "Not started";
+      const go = `<a class="qb-btn ${isDone ? "" : "primary"}" href="${workHref(a)}">${isDone ? "Review" : a.marked ? "Continue" : "Start"}</a>`;
       return `<li class="aw-row ${isDone ? "done" : ""}"><span class="aw-main"><b>${G.esc(a.title)}</b><small>${G.esc(what(a))}</small><small class="aw-state">${dueTag(a, isDone)}${G.esc(state)}</small></span>${go}</li>`;
     };
     box.innerHTML = `<h1>My work</h1>
@@ -194,7 +199,7 @@
       const p = e.target.closest("[data-aw-paper]");
       if (p) return paperDialog(list.find(a => a.id === +p.dataset.awPaper));
       if (e.target.closest("[data-aw-delete]")) confirmBox("Delete your account?", "This removes your account and everything recorded for it: the work set for you and how you marked it. Your teacher will no longer see it. This can't be undone.", "Delete my account",
-        async () => { await api("me", "DELETE", {}); remember(null); header(); G.toast("Your account was deleted"); G.go("/"); });
+        async () => { await api("me", "DELETE", {}); remember(null); location.assign("/sign-in"); });
     };
   }
   /* a past paper set as work: open it, then say it's done and (optionally) the marks */
@@ -289,6 +294,7 @@
       <h2 id="aw-a-h">${papers ? "Assign a past paper" : "Assign these questions"}</h2>
       ${papers ? `<label class="qb-field"><span>Paper</span><select name="paper" class="aw-select">${papers.map((p, k) => `<option value="${k}">${G.esc(p.name)}</option>`).join("")}</select></label>`
         : `<p class="qb-sv-none">${G.esc(o.summary)}. Students work through them one at a time and mark each against the mark scheme.</p>`}
+      ${papers ? `<p class="qb-sv-none">Students get the paper's questions, in order, on the question cards. They work through them one at a time and mark each against the mark scheme.</p>` : ""}
       <label class="qb-field"><span>Title <small>What students see</small></span><input name="title" maxlength="120" required value="${G.esc(papers ? papers[0].name : o.title)}"></label>
       <label class="qb-field"><span>Due</span><input name="due" type="date" value="${due}"></label>
       <fieldset class="aw-who"><legend>Students</legend>
@@ -310,8 +316,15 @@
       const ids = boxes().filter(b => b.checked).map(b => +b.value);
       if (!ids.length) { G.toast("Tick at least one student"); return; }
       const btn = f.querySelector("[type=submit]"); btn.disabled = true;
-      const body = papers ? { kind: "paper", title: f.title.value, due: f.due.value, students: ids, payload: papers[+f.paper.value] }
-        : { kind: "qs", title: f.title.value, due: f.due.value, students: ids, bank: o.bank, payload: o.payload };
+      let payload = o.payload;
+      if (papers) {
+        /* a paper is set as its questions, in order: students do it on the question cards, never the paper itself */
+        const data = await bankData(o.bank), pp = papers[+f.paper.value];
+        const qs = (data?.items || []).filter(x => x.src === pp.src && !x.part).sort((x, y) => x.q - y.q);
+        if (!qs.length) { G.toast("That paper isn't in the question bank yet"); btn.disabled = false; return; }
+        payload = { items: qs.map(x => ({ id: x.id })), marks: qs.reduce((t, x) => t + (+x.marks || 0), 0) };
+      }
+      const body = { kind: "qs", title: f.title.value, due: f.due.value, students: ids, bank: o.bank, payload };
       try {
         await api("assignments", "POST", body);
         const names = list.filter(st => ids.includes(st.id)).map(st => st.name || st.email);
@@ -355,8 +368,7 @@
       const isDone = w.status === "done", n = a.kind === "qs" ? a.payload.items.length : 0;
       const state = a.kind === "paper" ? (isDone ? `Done${w.score != null ? ` · ${w.score}${w.total ? "/" + w.total : ""} marks` : ""}` : "Not done yet")
         : isDone ? `Done · ${w.got} of ${n} got it${w.part ? `, ${w.part} partly` : ""}` : w.marked ? `${w.marked} of ${n} marked` : "Not started";
-      const go = a.kind === "qs" && (w.marked || w.inked) ? `<a class="qb-btn aw-ink" href="${workHref(a)}&s=${s.id}">Go through${w.inked ? " their work" : ""}</a>`
-        : a.kind === "paper" && w.inked ? `<button type="button" class="qb-btn aw-ink" data-aw-seeink="${a.id}:${s.id}">See their writing</button>` : "";
+      const go = w.marked || w.inked ? `<a class="qb-btn aw-ink" href="${workHref(a)}&s=${s.id}">Go through${w.inked ? " their work" : ""}</a>` : "";
       return `<li class="aw-row aw-t ${isDone ? "done" : ""}" data-aw-a="${a.id}" data-aw-sid="${s.id}">
         <span class="aw-main"><b>${G.esc(a.title)}</b><small>${G.esc(what(a))}</small><small class="aw-state">${dueTag(a, isDone)}${G.esc(state)}</small></span>
         ${go}<button type="button" class="qb-btn aw-more" data-aw-more aria-expanded="false" aria-label="More for ${G.esc(a.title)}">⋯</button>
