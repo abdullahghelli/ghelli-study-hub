@@ -235,6 +235,44 @@ def pic_rows(src, n):
     return _pics[k]
 
 
+STRAY = []
+
+
+def stray_mark(src, n, y0, y1):
+    """a part's crop that starts beside the part above's mark count ("(3)" at the far right, level with this part's
+    first line): the box to cover it, [x0, top, x1, bottom] per 1000 of the picture's width and height, else None.
+    Only when the crop has a mark of its own further down (so the top one isn't its own) and the top one stands
+    alone (clear space to its left), is short and narrow like a mark count."""
+    k = (src, n, "g")
+    if k not in _pics:
+        pk = os.path.join(ROOT, "qimg", src[len("/files/"):-len(".pdf")] + ".pk")
+        with open(pk, "rb") as f:
+            head = f.read(8 + 12 * (n + 1)); off, ln, w, h = struct.unpack_from("<IIHH", head, 8 + 12 * n); f.seek(off); data = f.read(ln)
+        _pics[k] = np.asarray(Image.open(io.BytesIO(data)).convert("L"))
+    a = _pics[k]; H, W = a.shape; S = W / 540; ink = a[y0:y1] < INK
+    if ink.shape[0] < 30 * S: return None
+    def marks():
+        r = ink[:, int(W * 0.85):W - 2].any(1); out = []; s = None
+        for i, v in enumerate(list(r) + [False]):
+            if v and s is None: s = i
+            if not v and s is not None:
+                cols = ink[s:i].any(0); xs = np.where(cols)[0]; right = xs[xs > W * 0.85]
+                if len(right) and 5 * S <= i - s <= 14 * S:
+                    x0 = int(right.min())
+                    while True:
+                        prev = xs[(xs < x0) & (xs >= x0 - 3 * S)]
+                        if not len(prev): break
+                        x0 = int(prev.min())
+                    if x0 > W * 0.85 and 8 * S <= right.max() - x0 < 18 * S and not cols[max(0, int(x0 - 20 * S)):x0].any():
+                        out.append((s, i, x0, int(right.max())))
+                s = None
+        return out
+    m = marks()
+    if len(m) < 2 or m[0][0] > 16 * S: return None
+    s, e, x0, x1 = m[0]; pad = int(2 * S)
+    return [round(1000 * max(0, x0 - pad) / W), round(1000 * max(0, y0 + s - pad) / H), round(1000 * min(W, x1 + pad) / W), round(1000 * min(H, y0 + e + pad) / H)]
+
+
 def snap_row(rows, rule, y, reach):
     """a boundary moved to where it cuts no text: the nearest table rule within reach, else the nearest real gap
     (three blank rows); the same answer for both crops that meet there"""
@@ -368,7 +406,7 @@ def main(plan_dir):
             n = d[key(c)][0]; w, h, t, b, empty = sizes[src][n]
             if not empty: out.append([n, round(1000 * h / w)])
         return out
-    def ref2(pieces):
+    def ref2(pieces, cover=False):
         out = []
         for src, c, w in pieces:
             if w is None: out += ref(src, [c]); continue
@@ -379,7 +417,11 @@ def main(plan_dir):
             y1 = snap_row(rows, rule, int(round((c["b"] - wt) * S)), int(14 * S))
             y0, y1 = max(0, min(H, y0)), max(0, min(H, y1))
             if y1 - y0 < 4 or rows[y0:y1].sum() < 15: continue          # nothing there
-            out.append([n, round(1000 * ph / pw), round(1000 * y0 / H), round(1000 * y1 / H)])
+            r = [n, round(1000 * ph / pw), round(1000 * y0 / H), round(1000 * y1 / H)]
+            if cover and not out:
+                box = stray_mark(src, n, y0, y1)
+                if box: r.append([box]); STRAY.append((src, n, box))
+            out.append(r)
         return out
     for b, plan in plans.items():
         data = banks[b]
@@ -394,8 +436,8 @@ def main(plan_dir):
                 if it.get("parts"):
                     it["ps"] = ref2(L.get("ps", []))
                     it["pp"] = {}
-                    for l in [p["l"] for p in it["parts"]]:
-                        e = {k2: v2 for k2, v2 in (("q", ref2(L.get("pp_q_" + l, []))), ("a", ref2(L.get("pp_a_" + l, [])))) if v2}
+                    for k3, l in enumerate([p["l"] for p in it["parts"]]):
+                        e = {k2: v2 for k2, v2 in (("q", ref2(L.get("pp_q_" + l, []), cover=k3 > 0)), ("a", ref2(L.get("pp_a_" + l, [])))) if v2}
                         if e: it["pp"][l] = e
             else:
                 if L.get("pa"): it["pa"] = ref2(L["pa"])
@@ -404,6 +446,7 @@ def main(plan_dir):
         data["packs"] = {src: versions[src] for src in sorted({x for it in data["items"] for x in (it["src"], it.get("ms")) if x in versions})}
         json.dump(data, open(os.path.join(ROOT, "assets", "qbank", b + ".json"), "w"), separators=(",", ":"))
     print("question banks updated:", ", ".join(plans))
+    print(len(STRAY), "parts start beside the part above's mark count: covered")
 
 
 if __name__ == "__main__":

@@ -1367,7 +1367,8 @@ body.signed-out #searchBtn, body.signed-out #homeBtn { display: none; }
 /* questions and mark scheme rows as pictures (tools/qimg): full width, crisp edges kept as cut */
 .qb-pic { display: block; width: 100%; height: auto; }
 .qb-snip .qb-pic + .qb-pic { margin-top: 2px; }
-.qb-crop { overflow: hidden; }
+.qb-crop { overflow: hidden; position: relative; }
+.qb-cov { position: absolute; background: #fff; }
 .qb-crop img { display: block; width: 100%; height: auto; }
 .qb-ans .qb-pic { margin-top: 6px; }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qb-pic{filter:invert(.9) hue-rotate(180deg)}}

@@ -1387,7 +1387,10 @@
         const r = await fetch(qbPicUrl(p.src, p.n, data)); if (!r.ok) throw new Error(r.status);
         const bmp = await createImageBitmap(await r.blob()), c = document.createElement("canvas");
         const y0 = p.crop ? Math.round(bmp.height * p.crop[0] / 1000) : 0, y1 = p.crop ? Math.round(bmp.height * p.crop[1] / 1000) : bmp.height;
-        c.width = bmp.width; c.height = Math.max(1, y1 - y0); c.getContext("2d").drawImage(bmp, 0, y0, bmp.width, y1 - y0, 0, 0, bmp.width, y1 - y0); bmp.close?.();
+        c.width = bmp.width; c.height = Math.max(1, y1 - y0); const cx = c.getContext("2d"); cx.drawImage(bmp, 0, y0, bmp.width, y1 - y0, 0, 0, bmp.width, y1 - y0);
+        cx.fillStyle = "#fff";
+        for (const [x0, t, x1, b] of p.cov || []) cx.fillRect(bmp.width * x0 / 1000, bmp.height * t / 1000 - y0, bmp.width * (x1 - x0) / 1000, bmp.height * (b - t) / 1000);
+        bmp.close?.();
         const png = await new Promise(ok => c.toBlob(ok, "image/png")); c.width = c.height = 0;
         return new Uint8Array(await png.arrayBuffer());
       };
@@ -1612,7 +1615,7 @@
   /* a picture reference: [n, h] is picture n of the pack (h: its height per 1000 of its width); [n, h, top, bottom] is
      a crop of it (a part, or a question's opening lines, cut from the whole question), top and bottom per 1000 of its height.
      As shown: { src, n, h (shown height per 1000 of width), full (the whole picture's), crop, ctx } */
-  const qbPic = (src, [n, h, top, bot], extra) => ({ src, n, full: h, h: top == null ? h : h * (bot - top) / 1000, crop: top == null ? null : [top, bot], ...extra });
+  const qbPic = (src, [n, h, top, bot, cov], extra) => ({ src, n, full: h, h: top == null ? h : h * (bot - top) / 1000, crop: top == null ? null : [top, bot], cov: cov || null, ...extra });
   /* a question's pictures, in order (a part card: the question's opening lines, any earlier part it needs, then itself) */
   function qbPics(it, data) {
     if (it.pq) return it.pq.map(r => qbPic(it.src, r));
@@ -1639,7 +1642,15 @@
     const fr = document.createElement("div"); fr.className = "qb-pic qb-crop" + (cls ? " " + cls : "");
     fr.style.aspectRatio = `1000 / ${Math.max(1, p.h).toFixed(1)}`;
     im.style.marginTop = `${(-p.crop[0] * p.full / 10000).toFixed(3)}%`;   /* % of the width: top/1000 of a picture full/1000 of the width tall */
-    fr.appendChild(im); return fr;
+    fr.appendChild(im);
+    /* the part above's mark count beside this part's first line: covered (boxes per 1000 of the picture's width and height) */
+    for (const [x0, t, x1, b] of p.cov || []) {
+      const c = document.createElement("i"), span = p.crop[1] - p.crop[0];
+      c.className = "qb-cov";
+      c.style.cssText = `left:${x0 / 10}%;width:${(x1 - x0) / 10}%;top:${((t - p.crop[0]) / span * 100).toFixed(3)}%;height:${((b - t) / span * 100).toFixed(3)}%`;
+      fr.appendChild(c);
+    }
+    return fr;
   };
   /* all of them loaded (or failed): a card is shown when its pictures are ready, like the drawn slices were */
   const qbLoaded = els => Promise.all(els.map(el => el.tagName === "IMG" ? el : el.querySelector("img")).map(im => im.complete && im.naturalWidth ? 1 : new Promise((ok, no) => { im.onload = ok; im.onerror = no; })));
@@ -1660,6 +1671,16 @@
     /* the next question (or part) usually opens with its own heading row: stop above it */
     if (next && end[0] === next.msPage) end[1] -= data.spec === "9701" ? 24 : 16;
     if (next && next.msY < 0.12) end = [next.msPage - 1, H(Math.max(1, next.msPage - 1)) * 0.92];
+    /* a part card: the whole question knows where each of its parts' rows start, so the answer stops at the next part
+       even when that part has no card of its own */
+    if (it.part) {
+      const w = data.items.find(x => x.ms === it.ms && x.q === it.q && !x.part), wp = (w && w.parts) || [];
+      const k = wp.findIndex(p => p.l === it.part), np = k >= 0 ? wp.slice(k + 1).find(p => p.mp) : null;
+      if (np && (np.mp[0] > it.msPage || (np.mp[0] === it.msPage && np.mp[1] > (it.msY || 0) + 0.005))) {
+        const e = [np.mp[0], np.mp[1] * H(np.mp[0])];
+        if (e[0] < end[0] || (e[0] === end[0] && e[1] < end[1]) || !later) end = e;
+      }
+    }
     const between = (start, end) => {
       const out = [];
       for (let pn = start[0]; pn <= Math.max(start[0], end[0]) && pn <= pages; pn++) {
