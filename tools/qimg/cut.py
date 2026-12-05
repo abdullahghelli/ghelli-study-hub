@@ -51,36 +51,151 @@ def encode(im):
     return b.getvalue()
 
 
+def rule_rows(ink):
+    """rows that are a table's ruled line: ink across at least half the width in few, long strokes (a line of text
+    breaks up between letters)"""
+    W = ink.shape[1]
+    breaks = (ink[:, 1:] != ink[:, :-1]).sum(1)
+    return (ink.mean(1) > 0.5) & (breaks < max(12, 0.02 * W))
+
+
+INK = 190          # darker than this is text (grey print too: many papers print mark counts and answer lines in grey)
+CUTVER = 10         # bump when the way pictures are cut changes: every paper is cut again
+
+
+def snap_edges(g, t_px, b_px, S, trim=False):
+    """a slice's top and bottom moved off text: where an edge runs through a line (ink on both sides of it), it moves
+    outward past that line, to the blank gap or the table's ruled line beyond it (at most 22 pt). trim: blank space
+    below the last ink is cut back to 8 pt (mark schemes; questions keep their working space).
+    g: greyscale with covers applied; rows t_px..b_px is the slice."""
+    ink = g < INK
+    band = ink[max(0, t_px):max(t_px + 1, b_px)]
+    vert = band.mean(0) > 0.6 if band.size else np.zeros(g.shape[1], bool)   # table borders, margins
+    rows = ink[:, ~vert].sum(1); n = len(rows)
+    rules = rule_rows(ink)
+    blank = lambda y: 0 <= y < n and rows[y] <= 1
+    rule = lambda y: 0 <= y < n and bool(rules[y])
+    T, B = t_px, b_px
+    if 0 < t_px < n and rows[t_px] > 1 and rows[t_px - 1] > 1 and not rule(t_px):
+        y, lim = t_px - 1, max(0, t_px - int(22 * S))
+        while y > lim and not rule(y) and not (blank(y) and blank(y - 1) and blank(y - 2)): y -= 1
+        if y > lim: T = y
+    if 0 < b_px < n and rows[b_px - 1] > 1 and rows[b_px] > 1 and not rule(b_px - 1):
+        y, lim = b_px, min(n - 1, b_px + int(22 * S))
+        while y < lim and not rule(y) and not (blank(y) and blank(y + 1) and blank(y + 2)): y += 1
+        if y < lim: B = y + 1
+    if trim and T == t_px and 0 <= t_px < n - 3 and all(rows[t_px + k] > 1 for k in range(3)) and not rule(t_px):
+        # a mark scheme's slice that starts partway through a line it couldn't move above (most often the table's
+        # "Question Number | Scheme | Marks" header row, cut in half): it starts at the ruled line below that line
+        y, lim = t_px, min(n - 1, t_px + int(30 * S))
+        while y < lim and not rule(y): y += 1
+        if y < lim and y < B - int(10 * S): T = y
+    if trim and B == b_px and 3 <= b_px <= n and all(rows[b_px - 1 - k] > 1 for k in range(3)) and not rule(b_px - 1):
+        # the same at the bottom: a slice that ends partway through a line (most often the top of the next table's
+        # header) ends at the ruled line above that line
+        y, lim = b_px - 1, max(0, b_px - int(30 * S))
+        while y > lim and not rule(y): y -= 1
+        if y > lim and y > T + int(10 * S): B = y + 1
+    if trim:
+        inked = np.where(rows[T:B] > 1)[0]
+        if len(inked): B = min(B, T + int(inked.max()) + 1 + int(8 * S))
+    return T, B, int(rows[T:B].sum())
+
+
+def frame_lines(pg):
+    """long vertical lines down a page (a frame round the questions, the edges of "DO NOT WRITE IN THIS AREA" strips):
+    their x positions in pixels"""
+    g = np.asarray(pg.convert("L")); H, W = g.shape
+    body = g[int(H * 0.15):int(H * 0.85)] < INK
+    cols = np.where(body.mean(0) > 0.6)[0]
+    out = []
+    for x in cols:
+        if out and x - out[-1][-1] <= 2: out[-1].append(int(x))
+        else: out.append([int(x)])
+    return [(r[0], r[-1]) for r in out]
+
+
+def leave_blank_x(pg):
+    """older IAL papers: a "Leave blank" column at the right of every page, behind a grey line down the page.
+    Returns the line's x on the page (pixels), or None."""
+    g = np.asarray(pg.convert("L")); H, W = g.shape
+    body = g[int(H * 0.1):int(H * 0.9), int(W * 0.8):int(W * 0.97)]
+    cand = np.where((body < 215).mean(0) > 0.8)[0]
+    return int(W * 0.8) + int(cand.min()) if len(cand) else None
+
+
 def cut_pdf(job):
-    """job: (pdf path on the site, crop offsets, [cut, ...]) -> (pack path, [(w, h), ...], bytes written)"""
-    src, (cx, cy), cuts = job
+    """job: (pdf path on the site, crop offsets, [cut, ...]) -> (pack path, [(w, h, top, bottom, empty)], bytes, version)"""
+    src, (cx, cy), cuts, is_ms = job
     pdf = ROOT + src
     pack = os.path.join(ROOT, "qimg", src[len("/files/"):-len(".pdf")] + ".pk")
     pages = {}
-    blobs = []
+    blobs, dims = [], []
+    M = 16                      # points around a slice that its edges may move into
     with tempfile.TemporaryDirectory() as tmp:
         for c in cuts:
             pn = c["pn"]
             dpi = min(DPI, int(MAXW / max(1, c["x1"] - c["x0"]) * 72))
             S = dpi / 72
             if (pn, dpi) not in pages:
-                if len(pages) > 6: pages.clear()
+                if len(pages) > 12: pages.clear()
                 out = os.path.join(tmp, f"p{pn}_{dpi}")
                 subprocess.run(["pdftocairo", "-png", "-cropbox", "-r", str(dpi), "-f", str(pn), "-l", str(pn), "-singlefile", pdf, out], check=True, capture_output=True)
                 pages[(pn, dpi)] = Image.open(out + ".png").convert("RGB")
             pg = pages[(pn, dpi)]
+            if (pn, dpi, "lb") not in pages: pages[(pn, dpi, "lb")] = leave_blank_x(pg); pages[(pn, dpi, "fr")] = frame_lines(pg)
+            lbx = pages[(pn, dpi, "lb")]
             X0, X1, T, B = c["x0"], c["x1"], c["t"], c["b"]
-            box = (max(0, int((X0 - cx) * S)), max(0, int((T - cy) * S)), min(pg.width, int(round((X1 - cx) * S))), min(pg.height, int(round((B - cy) * S))))
+            # the page's own frame: where a long vertical line runs just outside (or just inside) the slice's sides, the
+            # slice reaches to it (papers whose odd and even pages are framed differently, or print wider than the margins
+            # the bank assumes); the line itself is whitened
+            lines = [((a / S) + cx, (z / S) + cx) for a, z in pages[(pn, dpi, "fr")]]
+            oX0, oX1 = X0, X1
+            lefts = [z for a, z in lines if X0 - 40 <= z <= X0 + 15]
+            rights = [a for a, z in lines if X1 - 15 <= a <= X1 + 60]
+            if lefts: X0 = max(lefts) + 1.5
+            if rights: X1 = min(rights) - 1.5
+            if not lines and lbx is None:
+                # no frame: where the slice's text touches a side, it reaches out to the first clear margin (at most 40 pt);
+                # some papers print long lines past the margins the bank assumes
+                gp = np.asarray(pg.convert("L"))
+                ys, ye = max(0, int((T - cy) * S)), min(gp.shape[0], int((B - cy) * S))
+                if ye - ys > 4:
+                    col = lambda xpt: (gp[ys:ye, max(0, min(gp.shape[1] - 1, int((xpt - cx) * S)))] < INK).mean()
+                    def reach(x, step):
+                        clear = 0; k = 0
+                        while k < 40 * S:
+                            xp = x + step * k / S
+                            if xp - cx < 0 or (xp - cx) * S >= gp.shape[1] - 1: break
+                            clear = clear + 1 if col(xp) < 0.002 else 0
+                            if clear >= 3 * S: return xp - step * (clear / S) + step * 1.5
+                            k += 1
+                        return x
+                    if col(X1 - 1) > 0.01 or col(X1) > 0.01: X1 = max(X1, reach(X1, 1))
+                    if col(X0 + 1) > 0.01 or col(X0) > 0.01: X0 = min(X0, reach(X0, -1))
+            box = (max(0, int((X0 - cx) * S)), max(0, int((T - M - cy) * S)), min(pg.width, int(round((X1 - cx) * S))), min(pg.height, int(round((B + M - cy) * S))))
             im = pg.crop(box)
             if im.width < 2 or im.height < 2:
                 im = Image.new("RGB", (max(2, im.width), max(2, im.height)), "white")
-            # covers, as the builder draws them: clipped to the band and 1 pt past its edges
+            t_px = max(0, int((T - cy) * S) - box[1]); b_px = min(im.height, max(t_px + 1, int(round((B - cy) * S)) - box[1]))
+            # covers, as the builder draws them (clipped to the slice, 1 pt past its edges); a rule running the whole
+            # slice is covered over the margins too, in case an edge moves
             for v in c["covers"]:
+                v = dict(v)
+                if v["x1"] >= oX1 - 2: v["x1"] = max(v["x1"], X1 + 1)      # a cover reaching the old side reaches the new one
+                if v["x0"] <= oX0 + 2: v["x0"] = min(v["x0"], X0 - 1)
                 a0, a1 = max(X0 - 1, v["x0"]), min(X1 + 1, v["x1"])
                 b0, b1 = max(T - 1, v["y0"]), min(B + 1, v["y1"])
+                if v["y0"] <= T + 1 and v["y1"] >= B - 1 and (a1 - a0) < 20: b0, b1 = T - M, B + M
                 if a1 > a0 and b1 > b0:
                     im.paste((255, 255, 255), (int((a0 - cx) * S) - box[0], int((b0 - cy) * S) - box[1], int(round((a1 - cx) * S)) - box[0] + 1, int(round((b1 - cy) * S)) - box[1] + 1))
-            blobs.append((im.width, im.height, encode(im)))
+            if lbx is not None and lbx - 3 - box[0] < im.width:          # the Leave blank column: whitened
+                im.paste((255, 255, 255), (max(0, lbx - 3 - box[0]), 0, im.width, im.height))
+            g = np.asarray(im.convert("L")).copy()
+            T2, B2, ink = snap_edges(g, t_px, b_px, S, trim=is_ms)
+            out = im.crop((0, T2, im.width, B2))
+            blobs.append((out.width, out.height, encode(out)))
+            dims.append((out.width, out.height, round(T + (T2 - t_px) / S, 2), round(B + (B2 - b_px) / S, 2), ink < 15))
     os.makedirs(os.path.dirname(pack), exist_ok=True)
     head = b"GQP1" + struct.pack("<I", len(blobs))
     off = len(head) + 12 * len(blobs)
@@ -90,7 +205,55 @@ def cut_pdf(job):
     body = head + index + b"".join(d for _, _, d in blobs)
     with open(pack, "wb") as f:
         f.write(body)
-    return pack, [(w, h) for w, h, _ in blobs], off, hashlib.sha1(body).hexdigest()[:8]
+    return pack, dims, off, hashlib.sha1(body).hexdigest()[:8]
+
+
+_pics = {}
+def vertical_runs(ink, L=20):
+    """ink that is part of a vertical line (a run at least L pixels tall): table borders and column lines, which run
+    through rows without being text"""
+    H = ink.shape[0]; up = np.zeros(ink.shape, np.int32); dn = np.zeros(ink.shape, np.int32)
+    for y in range(H):
+        up[y] = (up[y - 1] + 1) * ink[y] if y else ink[y]
+    for y in range(H - 1, -1, -1):
+        dn[y] = (dn[y + 1] + 1) * ink[y] if y < H - 1 else ink[y]
+    return (up + dn - 1) >= L
+
+
+def pic_rows(src, n):
+    """a picture's ink per row (table borders and other vertical lines left out), and its rule rows"""
+    k = (src, n)
+    if k not in _pics:
+        if len(_pics) > 64: _pics.clear()
+        pk = os.path.join(ROOT, "qimg", src[len("/files/"):-len(".pdf")] + ".pk")
+        with open(pk, "rb") as f:
+            head = f.read(8 + 12 * (n + 1)); off, ln, w, h = struct.unpack_from("<IIHH", head, 8 + 12 * n); f.seek(off); data = f.read(ln)
+        g = np.asarray(Image.open(io.BytesIO(data)).convert("L"))
+        ink = g < INK
+        rows = (ink & ~vertical_runs(ink)).sum(1)
+        _pics[k] = (rows, rule_rows(ink))
+    return _pics[k]
+
+
+def snap_row(rows, rule, y, reach):
+    """a boundary moved to where it cuts no text: the nearest table rule within reach, else the nearest real gap
+    (three blank rows); the same answer for both crops that meet there"""
+    n = len(rows)
+    if y <= 0 or y >= n: return max(0, min(n, y))
+    for d in range(0, reach):
+        for r in (y - d, y + d):
+            if 0 <= r < n and rule[r]: return r
+    gap = lambda r: all(0 <= k < n and rows[k] <= 1 for k in (r - 1, r, r + 1))
+    if gap(y): return y
+    # the bank's edge is the top of the next text, and tall maths (fractions, powers) rises above it: the gap above
+    # is preferred unless the one below is much nearer
+    far = int(reach * 24 / 14)
+    up = next((d for d in range(1, far) if gap(y - d)), None)
+    dn = next((d for d in range(1, far) if gap(y + d)), None)
+    if up is not None and (dn is None or up <= 2 * dn + 3): return y - up
+    if dn is not None and dn < reach: return y + dn
+    if up is not None: return y - up
+    return y
 
 
 def main(plan_dir):
@@ -135,15 +298,28 @@ def main(plan_dir):
                 # its opening lines and parts: where they lie in the whole question (the bank says), as crops of it
                 m = banks[b].get("pdfs", {}).get(it["src"], {}); W = m.get("W", 595.22)
                 x0, x1 = m.get("x0", W * 0.092) - 4, m.get("x1", W * 0.905) + 6
-                def bands(segs):
+                # each region (opening lines, then each part) per page; where two regions meet, the crop stops at the
+                # line between them; a margin (3 pt above, 6 below, as the builder) only reaches into a real gap, and
+                # at most halfway across it, so no crop shows a sliver of its neighbour
+                regions = [("stem", it.get("stem") or [])] + [(p["l"], p.get("s") or []) for p in it.get("parts") or []]
+                flat = []
+                for name, segs in regions:
                     by = {}
-                    for pn, y0, y1 in segs or []:
+                    for pn, y0, y1 in segs:
                         o = by.setdefault(pn, [pn, y0, y1]); o[1] = min(o[1], y0); o[2] = max(o[2], y1)
-                    return [{"pn": pn, "x0": x0, "x1": x1, "t": t - 3, "b": bb + 6, "covers": []} for pn, t, bb in sorted(by.values())]
+                    flat += [(name, pn, t, bb) for pn, t, bb in by.values()]
+                flat.sort(key=lambda r: (r[1], r[2]))
+                crops = {}
+                for k, (name, pn, t, bb) in enumerate(flat):
+                    prev = flat[k - 1] if k and flat[k - 1][1] == pn else None
+                    nxt = flat[k + 1] if k + 1 < len(flat) and flat[k + 1][1] == pn else None
+                    top = t - 3 if not prev else max(t - 3, min(t, (prev[3] + t) / 2))
+                    bot = bb + 6 if not nxt else min(bb + 6, max(bb, (bb + nxt[2]) / 2))
+                    crops.setdefault(name, []).append({"pn": pn, "x0": x0, "x1": x1, "t": top, "b": bot, "covers": []})
                 if it.get("parts"):
-                    L["ps"] = [place(rec["src"], c, wq) for c in bands(it.get("stem"))]
+                    L["ps"] = [place(rec["src"], c, wq) for c in crops.get("stem", [])]
                     for p in it["parts"]:
-                        L["pp_q_" + p["l"]] = [place(rec["src"], c, wq) for c in bands(p.get("s"))]
+                        L["pp_q_" + p["l"]] = [place(rec["src"], c, wq) for c in crops.get(p["l"], [])]
                 for l, p in (rec.get("parts") or {}).items():
                     L["pp_a_" + l] = [place(rec["ms"], c, wa) for c in p.get("a") or []]
             else:
@@ -159,13 +335,14 @@ def main(plan_dir):
                     for pn, y0, y1 in it.get("segs") or []:
                         o = by.setdefault(pn, [pn, y0, y1]); o[1] = min(o[1], y0); o[2] = max(o[2], y1)
                     L["pq"] = [place(it["src"], {"pn": pn, "x0": x0, "x1": x1, "t": t - 3, "b": bb + 6, "covers": []}, wq) for pn, t, bb in sorted(by.values())]
-    jobs = [(src, offsets.get(src, (0, 0)), [c for _, c in sorted(d.values(), key=lambda x: x[0])]) for src, d in per_pdf.items()]
+    ms_srcs = {rec.get("ms") for plan in plans.values() for rec in plan["items"].values() if rec.get("ms")}
+    jobs = [(src, offsets.get(src, (0, 0)), [c for _, c in sorted(d.values(), key=lambda x: x[0])], src in ms_srcs) for src, d in per_pdf.items()]
     # a paper whose cuts, and the paper itself, are unchanged since it was last cut keeps its pack
     MAN = os.path.join(ROOT, "tools", "qimg", "manifest.json")
     man = json.load(open(MAN)) if os.path.exists(MAN) else {}
     def sig(job):
-        src, off, cuts = job
-        h = hashlib.sha1(json.dumps([off, [key(c) for c in cuts]]).encode())
+        src, off, cuts, is_ms = job
+        h = hashlib.sha1(json.dumps([CUTVER, off, [key(c) for c in cuts]]).encode())
         h.update(str(os.path.getsize(ROOT + src)).encode()); h.update(str(int(os.path.getmtime(ROOT + src))).encode())
         return h.hexdigest()[:16]
     sizes, total, versions, todo = {}, 0, {}, []
@@ -177,7 +354,7 @@ def main(plan_dir):
     print(len(jobs), "papers and mark schemes,", sum(len(j[2]) for j in jobs), "pictures;", len(todo), "papers to cut", flush=True)
     with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
         for k, (job, res) in enumerate(zip(todo, ex.map(cut_pdf, todo, chunksize=2))):
-            src = job[0]; pack, dims, nbytes, ver = res; sizes[src] = dims; total += nbytes; versions[src] = ver
+            src = job[0]; pack, dims, nbytes, ver = res; sizes[src] = [tuple(d) for d in dims]; total += nbytes; versions[src] = ver
             man[src] = {"sig": sig(job), "ver": ver, "dims": dims}
             if k % 25 == 0:
                 print(f"  {k}/{len(todo)} cut, {total/1e6:.0f} MB so far", flush=True)
@@ -188,17 +365,21 @@ def main(plan_dir):
     def ref(src, cuts):
         d = per_pdf.get(src, {}); out = []
         for c in cuts:
-            n = d[key(c)][0]; w, h = sizes[src][n]
-            out.append([n, round(1000 * h / w)])
+            n = d[key(c)][0]; w, h, t, b, empty = sizes[src][n]
+            if not empty: out.append([n, round(1000 * h / w)])
         return out
     def ref2(pieces):
         out = []
         for src, c, w in pieces:
             if w is None: out += ref(src, [c]); continue
-            n = per_pdf[src][key(w)][0]; pw, ph = sizes[src][n]
-            span = max(1e-6, w["b"] - w["t"])
-            top = max(0, min(1000, round(1000 * (c["t"] - w["t"]) / span))); bot = max(top + 1, min(1000, round(1000 * (c["b"] - w["t"]) / span)))
-            out.append([n, round(1000 * ph / pw), top, bot])
+            n = per_pdf[src][key(w)][0]; pw, ph, wt, wb, empty = sizes[src][n]
+            if empty: continue
+            rows, rule = pic_rows(src, n); H = len(rows); S = H / max(1e-6, wb - wt)
+            y0 = snap_row(rows, rule, int(round((c["t"] - wt) * S)), int(14 * S))
+            y1 = snap_row(rows, rule, int(round((c["b"] - wt) * S)), int(14 * S))
+            y0, y1 = max(0, min(H, y0)), max(0, min(H, y1))
+            if y1 - y0 < 4 or rows[y0:y1].sum() < 15: continue          # nothing there
+            out.append([n, round(1000 * ph / pw), round(1000 * y0 / H), round(1000 * y1 / H)])
         return out
     for b, plan in plans.items():
         data = banks[b]

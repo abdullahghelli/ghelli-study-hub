@@ -1126,7 +1126,9 @@
           if (mt && x < x0 + 60 && base > band[1] && base < band[1] + 60) {
             /* a run like "5. The curve…": cover just the number */
             const w = s.trim().length > mt[1].length ? (t.width || 0) * (mt[0].trimEnd().length / s.length) : (t.width || size * 0.6 * mt[1].length);
-            return { x0: x - 1.5, x1: x + (w || size * 0.55 * mt[1].length) + 1, y0: base - size * 0.85, y1: base + size * 0.3 };
+            /* the full stop after it can be a separate piece of text ("3" then "."): covered too */
+            const dot = mt[1].endsWith(".") ? 0 : size * 0.4;
+            return { x0: x - 1.5, x1: x + (w || size * 0.55 * mt[1].length) + 1 + dot, y0: base - size * 0.85, y1: base + size * 0.3 };
           }
         }
         return null;
@@ -1622,8 +1624,12 @@
   /* its mark scheme rows as pictures; a worksheet keeping some parts: just theirs */
   function qbAnsPics(it, data, picked) {
     const w = qbWholeOf(it, data);
-    if (picked && w && w.pp && picked.every(l => w.pp[l] && w.pp[l].a)) return picked.flatMap(l => w.pp[l].a.map(r => qbPic(w.ms, r)));
-    return it.pa ? it.pa.map(r => qbPic(it.ms, r)) : null;
+    if (picked && w && w.pp && picked.every(l => w.pp[l] && w.pp[l].a && w.pp[l].a.length)) return picked.flatMap(l => w.pp[l].a.map(r => qbPic(w.ms, r)));
+    /* a part whose own rows couldn't be found (or a worksheet keeping such a part): the whole question's mark scheme */
+    if (it.pa && it.pa.length) return it.pa.map(r => qbPic(it.ms, r));
+    if (w && w !== it && w.pa && w.pa.length) return w.pa.map(r => qbPic(w.ms, r));
+    if (picked && w && w.pa && w.pa.length) return w.pa.map(r => qbPic(w.ms, r));
+    return null;
   }
   /* the element for a picture: the picture itself, or a frame showing just its crop */
   const qbPicImg = (p, data, cls = "") => {

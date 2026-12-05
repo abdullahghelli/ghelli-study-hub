@@ -1130,7 +1130,7 @@ canvas.qb-live{position:absolute;left:0;top:0;pointer-events:none!important;touc
 
 /* earlier parts shown with a part that depends on them */
 .qb-ctx{opacity:.45}
-.qb-ctx-label{margin:6px 0 2px;font-size:12px;color:var(--muted);font-style:italic}
+.qb-ctx-label{margin:10px 0 4px;padding:0 4.5%;font-size:12px;line-height:1.4;color:var(--muted);font-style:italic}
 
 /* ---------- Chapters (assets/learn.js) ---------- */
 /* maths in the font LaTeX uses (Computer Modern, from KaTeX: assets/vendor/katex-fonts) */
