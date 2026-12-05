@@ -238,6 +238,29 @@ def pic_rows(src, n):
 STRAY = []
 
 
+def _notes_job(j):
+    from notes import part_notes
+    b, iid, ms, wa, letters = j
+    try: return (b, iid, part_notes(ms, wa, letters))
+    except Exception: return (b, iid, None)
+
+
+def with_notes(pieces, wa, start, extra, src, place):
+    """a part's answer pieces (src, cut, whole) ending where the question's notes begin, then its own notes"""
+    idx = {c["pn"]: k for k, c in enumerate(wa)}; sk, sy = start; out = []
+    for src_, c, w in pieces:
+        k = idx.get(c["pn"])
+        if k is None or k < sk: out.append((src_, c, w)); continue
+        if k > sk or c["t"] >= sy - 4: continue
+        if c["b"] > sy:
+            c = dict(c, b=sy)
+            if w is None: out.append(place(src_, c, wa)); continue
+        out.append((src_, c, w))
+    for j, t, bt in extra:
+        c = wa[j]; out.append(place(src, {"pn": c["pn"], "x0": c["x0"], "x1": c["x1"], "t": t, "b": bt, "covers": []}, wa))
+    return out
+
+
 def stray_mark(src, n, y0, y1):
     """a part's crop that starts beside the part above's mark count ("(3)" at the far right, level with this part's
     first line): the box to cover it, [x0, top, x1, bottom] per 1000 of the picture's width and height, else None.
@@ -373,6 +396,30 @@ def main(plan_dir):
                     for pn, y0, y1 in it.get("segs") or []:
                         o = by.setdefault(pn, [pn, y0, y1]); o[1] = min(o[1], y0); o[2] = max(o[2], y1)
                     L["pq"] = [place(it["src"], {"pn": pn, "x0": x0, "x1": x1, "t": t - 3, "b": bb + 6, "covers": []}, wq) for pn, t, bb in sorted(by.values())]
+    # examiners' notes after a question's table (tools/qimg/notes.py): each part's answer is its rows, then its notes
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    nj = []
+    for b, plan in plans.items():
+        items = {it["id"]: it for it in banks[b]["items"]}
+        for iid, rec in plan["items"].items():
+            it = items[iid]
+            if not it.get("part") and it.get("parts") and rec.get("a") and rec.get("ms"):
+                nj.append((b, iid, rec["ms"], rec["a"], [p["l"] for p in it["parts"]]))
+    with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
+        found = [r for r in ex.map(_notes_job, nj, chunksize=8) if r[2]]
+    nparts = 0
+    for b, wid, (start, notes) in found:
+        plan = plans[b]; rec = plan["items"][wid]; wa = rec["a"]; w = next(x for x in banks[b]["items"] if x["id"] == wid)
+        L = links[(b, wid)]
+        for l in [p["l"] for p in w["parts"]]:
+            if ("pp_a_" + l) in L or notes.get(l):
+                L["pp_a_" + l] = with_notes(L.get("pp_a_" + l, []), wa, start, notes.get(l, []), rec["ms"], place)
+                nparts += bool(notes.get(l))
+        for x in banks[b]["items"]:
+            if x.get("part") and x["src"] == w["src"] and x["q"] == w["q"] and (b, x["id"]) in links and "pa" in links[(b, x["id"])]:
+                Lx = links[(b, x["id"])]
+                Lx["pa"] = with_notes(Lx["pa"], wa, start, notes.get(x["part"], []), rec["ms"], place)
+    print(len(found), "questions with examiners' notes;", nparts, "parts given their own", flush=True)
     ms_srcs = {rec.get("ms") for plan in plans.values() for rec in plan["items"].values() if rec.get("ms")}
     jobs = [(src, offsets.get(src, (0, 0)), [c for _, c in sorted(d.values(), key=lambda x: x[0])], src in ms_srcs) for src, d in per_pdf.items()]
     # a paper whose cuts, and the paper itself, are unchanged since it was last cut keeps its pack
