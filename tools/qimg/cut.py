@@ -238,6 +238,43 @@ def pic_rows(src, n):
 STRAY = []
 
 
+def _widen_job(j):
+    """one bank's plan: every answer that carries over a page break keeps the lines near the page's top and foot"""
+    from notes import widen, page_size
+    b, plan = j; n = 0
+    def follow(ms, cuts, whole):
+        """a part's pieces keep to its whole answer's page edges, so they stay crops of its pictures: one that starts
+        at the planner's page top (or ends at its page foot) takes the whole answer's edge on that page"""
+        by = {c["pn"]: c for c in whole}
+        for c in cuts:
+            w = by.get(c["pn"])
+            if not w: continue
+            W, H = page_size(ms, c["pn"])
+            if abs(c["t"] - 0.09 * H) < 2 or c["t"] < w["t"]: c["t"] = w["t"]
+            if abs(c["b"] - 0.92 * H) < 2 or c["b"] > w["b"]: c["b"] = w["b"]
+            if c["b"] - c["t"] < 2: c["b"] = c["t"] + 2
+    wholes = {}
+    for iid, rec in plan["items"].items():
+        if rec.get("ms") and len(rec.get("a") or []) > 1:
+            try: n += widen(rec["ms"], rec["a"])
+            except Exception: pass
+        wholes[(rec.get("src"), iid)] = rec
+    for iid, rec in plan["items"].items():
+        if not rec.get("ms"): continue
+        for p in (rec.get("parts") or {}).values():
+            if p.get("a"):
+                try: follow(rec["ms"], p["a"], rec.get("a") or [])
+                except Exception: pass
+    # part cards: their whole question is the item without the trailing letter
+    for iid, rec in plan["items"].items():
+        if rec.get("ms") and iid[-1].isalpha() and rec.get("a"):
+            w = plan["items"].get(iid.rstrip("abcdefghijklmnopqrstuvwxyz"))
+            if w and w.get("a"):
+                try: follow(rec["ms"], rec["a"], w["a"])
+                except Exception: pass
+    return b, plan, n
+
+
 def _notes_job(j):
     from notes import part_notes
     b, iid, ms, wa, letters = j
@@ -319,6 +356,11 @@ def snap_row(rows, rule, y, reach):
 
 def main(plan_dir):
     plans = {os.path.basename(p)[5:-5]: json.load(open(p)) for p in sorted(glob.glob(os.path.join(plan_dir, "plan-*.json")))}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    with ProcessPoolExecutor(max_workers=os.cpu_count() or 2) as ex:
+        moved = 0
+        for b, plan, n in ex.map(_widen_job, list(plans.items())): plans[b] = plan; moved += n
+    print(moved, "answer page edges moved to the page's real first or last line", flush=True)
     banks = {b: json.load(open(os.path.join(ROOT, "assets", "qbank", b + ".json"))) for b in plans}
     # Only a whole question and its whole answer are cut. Its opening lines, its parts and their answers (and part
     # cards' answers) are crops of those pictures: [n, h, top, bottom], top and bottom per 1000 of the picture's height.
