@@ -657,6 +657,9 @@
       qbSummary(data, key);
       qzList = list;
       box.classList.toggle("qz-on", !!qz);
+      /* while the questions of a quiz (or set work) are on screen, the subject's header shrinks to its name: the facts
+         line and the tabs come back with the results */
+      document.body.classList.toggle("qz-run", !!qz && !qz.setup && !qz.end && qz.k < qz.ids.length);
       document.querySelectorAll("[data-stab]").forEach(a => { const on = a.dataset.stab === (qz && (qz.setup || qz.mix || qz.mine) ? "quiz" : "questions"); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
       if (qz && qz.setup) { box.innerHTML = setupView(); return; }
       inkContext();
@@ -2085,6 +2088,7 @@
       history.replaceState(null, "", "/"); r = parse("/");
     }
     document.body.classList.toggle("signed-out", !role());
+    document.body.classList.remove("qz-run");   /* a new page: no quiz running on it yet */
     $("#app").classList.remove("nav-open");
     if (r.kind !== "qbank") { $("#qb-ws-bar")?.remove(); document.body.classList.remove("ws-on"); }
     const page = $("#page");

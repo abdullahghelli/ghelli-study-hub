@@ -124,6 +124,9 @@ a.row:hover{background:var(--hover)}
 
 /* Subject */
 .facts{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+/* a quiz in progress: just the subject's name above it (app.js toggles body.qz-run) */
+body.qz-run .facts,body.qz-run .stabs{display:none}
+body.qz-run h1{font-size:clamp(20px,2.6vw,24px);margin-bottom:18px}
 .facts b{color:var(--fg);font-weight:500}
 .seg{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:var(--side);margin-top:22px;flex-wrap:wrap}
 .seg a{padding:5px 12px;border-radius:7px;font-size:13.5px;color:var(--muted)}
