@@ -1,0 +1,418 @@
+{
+ "cp:1.1a": [
+  "Induction for series",
+  "prove by induction a result for the sum of a series"
+ ],
+ "cp:1.1b": [
+  "Induction for divisibility",
+  "prove by induction that an expression is divisible by a given integer"
+ ],
+ "cp:1.1c": [
+  "Induction for matrix powers",
+  "prove by induction a result for the nth power of a matrix"
+ ],
+ "cp:2.1": [
+  "Solving polynomial equations",
+  "solve quadratic, cubic or quartic equations with real coefficients, including complex roots, given a root or factor"
+ ],
+ "cp:2.2": [
+  "Complex arithmetic",
+  "add, subtract, multiply and divide complex numbers in the form x + iy"
+ ],
+ "cp:2.3a": [
+  "Conjugate pairs of roots",
+  "state a conjugate root or explain, using conjugate pairs, which roots a real polynomial must or cannot have"
+ ],
+ "cp:2.3b": [
+  "Coefficients from complex roots",
+  "use a given non-real root and its conjugate (with Argand diagram geometry where given) to find unknown coefficients or the other roots"
+ ],
+ "cp:2.4": [
+  "Argand diagrams",
+  "show complex numbers, roots, sums or differences on an Argand diagram and describe simple geometric relationships between them"
+ ],
+ "cp:2.5": [
+  "Modulus-argument form",
+  "convert a complex number between Cartesian and modulus-argument form"
+ ],
+ "cp:2.6": [
+  "Multiplying and dividing in mod-arg form",
+  "use |z1z2| = |z1||z2| and arg(z1z2) = arg z1 + arg z2 (and the quotient results) to find complex numbers, powers or angle results"
+ ],
+ "cp:2.7a": [
+  "Sketching loci and regions",
+  "sketch or shade loci and regions such as |z - a| = r, |z - a| = |z - b| and arg(z - a) = θ, or state the locus or region shown in a diagram"
+ ],
+ "cp:2.7b": [
+  "Intersections of loci",
+  "find the complex numbers that satisfy two loci (including tangency), or the conditions under which the loci meet"
+ ],
+ "cp:2.7c": [
+  "Distances and areas from loci",
+  "find maximum or minimum values of |z|, distances from a locus, or areas of regions defined by loci"
+ ],
+ "cp:3.1a": [
+  "Matrix arithmetic",
+  "add, subtract and multiply conformable matrices and multiply by a scalar, including solving matrix equations involving I"
+ ],
+ "cp:3.1b": [
+  "Matrix models",
+  "interpret, evaluate or refine a matrix model in context (e.g. population models)"
+ ],
+ "cp:3.3a": [
+  "Describing transformations",
+  "describe fully the single 2-D or 3-D transformation represented by a given matrix"
+ ],
+ "cp:3.3b": [
+  "Transformation matrices and images",
+  "write down the matrix of a single transformation, or use it to find images of points"
+ ],
+ "cp:3.3c": [
+  "Successive transformations",
+  "find and use the matrix of successive transformations (AB is B followed by A) or of repeated transformations"
+ ],
+ "cp:3.4": [
+  "Invariant points and lines",
+  "find invariant points and lines of a linear transformation, or show a line is invariant"
+ ],
+ "cp:3.5": [
+  "Determinants as scale factors",
+  "calculate a determinant and use it as an area or volume scale factor, including the effect on orientation"
+ ],
+ "cp:3.6a": [
+  "Singular and non-singular matrices",
+  "use the determinant to show a matrix is non-singular or find when it is singular"
+ ],
+ "cp:3.6b": [
+  "Inverse matrices",
+  "find and use the inverse of a 2 × 2 or 3 × 3 matrix, including from a product AB = kI and properties such as self-inverse"
+ ],
+ "cp:3.7": [
+  "Three equations by inverse matrix",
+  "solve three linear simultaneous equations in three variables using the inverse matrix"
+ ],
+ "cp:3.8a": [
+  "Interpreting three planes",
+  "interpret geometrically the solution, or failure of solution, of three linear equations as three planes"
+ ],
+ "cp:3.8b": [
+  "Consistency of three equations",
+  "determine whether three equations with no unique solution are consistent, or find unknowns that give a stated configuration such as a sheaf"
+ ],
+ "cp:4.1a": [
+  "Expressions in roots",
+  "evaluate symmetric expressions in the roots, such as Σα², Σ1/α or Π(3 - α), without solving the equation"
+ ],
+ "cp:4.1b": [
+  "Finding roots and coefficients",
+  "use relationships between roots and coefficients to find unknown roots or coefficients when roots are given in a related form or some roots are known"
+ ],
+ "cp:4.2a": [
+  "Equation with transformed roots",
+  "form a polynomial equation whose roots are a transformation of the roots of a given equation"
+ ],
+ "cp:4.2b": [
+  "Roots of transformed polynomials",
+  "write down or find the roots of f(az + b) = 0 from the roots of f(z) = 0"
+ ],
+ "cp:4.3a": [
+  "Sums from standard results",
+  "use the standard results for Σr, Σr², Σr³ to find or show a formula for a series from r = 1 to n"
+ ],
+ "cp:4.3b": [
+  "Sums with other limits",
+  "use summation results to find sums between other limits or for given numerical values (when no equation is solved)"
+ ],
+ "cp:4.3c": [
+  "Equations involving sums",
+  "solve an equation for n or k that involves sums of series"
+ ],
+ "cp:5.1a": [
+  "Setting up volume models",
+  "find constants or features of a curve used to model a solid of revolution, or adapt the model"
+ ],
+ "cp:5.1b": [
+  "Volumes about the x-axis",
+  "derive or calculate a volume of revolution using π∫y² dx (rotation about the x-axis)"
+ ],
+ "cp:5.1c": [
+  "Volumes about the y-axis",
+  "calculate a volume of revolution using π∫x² dy (rotation about the y-axis)"
+ ],
+ "cp:5.1d": [
+  "Evaluating volume models",
+  "state a limitation of a volume-of-revolution model or evaluate it against given data"
+ ],
+ "cp:6.1": [
+  "Equations of lines",
+  "find and use vector and Cartesian equations of a line in 3-D"
+ ],
+ "cp:6.2": [
+  "Equations of planes",
+  "find and use the equation of a plane in the forms r = a + λb + μc, r.n = k or ax + by + cz = d"
+ ],
+ "cp:6.3a": [
+  "Angle between two lines",
+  "use the scalar product to find the angle between two lines or vectors"
+ ],
+ "cp:6.3b": [
+  "Angle between line and plane",
+  "use the scalar product to find the angle between a line and a plane"
+ ],
+ "cp:6.3c": [
+  "Angle between two planes",
+  "use the scalar product to find the angle between two planes"
+ ],
+ "cp:6.4": [
+  "Perpendicular vectors",
+  "use a.b = 0 to show vectors, lines or planes are perpendicular or to find an unknown"
+ ],
+ "cp:6.5a": [
+  "Line and plane intersection",
+  "find where a line (or path) meets a plane, or decide whether it meets the plane, lies in it or is parallel to it"
+ ],
+ "cp:6.5b": [
+  "Distance from point to plane",
+  "find the perpendicular distance from a point to a plane, or the foot of the perpendicular"
+ ],
+ "cp:6.5c": [
+  "Distance from point to line",
+  "find the shortest distance from a point to a line, or the closest point on the line"
+ ],
+ "cp:6.5d": [
+  "Distance between two lines",
+  "find the shortest distance between two lines"
+ ],
+ "fs1:1.1a": [
+  "Mean and variance",
+  "calculate E(X), E(X²) and Var(X), including E(aX+b) and Var(aX+b), for a discrete distribution (also when unknowns must first be found but the part asks for a mean or variance)"
+ ],
+ "fs1:1.1b": [
+  "Finding unknown probabilities",
+  "find unknown probabilities or constants in a discrete distribution from ΣP(X=x)=1 and given conditions on probabilities, E(X), Var(X) or E(g(X)), when the unknowns themselves are what the part asks for"
+ ],
+ "fs1:1.1c": [
+  "Expectation of g(X)",
+  "find E(g(X)) for a non-linear function g other than X² (e.g. √(X+1), 1/X), including when unknown probabilities are found first"
+ ],
+ "fs1:1.1d": [
+  "Combined discrete events",
+  "find probabilities, or the distribution and expectation of a derived score, for events built from one or more discrete random variables (sums of independent scores, repeated games, inequalities in X)"
+ ],
+ "fs1:2.1a": [
+  "Poisson probabilities",
+  "calculate Poisson probabilities, including cumulative ones, from Po(λ), scaling the rate to a different interval where needed"
+ ],
+ "fs1:2.1b": [
+  "Finding a Poisson rate or interval",
+  "use a given Poisson probability to find an unknown rate, area or interval length"
+ ],
+ "fs1:2.1c": [
+  "Additive property of Poisson",
+  "use X+Y ~ Po(λ+µ) for independent Poisson variables, state the independence condition, and find probabilities for the total"
+ ],
+ "fs1:2.1d": [
+  "Poisson with binomial counts",
+  "use a Poisson probability as the success probability in a binomial model for the number of intervals or items with a property"
+ ],
+ "fs1:2.1e": [
+  "Poisson modelling conditions",
+  "give reasons why a Poisson model is suitable and comment critically on modelling a real situation by a Poisson distribution"
+ ],
+ "fs1:2.2": [
+  "Mean and variance of B and Po",
+  "use E(X)=np, Var(X)=np(1−p) and E(Y)=Var(Y)=λ for binomial and Poisson distributions"
+ ],
+ "fs1:2.3": [
+  "Poisson approximation to binomial",
+  "approximate B(n, p) by Po(np) when n is large and p is small, and use it to find probabilities"
+ ],
+ "fs1:2.4a": [
+  "Poisson mean hypothesis tests",
+  "carry out a hypothesis test for a Poisson mean from an observed value, stating hypotheses in terms of λ or µ, the p-value or critical value and a conclusion in context"
+ ],
+ "fs1:2.4b": [
+  "Poisson critical regions",
+  "find critical regions for a test of a Poisson mean, or the actual significance level of a given critical region"
+ ],
+ "fs1:3.1a": [
+  "Goodness-of-fit expected frequencies",
+  "calculate expected frequencies under a discrete uniform, binomial, Poisson or given model (estimating the parameter when the part also asks for the frequencies), including the open final class"
+ ],
+ "fs1:3.1b": [
+  "Contingency table expected frequencies",
+  "calculate expected frequencies in a contingency table from row total × column total ÷ grand total, including in algebraic form"
+ ],
+ "fs1:3.1c": [
+  "Degrees of freedom and pooling",
+  "explain why cells are combined when Ei < 5 and determine or explain the degrees of freedom, allowing for estimated parameters"
+ ],
+ "fs1:3.1d": [
+  "Concluding a χ² test",
+  "state the hypotheses for a χ² test and, when the test statistic is given, use the critical value or p-value to conclude in context (including at a different level, or interpreting the result)"
+ ],
+ "fs1:3.1e": [
+  "Complete χ² tests",
+  "calculate (O−E)²/E contributions or the χ² statistic and carry out a goodness-of-fit or contingency test, when at least some of the statistic must be computed"
+ ],
+ "fs1:3.1f": [
+  "Choosing and refining χ² models",
+  "state a model for the data or its assumptions, estimate its parameter from the data, or suggest a better-fitting model"
+ ],
+ "fm1:1.1a": [
+  "Impulse-momentum principle",
+  "use impulse = change in momentum to find an impulse, a velocity or an unknown from a given impulse"
+ ],
+ "fm1:1.1b": [
+  "Conservation of momentum",
+  "use conservation of momentum for two spheres colliding directly to find an unknown velocity, without using restitution"
+ ],
+ "fm1:2.1a": [
+  "Power and driving force",
+  "use P = Fv with Newton's second law to find power, speed, acceleration or resistance for a vehicle on a horizontal or inclined road, with constant or variable resistance"
+ ],
+ "fm1:2.1b": [
+  "Conservation of mechanical energy",
+  "use conservation of kinetic and potential energy when no work is done by resistive forces"
+ ],
+ "fm1:2.1c": [
+  "Work-energy principle",
+  "use the work-energy principle with work done against resistance or friction (including finding the friction or normal reaction on a rough plane needed for it)"
+ ],
+ "fm1:2.1d": [
+  "Refining energy models",
+  "comment on the effect of modelling assumptions in energy problems or suggest improvements to the model"
+ ],
+ "fm1:3.1a": [
+  "Speeds after direct impact",
+  "use Newton's law of restitution, with conservation of momentum, to find speeds after a single direct impact or the coefficient of restitution"
+ ],
+ "fm1:3.1b": [
+  "Direction and range of e",
+  "use 0 ≤ e ≤ 1 and direction conditions to find ranges of e or speeds, or to determine the direction of motion after an impact"
+ ],
+ "fm1:3.1c": [
+  "Kinetic energy lost in impact",
+  "find or explain the loss of kinetic energy due to a single direct impact"
+ ],
+ "fm1:3.2a": [
+  "Conditions for further collisions",
+  "determine whether further collisions occur, or find the range of a mass ratio or coefficient of restitution for which they do or do not"
+ ],
+ "fm1:3.2b": [
+  "Successive impact calculations",
+  "find speeds, positions, kinetic energy changes or subsequent motion in successive impacts of spheres and/or a sphere with a wall"
+ ],
+ "d1:1.1a": [
+  "Tracing an algorithm",
+  "implement an algorithm given by a flow chart or text, recording values in a trace table and stating the output"
+ ],
+ "d1:1.1b": [
+  "Order of an algorithm",
+  "determine the order of an algorithm and use it to estimate run-times for a larger problem, knowing its limits"
+ ],
+ "d1:1.2a": [
+  "Bubble sort",
+  "carry out a bubble sort, giving the list after each pass and counting comparisons and swaps"
+ ],
+ "d1:1.2b": [
+  "Quick sort",
+  "carry out a quick sort with the middle item as pivot, showing each pass and the pivots"
+ ],
+ "d1:1.2c": [
+  "Bin packing algorithms",
+  "pack items into bins using the first-fit or first-fit decreasing algorithm"
+ ],
+ "d1:1.2d": [
+  "Lower bound for bins",
+  "calculate the lower bound for the number of bins and use it to decide whether a packing is optimal"
+ ],
+ "d1:1.3a": [
+  "Graph terminology",
+  "explain and use graph terms (path, cycle, tree, subgraph, simple, complete K_n) and draw graphs to match"
+ ],
+ "d1:1.3b": [
+  "Eulerian and semi-Eulerian graphs",
+  "use the orders of the vertices to decide whether a graph is Eulerian, semi-Eulerian or neither, or to make it so"
+ ],
+ "d1:1.3c": [
+  "Sum of vertex orders",
+  "use the fact that the sum of the vertex orders is twice the number of arcs to argue which graphs can exist"
+ ],
+ "d1:2.1a": [
+  "Kruskal's algorithm",
+  "use Kruskal's algorithm to find a minimum spanning tree and its weight"
+ ],
+ "d1:2.1b": [
+  "Prim's algorithm",
+  "use Prim's algorithm (network or matrix form) to find a minimum spanning tree and its weight, or use a given order of selection to deduce unknown arc weights"
+ ],
+ "d1:2.2a": [
+  "Applying Dijkstra's algorithm",
+  "use Dijkstra's algorithm to find the shortest route and its length, including when arc weights are unknowns"
+ ],
+ "d1:2.2b": [
+  "Interpreting Dijkstra's algorithm",
+  "explain how Dijkstra's algorithm works or deduce routes, lengths and arc weights from a completed labelling when it is already applied"
+ ],
+ "d1:3.1a": [
+  "Route inspection: closed route",
+  "use the route inspection algorithm, pairing all odd nodes, to find the shortest route that starts and finishes at the same vertex"
+ ],
+ "d1:3.1b": [
+  "Route inspection: different ends",
+  "find the shortest inspection route when the start and finish vertices differ or may be chosen, including repeated arcs and vertex counts"
+ ],
+ "d1:4.1a": [
+  "Drawing activity networks",
+  "draw or complete an activity-on-arc network from a precedence table using the minimum number of dummies"
+ ],
+ "d1:4.1b": [
+  "Purpose of dummies",
+  "explain why a dummy is needed or what a given dummy shows, referring to specific activities"
+ ],
+ "d1:4.2": [
+  "Precedence tables",
+  "complete the precedence table for a given activity network, showing only immediate predecessors"
+ ],
+ "d1:4.3a": [
+  "Early and late event times",
+  "find the early and late event times, and earliest and latest start and finish times of activities"
+ ],
+ "d1:4.3b": [
+  "Critical activities",
+  "identify the critical activities, critical path and minimum completion time, or explain why an activity cannot be critical"
+ ],
+ "d1:4.3c": [
+  "Lower bound for workers",
+  "calculate a lower bound for the number of workers needed to complete a project in the shortest possible time"
+ ],
+ "d1:4.4a": [
+  "Total float",
+  "calculate and use the total float of an activity, including the effect of delaying or extending an activity"
+ ],
+ "d1:4.4b": [
+  "Gantt charts",
+  "construct a Gantt (cascade) chart and use it to decide whether a project can be completed with a given number of workers"
+ ],
+ "d1:5.1": [
+  "Formulating linear programs",
+  "formulate a problem as a linear program from its context, defining variables, objective and constraints (eliminating a third variable where needed)"
+ ],
+ "d1:5.2a": [
+  "Constraints from a graph",
+  "write down the inequalities with integer coefficients that define a feasible region drawn on a graph"
+ ],
+ "d1:5.2b": [
+  "Drawing feasible regions",
+  "draw constraint lines and shade to show and label the feasible region"
+ ],
+ "d1:5.2c": [
+  "Finding the optimal solution",
+  "find the optimal point using the objective line or vertex method, including cases where integer solutions are required"
+ ],
+ "d1:5.2d": [
+  "Deducing the objective function",
+  "find the objective function from the optimal vertex and the optimal value"
+ ]
+}

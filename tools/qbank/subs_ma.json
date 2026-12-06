@@ -1,0 +1,690 @@
+{
+ "P1.1a": [
+  "Proof by deduction or exhaustion",
+  "prove a general result directly by algebra (e.g. odd/even, divisibility, an inequality by completing the square), including by checking every case or case type (e.g. n odd and n even, or n = 3k, 3k±1)"
+ ],
+ "P1.1b": [
+  "Counter-examples",
+  "disprove a statement by counter-example, or decide whether a statement is always, sometimes or never true with a reason (all always/sometimes/never questions go here)"
+ ],
+ "P1.1c": [
+  "Proof by contradiction",
+  "prove a statement by contradiction, including completing a given start, e.g. irrationality, no integer solutions, or parity results"
+ ],
+ "P2.1": [
+  "Laws of indices",
+  "use the laws of indices for all rational exponents, e.g. to write expressions as sums of powers of x or to express one variable in terms of another"
+ ],
+ "P2.2": [
+  "Surds",
+  "use and manipulate surds, including rationalising the denominator and solving equations with surd coefficients"
+ ],
+ "P2.3a": [
+  "Completing the square",
+  "complete the square for a quadratic and use it to find the turning point, maximum or minimum value of the function"
+ ],
+ "P2.3b": [
+  "The discriminant",
+  "use the discriminant to find conditions for real, equal or no real roots, or to show a quadratic (or the quadratic factor of a cubic) has no real roots; line–circle and line–parametric cases go to P3.2c/P3.3b"
+ ],
+ "P2.3c": [
+  "Solving quadratic equations",
+  "solve quadratic equations, including quadratics in a power of the unknown such as x², √x or (y−2)² (trig, exponential and log versions go to those topics)"
+ ],
+ "P2.5a": [
+  "Solving inequalities",
+  "solve linear and quadratic inequalities, including those with brackets, fractions or piecewise functions, giving answers with 'and'/'or' or in set notation"
+ ],
+ "P2.5b": [
+  "Regions defined by inequalities",
+  "use inequalities to define a region bounded by curves and lines on a sketch, or represent such a region graphically"
+ ],
+ "P2.6a": [
+  "The factor theorem",
+  "use the factor theorem to show that (ax + b) is a factor of a polynomial or to find an unknown coefficient"
+ ],
+ "P2.6b": [
+  "Factorising and solving polynomials",
+  "divide a polynomial by (ax + b) or factorise it fully, and use the factors to solve a polynomial equation (e.g. a cubic from an intersection)"
+ ],
+ "P2.6c": [
+  "Simplifying rational expressions",
+  "simplify rational expressions, including dividing by a linear expression to write them as A + B/(ax + b)"
+ ],
+ "P2.7a": [
+  "Sketching polynomial curves",
+  "sketch polynomial curves (quadratics, cubics, quartics) showing intercepts and turning points, use the sketch to solve f(x) ≥ 0, or find a polynomial's equation from its sketch"
+ ],
+ "P2.7b": [
+  "Reciprocal graphs and asymptotes",
+  "sketch curves such as y = a/x and y = a/x² (including translations) and state or use their horizontal and vertical asymptotes"
+ ],
+ "P2.7c": [
+  "Modulus graphs",
+  "sketch graphs of y = |ax + b| (and combinations such as k − |2x − 3k|), find the vertex, and solve equations or inequalities involving them, including how many times a line meets the graph"
+ ],
+ "P2.7d": [
+  "Intersections of graphs",
+  "use intersection points of graphs to solve equations: verify or set up the equation for an intersection, and use sketches to count roots or find k for a given number of intersections with y = k (when the equation is a translated curve f(x) + k, use P2.9a)"
+ ],
+ "P2.8a": [
+  "Domain and range",
+  "state or find the domain and range of a function, including of a composite or inverse function, and explain why a function does or does not have an inverse"
+ ],
+ "P2.8b": [
+  "Composite functions",
+  "evaluate or find composite functions such as fg(x) or ff(x), and solve equations that combine functions"
+ ],
+ "P2.8c": [
+  "Inverse functions",
+  "find an inverse function f⁻¹(x) (with its domain) or a value of f⁻¹, and use the reflection of y = f(x) in y = x"
+ ],
+ "P2.9a": [
+  "Transforming points and features",
+  "describe a transformation or find the image of a point, root, turning point or asymptote under y = af(x), f(x) + a, f(x + a), f(ax), |f(x)| and combinations, including counting roots of a translated curve"
+ ],
+ "P2.9b": [
+  "Sketching transformed graphs",
+  "sketch the graph of a transformed function (including y = |f(x)|) from a given graph, showing the images of key points and asymptotes"
+ ],
+ "P2.10": [
+  "Partial fractions",
+  "decompose rational functions into partial fractions, including repeated linear factors and improper fractions"
+ ],
+ "P2.11a": [
+  "Forming a model",
+  "form a function model or find its constants from given information, e.g. a quadratic trajectory or a formula for area, surface area or cost"
+ ],
+ "P2.11b": [
+  "Using a model",
+  "use a given function model to predict values, answer questions in context (maxima, ranges, times) or interpret its constants"
+ ],
+ "P2.11c": [
+  "Evaluating a model",
+  "evaluate a function model against data, state its limitations or assumptions, or suggest a refinement (straight-line, trigonometric and sequence models go to P3.1c, P5.9 and P4.6)"
+ ],
+ "P3.1a": [
+  "Equations of straight lines",
+  "find the equation of a straight line from two points or a point and gradient, including parallel and perpendicular lines"
+ ],
+ "P3.1b": [
+  "Problems with straight lines",
+  "use straight-line equations to find intersection points, lengths or areas of shapes"
+ ],
+ "P3.1c": [
+  "Straight-line models",
+  "form and use straight-line models in context, interpret the gradient and intercept, and evaluate the model"
+ ],
+ "P3.2a": [
+  "Centre, radius and equation",
+  "find the centre and radius of a circle from its equation (completing the square), or write the equation of a circle from its centre and radius or a point on it"
+ ],
+ "P3.2b": [
+  "Tangents and circle properties",
+  "use circle properties (radius ⟂ tangent, perpendicular from centre bisects a chord, angle in a semicircle) to find tangents, radii lines or unknowns"
+ ],
+ "P3.2c": [
+  "Lines meeting circles",
+  "substitute a line into a circle's equation to find intersections or, with the discriminant, the condition for a line to meet, miss or touch the circle"
+ ],
+ "P3.2d": [
+  "Circle positions and distances",
+  "use the centre and radius alone to decide positions and distances: points inside/outside, tangency to axes or lines x = k / y = k, two circles meeting, shortest distance to a line"
+ ],
+ "P3.3a": [
+  "Parametric to Cartesian",
+  "convert parametric equations to a Cartesian equation, including by using trig or other identities"
+ ],
+ "P3.3b": [
+  "Using parametric curves",
+  "find points on a parametric curve, sketch it over a restricted parameter domain, and find its intersections with lines or other curves"
+ ],
+ "P3.4": [
+  "Parametric modelling",
+  "use parametric equations to model a shape or motion in context, e.g. heights or widths of a modelled profile"
+ ],
+ "P4.1a": [
+  "Binomial expansion, positive n",
+  "expand (a + bx)ⁿ for positive integer n, find a given term or coefficient, and find unknown constants from coefficients (including in products)"
+ ],
+ "P4.1b": [
+  "Binomial expansion, rational n",
+  "expand (a + bx)ⁿ for negative or fractional n, including taking out a factor and combining with partial fractions"
+ ],
+ "P4.1c": [
+  "Validity and approximations",
+  "state the range of validity of an expansion and use an expansion to approximate a value, explaining which x to use or whether it is an over- or underestimate"
+ ],
+ "P4.2a": [
+  "Recurrence relations",
+  "generate terms of a sequence from xₙ₊₁ = f(xₙ) or a formula for the nth term, and find unknown constants from given terms"
+ ],
+ "P4.2b": [
+  "Periodic sequences",
+  "show that a sequence is periodic, state its order, and use periodicity to find terms or constants"
+ ],
+ "P4.3": [
+  "Sigma notation",
+  "evaluate sums written in sigma notation that are periodic or mix several types (a sigma sum of a single arithmetic or geometric series goes to P4.4b/P4.5)"
+ ],
+ "P4.4a": [
+  "Arithmetic sequences",
+  "use the nth term of an arithmetic sequence to find a, d, a term or an unknown in given terms"
+ ],
+ "P4.4b": [
+  "Arithmetic series",
+  "use the formulae for the sum to n terms of an arithmetic series, including their proof"
+ ],
+ "P4.5a": [
+  "Geometric sequences and Sn",
+  "use the nth term and common ratio of a geometric sequence (e.g. to form an equation from three terms) and the sum to n terms, including its proof"
+ ],
+ "P4.5b": [
+  "Sum to infinity",
+  "use the convergence condition |r| < 1 and the sum to infinity of a geometric series, including in sigma notation"
+ ],
+ "P4.6a": [
+  "Arithmetic sequence models",
+  "use arithmetic sequences and series to model and solve problems in context, e.g. savings or repayments"
+ ],
+ "P4.6b": [
+  "Geometric sequence models",
+  "use geometric sequences and series to model and solve problems in context, e.g. percentage growth, including using logs to find n"
+ ],
+ "P5.1a": [
+  "Sine and cosine rules",
+  "use the sine rule (including the ambiguous case), the cosine rule and ½ab sin C to find sides, angles and areas of triangles"
+ ],
+ "P5.1b": [
+  "Arcs and sectors",
+  "use radian measure with s = rθ and A = ½r²θ to find arc lengths, sector and segment areas and perimeters, including in design models"
+ ],
+ "P5.2": [
+  "Small angle approximations",
+  "use sin θ ≈ θ, cos θ ≈ 1 − θ²/2 and tan θ ≈ θ to approximate expressions or estimate a small root"
+ ],
+ "P5.3": [
+  "Trig graphs and exact values",
+  "use the graphs, symmetries and periodicity of sin, cos and tan, and their exact values, e.g. to locate maxima and minima"
+ ],
+ "P5.5": [
+  "Using trig identities",
+  "use tan θ = sin θ/cos θ and the Pythagorean identities to rewrite a trig equation in a required form (proving an identity ≡ goes to P5.8)"
+ ],
+ "P5.6a": [
+  "Compound and double angles",
+  "use the compound and double angle formulae to expand, simplify or rewrite trig expressions and equations"
+ ],
+ "P5.6b": [
+  "Harmonic form R cos(θ ± α)",
+  "express a cos θ + b sin θ as R cos(θ ± α) or R sin(θ ± α) and use it, e.g. to find maximum or minimum values"
+ ],
+ "P5.7a": [
+  "Solving trig equations",
+  "solve trig equations in a given interval in degrees or radians, including multiple angles, quadratics in sin, cos or tan, and equations needing identities or R form first"
+ ],
+ "P5.7b": [
+  "Deducing further solutions",
+  "use periodicity, symmetry or an earlier result to deduce the solutions, or the number of solutions, of a related trig equation"
+ ],
+ "P5.8": [
+  "Proving trig identities",
+  "prove trig identities (≡) using the Pythagorean, reciprocal, compound and double angle identities"
+ ],
+ "P5.9": [
+  "Trig in context",
+  "use trig functions to model and solve problems in context (tides, wheels, temperatures, populations): find constants, maxima, times, and comment on or refine the model"
+ ],
+ "P6.1": [
+  "Exponential graphs",
+  "sketch and use graphs of y = a^x and y = e^x, including y = e^(ax+b) + c, knowing how the shape depends on a"
+ ],
+ "P6.2": [
+  "Gradient of e^kx",
+  "use the gradient of e^kx being ke^kx to find or use rates of change in exponential models, and explain why rate of change proportional to y gives an exponential model"
+ ],
+ "P6.3": [
+  "Logarithms as the inverse of a^x",
+  "use log_a x and ln x as inverses of a^x and e^x, including their domains, graphs and solving e^(ax+b) = p or ln(ax+b) = q outside a modelling context"
+ ],
+ "P6.4a": [
+  "Rewriting with log laws",
+  "use the laws of logarithms to simplify or rewrite log expressions (e.g. in terms of given logs) or to rearrange relationships, when no equation is solved"
+ ],
+ "P6.4b": [
+  "Solving logarithmic equations",
+  "solve equations containing logarithms by combining them with the laws of logarithms, including rejecting invalid roots and finding errors in a solution"
+ ],
+ "P6.5": [
+  "Solving a^x = b",
+  "solve equations of the form a^x = b, and equations reducible to it, by taking logarithms"
+ ],
+ "P6.6a": [
+  "Linearising with logarithms",
+  "show or explain that y = ax^n or y = kb^x gives a straight line when log y is plotted against log x or x"
+ ],
+ "P6.6b": [
+  "Parameters from log graphs",
+  "find the constants in y = ax^n or y = kb^x from a log graph, a given log-linear equation or data points, and write the complete model"
+ ],
+ "P6.6c": [
+  "Interpreting power-law constants",
+  "interpret in context the constants of a power-law model y = ax^n found from a log graph"
+ ],
+ "P6.7a": [
+  "Finding exponential model constants",
+  "find the unknown constants in an exponential growth or decay model from given information (initial value, later values, doubling)"
+ ],
+ "P6.7b": [
+  "Using exponential models",
+  "use a complete exponential model to find a value at a given time or the time at which a value is reached (including two models equal)"
+ ],
+ "P6.7c": [
+  "Interpreting and evaluating exponential models",
+  "interpret the constants of an exponential model, state its limiting value for large t, and evaluate its reliability, limitations and refinements"
+ ],
+ "P7.1a": [
+  "Differentiation from first principles",
+  "differentiate x^n (small n), sin x and cos x from first principles"
+ ],
+ "P7.1b": [
+  "Gradient function and limits",
+  "sketch or identify the gradient function from a curve, and find chord gradients that tend to the tangent gradient as a limit"
+ ],
+ "P7.1c": [
+  "Second derivative applications",
+  "use the second derivative to determine the nature of a stationary point, concave and convex sections and points of inflection"
+ ],
+ "P7.2": [
+  "Differentiating standard functions",
+  "differentiate x^n for rational n, e^kx, a^kx, sin kx, cos kx, tan kx and ln x, and their sums and multiples (first or second derivative), outside exponential-model rate problems"
+ ],
+ "P7.3a": [
+  "Gradients, tangents and normals",
+  "use the gradient at a point of y = f(x) (including a given gradient to find unknowns) and find equations of tangents and normals"
+ ],
+ "P7.3b": [
+  "Stationary points",
+  "find, verify or use the stationary points of y = f(x), including conditions for them to exist and their y values, outside a practical context"
+ ],
+ "P7.3c": [
+  "Increasing and decreasing functions",
+  "find where a function is increasing or decreasing, or prove that it is, from its derivative or graph"
+ ],
+ "P7.3d": [
+  "Optimisation in context",
+  "use calculus to find the value of a variable giving a maximum or minimum, and that maximum or minimum, in a practical problem"
+ ],
+ "P7.4a": [
+  "Chain rule",
+  "differentiate composite functions using the chain rule when no product or quotient is involved"
+ ],
+ "P7.4b": [
+  "Product rule",
+  "differentiate products of functions using the product rule (with the chain rule where needed), including then setting the derivative to zero"
+ ],
+ "P7.4c": [
+  "Quotient rule",
+  "differentiate quotients using the quotient rule (or the product rule on a quotient), including then using the derivative"
+ ],
+ "P7.4d": [
+  "Differentiating x = f(y)",
+  "find dy/dx for curves given as x = f(y) using dy/dx = 1/(dx/dy), and express it in terms of x"
+ ],
+ "P7.5a": [
+  "Implicit differentiation",
+  "differentiate implicitly defined relations to find dy/dx, and use it for gradients, tangents, normals and stationary points of such curves"
+ ],
+ "P7.5b": [
+  "Parametric differentiation",
+  "find dy/dx for parametric curves, and use it for gradients, tangents and normals of such curves"
+ ],
+ "P7.6": [
+  "Forming differential equations",
+  "construct a differential equation from given information, including proportionality statements and connected rates of change, without solving it"
+ ],
+ "P8.2a": [
+  "Indefinite integration",
+  "find indefinite integrals of standard functions (x^n, e^kx, 1/x, sin kx, cos kx, sec² kx) and their sums and multiples, rewriting the integrand first where needed"
+ ],
+ "P8.2b": [
+  "Finding a curve from its gradient",
+  "find the equation of a curve y = f(x) by integrating f'(x) and using a point on the curve or other conditions"
+ ],
+ "P8.3a": [
+  "Evaluating definite integrals",
+  "evaluate definite integrals, including finding an unknown limit or constant from a given value, when no region area is asked for"
+ ],
+ "P8.3b": [
+  "Area under a curve",
+  "find the area of a region bounded by a curve y = f(x), the x-axis and vertical lines, including regions below the axis"
+ ],
+ "P8.3c": [
+  "Area between curves and lines",
+  "find the area of a region bounded by a curve and a straight line, or by two curves (with or without the axes)"
+ ],
+ "P8.3d": [
+  "Area under a parametric curve",
+  "find the area under a curve given parametrically by integrating y dx/dt with respect to t"
+ ],
+ "P8.4": [
+  "Integration as the limit of a sum",
+  "write the limit of a sum as a definite integral and evaluate it"
+ ],
+ "P8.5a": [
+  "Integration by substitution",
+  "integrate by substitution, including changing limits and finding a suitable substitution (by the mark scheme's main method when either is allowed)"
+ ],
+ "P8.5b": [
+  "Integration by parts",
+  "integrate by parts, including repeated use and the integral of ln x (by the mark scheme's main method when either is allowed)"
+ ],
+ "P8.6": [
+  "Integration with partial fractions",
+  "integrate rational functions by splitting into partial fractions with linear denominators, or of the form k/(ax+b)^n"
+ ],
+ "P8.7": [
+  "Separable differential equations",
+  "solve first order separable differential equations, finding general and particular solutions and rearranging them into a required form"
+ ],
+ "P8.8a": [
+  "Using DE solutions in context",
+  "use the solution of a differential equation to find a value or time in context"
+ ],
+ "P8.8b": [
+  "Evaluating DE models",
+  "deduce limiting or long-term behaviour, the range of validity and limitations of a differential equation model"
+ ],
+ "P9.1": [
+  "Locating roots by change of sign",
+  "locate roots of f(x) = 0 by a change of sign on an interval, including showing a root is correct to a given accuracy"
+ ],
+ "P9.2a": [
+  "Using iteration formulae",
+  "use an iteration formula x_(n+1) = g(x_n) to find iterates and a root to a given accuracy"
+ ],
+ "P9.2b": [
+  "Convergence and cobweb diagrams",
+  "draw or use staircase and cobweb diagrams, or describe long-term behaviour, to decide whether an iteration converges to a root"
+ ],
+ "P9.3": [
+  "Newton–Raphson",
+  "apply or derive the Newton–Raphson method to approximate a root, and explain when it fails"
+ ],
+ "P9.4a": [
+  "Trapezium rule estimates",
+  "use the trapezium rule to estimate an area or integral, including deducing related estimates and finding unknown table values"
+ ],
+ "P9.4b": [
+  "Accuracy of the trapezium rule",
+  "decide whether a trapezium rule estimate is an over- or underestimate, and comment on or improve its accuracy"
+ ],
+ "P10.2": [
+  "Magnitude and direction",
+  "find the magnitude, unit vector or direction (angle or bearing) of a given vector or one found in an earlier part"
+ ],
+ "P10.3a": [
+  "Adding and scaling vectors",
+  "add, subtract and multiply vectors by scalars to find a vector along a route in a figure, using triangle and parallelogram laws"
+ ],
+ "P10.3b": [
+  "Parallel vectors and collinearity",
+  "use parallel vectors to show lines are parallel or points are collinear, or to find unknowns from such a condition"
+ ],
+ "P10.4": [
+  "Position vectors and distance",
+  "use position vectors to find the vector between two points, the position of a point, or the distance between two points"
+ ],
+ "P10.5a": [
+  "Shapes and areas with vectors",
+  "use vectors to prove properties of shapes (equal sides, right angles, angles, shape type) and find their areas"
+ ],
+ "P10.5b": [
+  "Ratios with vectors",
+  "find a point dividing a line in a given ratio or meeting a distance condition, or the ratio in which lines divide each other"
+ ],
+ "S1.1a": [
+  "Populations, samples and census",
+  "identify or describe a population, a sample or a census, and use samples to make informal inferences about the population (including why an estimate may be biased or why different samples differ)"
+ ],
+ "S1.1b": [
+  "Sampling techniques",
+  "name, describe, select or critique a sampling method (simple random, stratified, systematic, quota, opportunity), including working out a stratified sample"
+ ],
+ "S2.1a": [
+  "Histograms",
+  "use the fact that area represents frequency to complete, read or estimate from histograms and frequency polygons (except medians/percentiles by interpolation, see S2.3b)"
+ ],
+ "S2.1b": [
+  "Box plots",
+  "draw, read and interpret box and whisker plots and compare distributions from them (outlier rules: see S2.4a)"
+ ],
+ "S2.2a": [
+  "Correlation from scatter diagrams",
+  "describe and interpret correlation or the relationship shown by a scatter diagram, including distinct sections of the population and why correlation does not imply causation (a given value of r: see S5.1b)"
+ ],
+ "S2.2b": [
+  "Regression lines",
+  "interpret and use a regression line in context: gradient, intercept and units, explanatory and response variables, predictions, interpolation versus extrapolation, and suitability of a linear (or simply transformed) model"
+ ],
+ "S2.3a": [
+  "Mean and standard deviation",
+  "calculate the mean and standard deviation from raw data, frequency tables, grouped data or summary statistics (Σx, Σx², Sxx), including coded data"
+ ],
+ "S2.3b": [
+  "Median and percentiles by interpolation",
+  "estimate the median, quartiles or percentiles of grouped data, histograms or a symmetric model, using linear interpolation where needed"
+ ],
+ "S2.3c": [
+  "Effect of changing data on measures",
+  "state or find how the mean, standard deviation, median or quartiles change when values are added, removed, corrected or all shifted, without recalculating from scratch"
+ ],
+ "S2.3d": [
+  "Interpreting and comparing measures",
+  "interpret or compare measures of location and spread in context to draw a conclusion, including the accuracy of estimates from grouped data"
+ ],
+ "S2.4a": [
+  "Identifying outliers",
+  "use a given rule to decide whether values are outliers, show them on diagrams, and choose measures that suit data with outliers or skew"
+ ],
+ "S2.4b": [
+  "Cleaning data",
+  "explain how to clean data before analysis: missing values (n/a), trace values (tr), impossible or erroneous entries such as 999"
+ ],
+ "S2.4c": [
+  "Large data set knowledge",
+  "use knowledge of the large data set to identify or suggest a variable, location, month, unit, typical value or recording convention, when the marks are for that knowledge rather than a calculation or cleaning step"
+ ],
+ "S3.1a": [
+  "Mutually exclusive events",
+  "identify and use mutually exclusive events"
+ ],
+ "S3.1b": [
+  "Independent events",
+  "use or test independence (P(A∩B)=P(A)P(B)) in any representation, including Venn diagrams and repeated independent trials; takes priority over S3.2a and S3.2b but not over S3.2c"
+ ],
+ "S3.2a": [
+  "Venn diagrams and two-way tables",
+  "find probabilities or unknowns from Venn diagrams, two-way or frequency tables using set notation, P(A')=1−P(A) and the addition rule, when no independence or conditional probability is involved"
+ ],
+ "S3.2b": [
+  "Tree diagrams",
+  "complete and use tree diagrams (with or without replacement, including total probability) to find probabilities of combined events, when no conditional probability is asked for"
+ ],
+ "S3.2c": [
+  "Conditional probability",
+  "find a conditional probability P(A|B), or use one given in words to complete a diagram or find unknowns (a tree diagram's branch probabilities alone do not count; takes priority over all other S3 sub-outcomes)"
+ ],
+ "S3.3": [
+  "Modelling with probability",
+  "critique the assumptions of a probability model for events and the likely effect of more realistic assumptions (named distribution models: see S4.3)"
+ ],
+ "S4.1a": [
+  "Discrete probability distributions",
+  "find, complete or use a discrete probability distribution given as a table or formula (including discrete uniform), find unknown constants and probabilities, including sums of independent observations"
+ ],
+ "S4.1b": [
+  "Binomial probabilities",
+  "state a binomial model B(n, p) for a context and calculate individual or cumulative binomial probabilities and expected numbers np"
+ ],
+ "S4.1c": [
+  "Binomial in multi-stage problems",
+  "use a binomial probability as the success probability of a second binomial (e.g. number of days or boxes on which an event happens)"
+ ],
+ "S4.2a": [
+  "Normal probabilities",
+  "find probabilities for X ~ N(μ, σ²), including conditional probabilities and probabilities combined with other events"
+ ],
+ "S4.2b": [
+  "Inverse Normal and unknown parameters",
+  "find a value of X from a given probability, or find μ and/or σ from given probabilities (including simultaneous equations)"
+ ],
+ "S4.2c": [
+  "Normal approximation to the binomial",
+  "approximate B(n, p) by N(np, np(1−p)) with a continuity correction to find probabilities"
+ ],
+ "S4.3": [
+  "Choosing and critiquing distributions",
+  "select a suitable distribution or state the conditions for one, and judge whether a given distribution model (binomial, Normal, uniform or other) is suitable, including comparing model predictions with data"
+ ],
+ "S5.1a": [
+  "Hypothesis testing language",
+  "state hypotheses, identify errors in a given test, and write down or find the p-value or actual significance level of a test (finding a critical region: see S5.2a)"
+ ],
+ "S5.1b": [
+  "Correlation hypothesis tests",
+  "calculate r on a calculator, interpret a given r as a measure of closeness to a straight line, and test H0: ρ = 0 using a given critical value or p-value"
+ ],
+ "S5.2a": [
+  "Binomial critical regions",
+  "find the critical region(s) or acceptance region for a one- or two-tailed binomial test"
+ ],
+ "S5.2b": [
+  "Binomial hypothesis tests",
+  "carry out a binomial test for the proportion p from an observed value, or conclude from a critical region, and interpret the result in context"
+ ],
+ "S5.3": [
+  "Normal mean hypothesis tests",
+  "carry out a test for the mean of a Normal distribution with known variance using X̄ ~ N(μ, σ²/n) and interpret the result in context"
+ ],
+ "M7.1a": [
+  "Speed and position from vectors",
+  "find speed as the magnitude of a given velocity, or a position or distance at a given time, or interpret position/displacement, without calculus"
+ ],
+ "M7.1b": [
+  "Direction of motion",
+  "find when a particle moves parallel to a given vector, or its direction or bearing, from a given velocity or position vector without calculus"
+ ],
+ "M7.2a": [
+  "Sketching kinematics graphs",
+  "sketch a speed-time, velocity-time or distance-time graph for motion in a straight line from a description"
+ ],
+ "M7.2b": [
+  "Gradient and area of graphs",
+  "use the gradient and the area under a speed-time or velocity-time graph to find accelerations, distances, times or speeds"
+ ],
+ "M7.3a": [
+  "Constant acceleration in a line",
+  "use the constant acceleration formulae in scalar form for horizontal straight-line motion (vertical motion under gravity is M8.3a)"
+ ],
+ "M7.3b": [
+  "Constant acceleration with vectors",
+  "use v = u + at and r = r0 + ut + ½at² with vectors in i, j form to find velocities, positions, times or directions"
+ ],
+ "M7.3c": [
+  "Constant acceleration model limitations",
+  "state a limitation of, or improvement to, a constant-acceleration (speed-time) model of a journey"
+ ],
+ "M7.4a": [
+  "Differentiation in a line",
+  "use differentiation for straight-line motion to find velocity or acceleration, times of instantaneous rest, or maximum speed"
+ ],
+ "M7.4b": [
+  "Displacement and distance in a line",
+  "find displacement or total distance travelled in a straight line by integrating v or from a given s(t), allowing for changes of direction"
+ ],
+ "M7.4c": [
+  "Differentiating vectors in kinematics",
+  "differentiate a position or velocity vector with respect to time to find velocity, speed or acceleration, including direction conditions"
+ ],
+ "M7.4d": [
+  "Integrating vectors in kinematics",
+  "integrate an acceleration or velocity vector with respect to time, using initial conditions, to find velocity or position and distances"
+ ],
+ "M7.5a": [
+  "Projectile time, range and position",
+  "use horizontal and vertical components to find time of flight, range, positions, launch height or launch speed of a projectile"
+ ],
+ "M7.5b": [
+  "Projectile velocity",
+  "find the speed and direction of a projectile at a given instant or on impact"
+ ],
+ "M7.5c": [
+  "Projectile greatest height",
+  "find or use the greatest height of a projectile (vertical velocity zero)"
+ ],
+ "M7.5d": [
+  "Equation of a projectile's path",
+  "eliminate t to derive or use the equation of the path, including showing or solving equations in tan α"
+ ],
+ "M7.5e": [
+  "Projectile model limitations",
+  "state limitations or refinements of the projectile model, or the effect of air resistance on an answer"
+ ],
+ "M8.1": [
+  "Forces and Newton's first law",
+  "identify forces and use Newton's first law along a single line, e.g. normal reaction equals weight on a horizontal plane (no resolving)"
+ ],
+ "M8.2a": [
+  "Newton's second law in a line",
+  "use F = ma for forces parallel to the motion in scalar form, including commenting on resistance models"
+ ],
+ "M8.2b": [
+  "Newton's second law with vectors",
+  "use F = ma with forces or acceleration given as vectors in i, j form"
+ ],
+ "M8.3a": [
+  "Vertical motion under gravity",
+  "use the constant acceleration formulae with g for a particle moving vertically under gravity"
+ ],
+ "M8.3b": [
+  "Free-fall model refinements",
+  "state refinements to a free-fall model or the effect of air resistance on an answer"
+ ],
+ "M8.4a": [
+  "Equilibrium by resolving",
+  "resolve forces for a particle in equilibrium or at constant velocity, including normal reactions on inclined planes, forces as vectors and a friction force found by resolving (no F ≤ µR or F = µR used)"
+ ],
+ "M8.4b": [
+  "Connected particles",
+  "form and solve equations of motion for connected particles (pulleys, towbars, lifts) on smooth surfaces; with friction, use M8.6b"
+ ],
+ "M8.4c": [
+  "Connected particle modelling",
+  "explain the use of modelling assumptions (light inextensible string, smooth pulley, particles) or state limitations, refinements and their effects"
+ ],
+ "M8.5": [
+  "Resultant forces",
+  "find the resultant of two or more forces, or use the fact that a particle moves in the direction of the resultant force, when no acceleration is found"
+ ],
+ "M8.6a": [
+  "Friction in equilibrium",
+  "use F ≤ µR for a particle at rest or in limiting equilibrium, including deciding whether it stays at rest"
+ ],
+ "M8.6b": [
+  "Friction in motion",
+  "use F = µR with Newton's second law for a particle moving on a rough surface, including connected particles and inclined planes"
+ ],
+ "M9.1a": [
+  "Moments to find forces",
+  "take moments and resolve for a rigid body in equilibrium to find forces, distances or the resultant reaction, without using F ≤ µR"
+ ],
+ "M9.1b": [
+  "Rigid bodies in limiting equilibrium",
+  "use moments, resolving and F ≤ µR to find µ or a force for a rod or ladder in limiting equilibrium, or show an inequality for µ"
+ ],
+ "M9.1c": [
+  "Rigid body model reasoning",
+  "explain the direction of a force on a rigid body or the effect of a refined model (non-uniform rod, rough wall), without calculation"
+ ]
+}

@@ -641,15 +641,17 @@
       /* a question shows only when every point it covers from this topic is ticked: ticking 2.1 alone leaves out
          questions that also need 2.2 or 2.3 (points from other topics don't count against it) */
       const own = c => pts.some(([p]) => p === c);
-      /* sub-outcomes (4MA1): each spec point opens to its sub-outcomes; unticking some narrows that point to the rest.
-         st.subx keeps the unticked ones, so a point ticked whole needs nothing kept */
+      /* sub-outcomes: each spec point opens to its sub-outcomes; unticking some narrows that point to the rest.
+         st.subx keeps the unticked ones, so a point ticked whole needs nothing kept. A bank with several sections keys
+         them by the point with its section's prefix ("P7.3", "cp:2.7"); 4MA1 by the point alone */
       st.subx = st.subx || {}; st._subopen = st._subopen || {};
-      const subsOf = c => ((data.subs || {})[c] || []);
-      const excl = new Set((st.subx[st.topic] || []).filter(x => picked.includes(qbSubSec(x))));
+      const subPre = (data.subPre || {})[tp.group] || "", subSec = x => qbSubSec(x, subPre);
+      const subsOf = c => ((data.subs || {})[subPre + c] || []);
+      const excl = new Set((st.subx[st.topic] || []).filter(x => picked.includes(subSec(x))));
       const allowed = new Set(picked.flatMap(c => subsOf(c).map(x => x[0])).filter(x => !excl.has(x)));
       const bySpec = picked.length ? inTopic.filter(i => {
         const mine = (i.spec || []).filter(own);
-        return mine.length && mine.every(c => picked.includes(c)) && (i.sub || []).filter(x => own(qbSubSec(x))).every(x => allowed.has(x));
+        return mine.length && mine.every(c => picked.includes(c)) && (i.sub || []).filter(x => own(subSec(x))).every(x => allowed.has(x));
       }) : waiting ? [] : inTopic;
       /* Show: every question, ones not tried yet, ones missed or partly right (to go back over), or ones got */
       const shows = { all: () => true, new: i => !qbProg.map[i.id], weak: i => ["miss", "part"].includes(qbProg.map[i.id]), got: i => qbProg.map[i.id] === "got" };
@@ -676,13 +678,13 @@
           <div class="qb-specacts">${picked.length < pts.length ? `<button type="button" class="qb-clear" data-qb-all>Select all</button>` : ""}${picked.length ? `<button type="button" class="qb-clear" data-qb-clear>Clear</button>` : ""}</div>
           <div class="qb-speclist">${pts.map(([c, name]) => {
             const n = inTopic.filter(i => (i.spec || []).includes(c)).length, subs = subsOf(c).filter(([x]) => inTopic.some(i => (i.sub || []).includes(x)));
-            const some = picked.includes(c) && subs.some(([x]) => excl.has(x)), open = subs.length > 1 && st._subopen[c];
+            const some = picked.includes(c) && subs.some(([x]) => excl.has(x)), open = subs.length > 1 && st._subopen[subPre + c];
             const opt = `<label class="qb-specopt ${n ? "" : "none"}"><input type="checkbox" id="qb-spec-${c.replace(".", "-")}" data-qb-spec="${c}" ${picked.includes(c) ? "checked" : ""} ${some ? "data-ind" : ""} ${n ? "" : "disabled"}><b>${c}</b><span>${esc(name)}</span><small data-qb-sprog="${c}">${qbSpecProg(inTopic, c)}</small></label>`;
             if (subs.length < 2) return `<div class="qb-specrow">${opt}</div>`;
-            return `<div class="qb-specrow ${open ? "open" : ""}">${opt}<button type="button" class="qb-subtog" data-qb-subtog="${c}" aria-expanded="${!!open}" title="${open ? "Hide" : "Show"} the ${subs.length} sub-outcomes">${subs.length}</button>
+            return `<div class="qb-specrow ${open ? "open" : ""}">${opt}<button type="button" class="qb-subtog" data-qb-subtog="${subPre + c}" aria-expanded="${!!open}" title="${open ? "Hide" : "Show"} the ${subs.length} sub-outcomes">${subs.length}</button>
               ${open ? `<div class="qb-sublist">${subs.map(([x, short, desc]) => {
                 const k = inTopic.filter(i => (i.sub || []).includes(x)).length;
-                return `<label class="qb-subopt" title="${esc(desc)}"><input type="checkbox" id="qb-sub-${x.replace(".", "-")}" data-qb-sub="${x}" ${picked.includes(c) && !excl.has(x) ? "checked" : ""}><span>${esc(short)}</span><small data-qb-subprog="${x}">${qbSubProg(inTopic, x)}</small></label>`;
+                return `<label class="qb-subopt" title="${esc(desc)}"><input type="checkbox" id="${qbSubId(x)}" data-qb-sub="${x}" ${picked.includes(c) && !excl.has(x) ? "checked" : ""}><span>${esc(short)}</span><small data-qb-subprog="${x}">${qbSubProg(inTopic, x)}</small></label>`;
               }).join("")}</div>` : ""}</div>`;
           }).join("")}</div></details>` : "";
       /* one row: what to show, then Quiz me and the worksheet tools, each behind a button */
@@ -900,24 +902,26 @@
       if (e.target.id === "qb-unit") { const g = e.target.value; st.topic = (data.topics.find(t => t.group === g && filtered(t.id).length) || data.topics.find(t => t.group === g)).id; render(); }
       if (e.target.dataset.qbSub) {
         /* one sub-outcome: ticking it in an unticked point ticks the point with just that one */
-        const x = e.target.dataset.qbSub, c = qbSubSec(x), all = ((data.subs || {})[c] || []).map(y => y[0]), keep = window.scrollY;
-        let specs = st.specs[st.topic] || [], ex = (st.subx[st.topic] || []).filter(y => specs.includes(qbSubSec(y)));
+        const sp = (data.subPre || {})[(data.topics.find(t => t.id === st.topic) || {}).group] || "", sec = y => qbSubSec(y, sp);
+        const x = e.target.dataset.qbSub, c = sec(x), all = ((data.subs || {})[sp + c] || []).map(y => y[0]), keep = window.scrollY;
+        let specs = st.specs[st.topic] || [], ex = (st.subx[st.topic] || []).filter(y => specs.includes(sec(y)));
         if (e.target.checked) {
           if (!specs.includes(c)) { specs = [...specs, c]; ex = ex.concat(all.filter(y => y !== x)); } else ex = ex.filter(y => y !== x);
         } else {
           ex = [...ex, x];
-          if (all.every(y => ex.includes(y))) { specs = specs.filter(y => y !== c); ex = ex.filter(y => qbSubSec(y) !== c); }
+          if (all.every(y => ex.includes(y))) { specs = specs.filter(y => y !== c); ex = ex.filter(y => sec(y) !== c); }
         }
         st.specs[st.topic] = specs; st.subx[st.topic] = ex; st._sopen = true;
         render(); window.scrollTo(0, keep);
-        $("#qb-sub-" + x.replace(".", "-"))?.focus({ preventScroll: true });
+        $("#" + qbSubId(x))?.focus({ preventScroll: true });
         return;
       }
       if (e.target.dataset.qbSpec) {
         const keep = window.scrollY, c0 = e.target.dataset.qbSpec;
         /* a part-ticked point (some sub-outcomes left out): a click ticks it whole */
         if (e.target.hasAttribute("data-ind")) e.target.checked = true;
-        st.subx[st.topic] = (st.subx[st.topic] || []).filter(y => qbSubSec(y) !== c0);
+        const sp = (data.subPre || {})[(data.topics.find(t => t.id === st.topic) || {}).group] || "";
+        st.subx[st.topic] = (st.subx[st.topic] || []).filter(y => qbSubSec(y, sp) !== c0);
         st.specs[st.topic] = [...box.querySelectorAll("[data-qb-spec]:checked")].map(x => x.dataset.qbSpec); st._sopen = true;
         render(); window.scrollTo(0, keep);
         $("#qb-spec-" + e.target.dataset.qbSpec.replace(".", "-"))?.focus({ preventScroll: true });
@@ -1618,7 +1622,7 @@
   }
   /* Pure and Paper 3 reuse the same numbers (8.4 is integration in Pure, forces in Mechanics) */
   const GROUP_OF = (i, data) => (data.topics.find(t => t.id === i.topic) || {}).group || "pure";
-  /* the sub-outcome each part tests (4MA1): "(a) Percentage change · (b) Reverse percentages" */
+  /* the sub-outcome each part tests: "(a) Percentage change · (b) Reverse percentages" */
   function qbSubLine(i, data) {
     if (!data.subs || !(i.sub || []).length) return "";
     const names = data._subName || (data._subName = Object.fromEntries(Object.values(data.subs).flat().map(([x, s, d]) => [x, [s, d]])));
@@ -1688,8 +1692,10 @@
     const c = qbCounts(items); if (!c.tried) return "";
     return `<span class="qb-bar">${qbBar(items)}</span><span><b>${c.tried}</b> of ${c.n} tried · ${c.got} got it${c.part ? ` · ${c.part} partly` : ""}${c.miss ? ` · ${c.miss} missed` : ""}</span>`;
   }
-  /* a 4MA1 sub-outcome's spec point: "F1.6Eb" -> "1.6" */
-  const qbSubSec = x => x.replace(/^[FH](\d+\.\d+).*$/, "$1");
+  /* a sub-outcome's spec point in its section: "F1.6Eb" -> "1.6" (4MA1), "P7.3b" -> "7.3" with prefix "P",
+     "cp:2.7a" -> "2.7" with prefix "cp:"; one from another section (or a point with no sub-outcomes) gives "" */
+  const qbSubSec = (x, pre = "") => pre ? (x.startsWith(pre) ? ((x.slice(pre.length).match(/^\d+\.\d+/) || [""])[0]) : "") : x.replace(/^[FH](\d+\.\d+).*$/, "$1");
+  const qbSubId = x => "qb-sub-" + x.replace(/[^\w]/g, "-");
   function qbSubProg(items, x) {
     const its = items.filter(i => (i.sub || []).includes(x)), c = qbCounts(its);
     if (!c.tried) return `${its.length}`;

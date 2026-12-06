@@ -20,6 +20,11 @@ Higher statement, section 1.6 or 2.7, letter). The bank shows the section ("1.6"
 
 8FM0 codes are <section>:<point> (cp:2.7, fs1:2.4); each section of spec_fm8.py is its own group.
 
+Sub-outcomes: a part's "sub" in parts_<code>.json (P7.3b, cp:2.7a) is its main sub-outcome, named in subs_ma.json
+(9MA0 and 8MA0 share one list) or subs_<code>.json. The bank keeps "sub" and "partSub" on its items and the names in
+data.subs, keyed by the point with its section's prefix ("P7.3", "cp:2.7"); data.subPre gives each group's prefix.
+4MA1 keeps its own form (subs keyed "1.6", no prefix).
+
 Usage: python3 tools/qbank/apply_parts.py <9ma0|8ma0|4ma1|8fm0>
 """
 import json, os, re, sys
@@ -40,7 +45,7 @@ def main(code):
     if code == "8fm0":   # cp:2.7, fs1:2.4: section id, then the point (spec_fm8.py)
         return main_fm8(d, tags, path)
     ig = code == "4ma1"
-    sub = {}
+    sub = {k: t["sub"] for k, t in tags.items() if t.get("sub")}
     if ig:  # F1.6G or F1.6Eb -> section 1.6, one group; each part's main sub-outcome kept as "sub" (subs_4ma1.json)
         for k, t in tags.items():
             sub[k] = t["spec"][0]
@@ -106,13 +111,15 @@ def main(code):
                 pi["pa"] = pa
             items.append(pi)
     d["items"] = items
-    if sub:   # sub-outcome names by section: {"1.6": [["F1.6Ea", short name, statement], ...]}
+    if sub and ig:   # sub-outcome names by section: {"1.6": [["F1.6Ea", short name, statement], ...]}
         names = json.load(open(os.path.join(HERE, f"subs_{code}.json")))
         used = {c for it in items for c in it.get("sub") or []}
         subs = {}
         for c in sorted(used, key=lambda c: (tuple(int(x) for x in re.match(r"[FH](\d+)\.(\d+)", c).groups()), c[0] != "F", c)):
             subs.setdefault(re.match(r"[FH](\d+\.\d+)", c).group(1), []).append([c] + names[c])
         d["subs"] = subs
+    elif sub:
+        put_subs(d, items, json.load(open(os.path.join(HERE, "subs_ma.json"))), {v: k for k, v in GROUP.items() if k != "I"})
     json.dump(d, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     n_parts = sum(1 for it in items if it.get("part"))
     print(f"{code}: {len(items)} items ({len(items) - n_parts} questions, {n_parts} parts listed under earlier topics),"
@@ -124,6 +131,7 @@ def main_fm8(d, tags, path):
     # papers with no published mark scheme yet (June 2024 Papers 21 to 28) stay out of the bank for now;
     # their tags are kept in parts_8fm0.json, so rebuilding brings them back once the mark schemes are out
     d["items"] = [it for it in d["items"] if it.get("ms")]
+    import spec_fm8 as S
     order = {t["id"]: k for k, t in enumerate(d["topics"])}
     topic_of = {(t["group"], t["num"]): t["id"] for t in d["topics"]}
     grp = lambda c: c.split(":")[0]
@@ -149,6 +157,12 @@ def main_fm8(d, tags, path):
         w.update(topic=top, spec=[show(c) for c in allc], checked=True)
         if labs:
             w["partSpec"] = {l: [show(c) for c in tags[w["id"] + l]["spec"]] for l in labs}
+        for k in ("sub", "partSub"):
+            w.pop(k, None)
+        if all(tags[k].get("sub") for k in keys):
+            w["sub"] = list(dict.fromkeys(tags[k]["sub"] for k in keys))
+            if labs:
+                w["partSub"] = {l: tags[w["id"] + l]["sub"] for l in labs}
         items.append(w)
         segs = {p["l"]: p for p in w.get("parts") or []}
         for l in labs:
@@ -167,10 +181,12 @@ def main_fm8(d, tags, path):
             mp = p.get("mp") or ([w["msPage"], w["msY"]] if "msPage" in w else None)
             if mp:
                 pi.update(msPage=mp[0], msY=mp[1])
+            if t.get("sub"):
+                pi["sub"] = [t["sub"]]
             items.append(pi)
     d["items"] = items
+    put_subs(d, items, json.load(open(os.path.join(HERE, "subs_8fm0.json"))), {g: g + ":" for g, _ in S.GROUPS})
     # the points list: every point some question uses, with its name
-    import spec_fm8 as S
     used = {}
     for it in items:
         g0 = next(t["group"] for t in d["topics"] if t["id"] == it["topic"])
@@ -182,6 +198,19 @@ def main_fm8(d, tags, path):
     n_parts = sum(1 for it in items if it.get("part"))
     print(f"8fm0: {len(items)} items ({len(items) - n_parts} questions, {n_parts} parts listed under earlier topics),"
           f" {sum(1 for it in items if it.get('ctx'))} with earlier parts shown; untagged: {missing}")
+
+
+def put_subs(d, items, names, pre):
+    """data.subs: the sub-outcomes some item uses, by point with its prefix ({"P7.3": [["P7.3b", short, statement]]});
+    data.subPre: each group's prefix ({"pure": "P"} or {"cp": "cp:"})."""
+    used = {c for it in items for c in it.get("sub") or []}
+    point = lambda c: re.match(r"^(.*?\d+\.\d+)", c).group(1)
+    nat = lambda c: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", c)]
+    subs = {}
+    for c in sorted(used, key=nat):
+        subs.setdefault(point(c), []).append([c] + names[c])
+    d["subs"] = subs
+    d["subPre"] = pre
 
 
 if __name__ == "__main__":

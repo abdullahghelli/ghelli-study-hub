@@ -3,20 +3,23 @@
   "spec": [
    "P8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.2a"
  },
  "8ma0-p1-qp-jun2018-q2": {
   "spec": [
    "P1.1",
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1a"
  },
  "8ma0-p1-qp-jun2018-q3a": {
   "spec": [
    "P10.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.4"
  },
  "8ma0-p1-qp-jun2018-q3b": {
   "spec": [
@@ -24,13 +27,15 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P10.2"
  },
  "8ma0-p1-qp-jun2018-q4": {
   "spec": [
    "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.1a"
  },
  "8ma0-p1-qp-jun2018-q5a": {
   "spec": [
@@ -38,35 +43,40 @@
    "P6.3"
   ],
   "needs": [],
-  "note": "Identify log law and definition errors"
+  "note": "Identify log law and definition errors",
+  "sub": "P6.4b"
  },
  "8ma0-p1-qp-jun2018-q5b": {
   "spec": [
    "P6.4",
    "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.4b"
  },
  "8ma0-p1-qp-jun2018-q6b": {
   "spec": [
-   "P2.3",
-   "P2.11"
+   "P2.11",
+   "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2018-q6c": {
   "spec": [
-   "P2.3",
-   "P2.11"
+   "P2.11",
+   "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2018-q7a": {
   "spec": [
    "P5.1",
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2018-q7b": {
   "spec": [
@@ -74,14 +84,16 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2018-q8a": {
   "spec": [
    "P7.3",
    "P7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.3d"
  },
  "8ma0-p1-qp-jun2018-q8b": {
   "spec": [
@@ -90,20 +102,23 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.1c"
  },
  "8ma0-p1-qp-jun2018-q8c": {
   "spec": [
    "P2.11"
   ],
   "needs": [],
-  "note": "limitation of model; P2.11 vs P7.3"
+  "note": "limitation of model; P2.11 vs P7.3",
+  "sub": "P2.11c"
  },
  "8ma0-p1-qp-jun2018-q9a": {
   "spec": [
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6a"
  },
  "8ma0-p1-qp-jun2018-q9b": {
   "spec": [
@@ -112,78 +127,89 @@
   "needs": [
    "a"
   ],
-  "note": "Hence refers to factor theorem in (a)"
+  "note": "Hence refers to factor theorem in (a)",
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-jun2018-q9c": {
   "spec": [
-   "P2.7",
-   "P2.9"
+   "P2.9",
+   "P2.7"
   ],
   "needs": [
    "b"
   ],
-  "note": "Inequality from sketch and g(2x) transformation"
+  "note": "Inequality from sketch and g(2x) transformation",
+  "sub": "P2.9a"
  },
  "8ma0-p1-qp-jun2018-q10": {
   "spec": [
    "P7.1",
    "P1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.1a"
  },
  "8ma0-p1-qp-jun2018-q11b": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2018-q11c": {
   "spec": [
    "P4.1"
   ],
   "needs": [],
-  "note": "Binomial coefficient comparison; condition in stem"
+  "note": "Binomial coefficient comparison; condition in stem",
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2018-q12": {
   "spec": [
-   "P5.5",
-   "P5.7"
+   "P5.7",
+   "P5.5"
   ],
   "needs": [],
-  "note": "Identity rearrangement then quadratic trig equation"
+  "note": "Identity rearrangement then quadratic trig equation",
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-jun2018-q13a": {
   "spec": [
    "P6.6",
    "P6.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.6b"
  },
  "8ma0-p1-qp-jun2018-q13b": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2018-q13c": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-jun2018-q14a": {
   "spec": [
    "P3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2a"
  },
  "8ma0-p1-qp-jun2018-q14b": {
   "spec": [
-   "P2.3",
    "P3.2",
+   "P2.3",
    "P2.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2c"
  },
  "8ma0-p1-qp-jun2018-q15": {
   "spec": [
@@ -191,34 +217,39 @@
    "P7.3",
    "P8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.3c"
  },
  "8ma0-p1-qp-jun2019-q1a": {
   "spec": [
    "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.1a"
  },
  "8ma0-p1-qp-jun2019-q1b": {
   "spec": [
    "P3.1",
    "P2.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.1b"
  },
  "8ma0-p1-qp-jun2019-q2": {
   "spec": [
    "P2.3",
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.3c"
  },
  "8ma0-p1-qp-jun2019-q3": {
   "spec": [
-   "P8.2",
-   "P8.3"
+   "P8.3",
+   "P8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.3a"
  },
  "8ma0-p1-qp-jun2019-q4a": {
   "spec": [
@@ -226,22 +257,25 @@
    "P2.11"
   ],
   "needs": [],
-  "note": "Setting up linear model from context"
+  "note": "Setting up linear model from context",
+  "sub": "P3.1c"
  },
  "8ma0-p1-qp-jun2019-q4b": {
   "spec": [
-   "P2.11",
-   "P3.1"
+   "P3.1",
+   "P2.11"
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P3.1c"
  },
  "8ma0-p1-qp-jun2019-q5a": {
   "spec": [
    "P7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.2"
  },
  "8ma0-p1-qp-jun2019-q5b": {
   "spec": [
@@ -250,13 +284,15 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.3c"
  },
  "8ma0-p1-qp-jun2019-q6a": {
   "spec": [
    "P5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2019-q6b": {
   "spec": [
@@ -265,20 +301,23 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2019-q7a": {
   "spec": [
    "P2.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.7b"
  },
  "8ma0-p1-qp-jun2019-q7b": {
   "spec": [
    "P2.7",
    "P2.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.7d"
  },
  "8ma0-p1-qp-jun2019-q7c": {
   "spec": [
@@ -287,32 +326,37 @@
   "needs": [
    "b"
   ],
-  "note": "Discriminant zero for tangency"
+  "note": "Discriminant zero for tangency",
+  "sub": "P2.3b"
  },
  "8ma0-p1-qp-jun2019-q8": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2019-q9a": {
   "spec": [
    "P2.11"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2019-q9b": {
   "spec": [
    "P2.11",
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2019-q9c": {
   "spec": [
    "P2.11"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2019-q9d": {
   "spec": [
@@ -320,25 +364,29 @@
    "P2.3"
   ],
   "needs": [],
-  "note": "Limitation of quadratic model beyond maximum"
+  "note": "Limitation of quadratic model beyond maximum",
+  "sub": "P2.11c"
  },
  "8ma0-p1-qp-jun2019-q10a": {
   "spec": [
    "P3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2a"
  },
  "8ma0-p1-qp-jun2019-q10b": {
   "spec": [
    "P3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2d"
  },
  "8ma0-p1-qp-jun2019-q11a": {
   "spec": [
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6a"
  },
  "8ma0-p1-qp-jun2019-q11b": {
   "spec": [
@@ -347,20 +395,23 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-jun2019-q11c": {
   "spec": [
    "P2.9",
    "P2.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.9a"
  },
  "8ma0-p1-qp-jun2019-q11d": {
   "spec": [
    "P2.9"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.9a"
  },
  "8ma0-p1-qp-jun2019-q12": {
   "spec": [
@@ -368,7 +419,8 @@
    "P5.7",
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.8"
  },
  "8ma0-p1-qp-jun2019-q13": {
   "spec": [
@@ -376,66 +428,77 @@
    "P7.3",
    "P8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.3b"
  },
  "8ma0-p1-qp-jun2019-q14a": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-jun2019-q14b": {
   "spec": [
+   "P6.2",
    "P6.7",
    "P7.2",
    "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.2"
  },
  "8ma0-p1-qp-jun2019-q14c": {
   "spec": [
    "P6.7"
   ],
   "needs": [],
-  "note": "Long-term behaviour of exponential model"
+  "note": "Long-term behaviour of exponential model",
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2019-q14d": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2019-q15": {
   "spec": [
    "P1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1a"
  },
  "8ma0-p1-qp-jun2019-q16": {
   "spec": [
    "P10.3",
    "P5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.3a"
  },
  "8ma0-p1-qp-jun2022-q1": {
   "spec": [
    "P8.2",
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.2a"
  },
  "8ma0-p1-qp-jun2022-q2a": {
   "spec": [
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6a"
  },
  "8ma0-p1-qp-jun2022-q2b": {
   "spec": [
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-jun2022-q2c": {
   "spec": [
@@ -444,14 +507,16 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "P2.3b"
  },
  "8ma0-p1-qp-jun2022-q2d": {
   "spec": [
    "P2.9"
   ],
   "needs": [],
-  "note": "Translation of root; text self-contained"
+  "note": "Translation of root; text self-contained",
+  "sub": "P2.9a"
  },
  "8ma0-p1-qp-jun2022-q3a": {
   "spec": [
@@ -459,7 +524,8 @@
    "P10.4"
   ],
   "needs": [],
-  "note": "Vector subtraction QR = PR - PQ"
+  "note": "Vector subtraction QR = PR - PQ",
+  "sub": "P10.3a"
  },
  "8ma0-p1-qp-jun2022-q3b": {
   "spec": [
@@ -467,21 +533,24 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P10.2"
  },
  "8ma0-p1-qp-jun2022-q3c": {
   "spec": [
    "P10.5",
    "P10.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.5b"
  },
  "8ma0-p1-qp-jun2022-q4a": {
   "spec": [
    "P5.1",
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2022-q4b": {
   "spec": [
@@ -489,7 +558,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2022-q5a": {
   "spec": [
@@ -497,38 +567,44 @@
    "P6.7"
   ],
   "needs": [],
-  "note": "Log-linear relationship to find model constants"
+  "note": "Log-linear relationship to find model constants",
+  "sub": "P6.6b"
  },
  "8ma0-p1-qp-jun2022-q5b": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2022-q5c": {
   "spec": [
    "P6.7",
    "P6.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-jun2022-q5d": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2022-q6": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2022-q7b": {
   "spec": [
    "P2.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.7a"
  },
  "8ma0-p1-qp-jun2022-q7c": {
   "spec": [
@@ -536,34 +612,40 @@
    "P2.7",
    "P2.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.3b"
  },
  "8ma0-p1-qp-jun2022-q8a": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7a"
  },
  "8ma0-p1-qp-jun2022-q8b": {
   "spec": [
    "P6.7",
    "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-jun2022-q8c": {
   "spec": [
+   "P6.2",
    "P7.2",
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.2"
  },
  "8ma0-p1-qp-jun2022-q9": {
   "spec": [
    "P6.4",
    "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.4b"
  },
  "8ma0-p1-qp-jun2022-q10a": {
   "spec": [
@@ -571,7 +653,8 @@
    "P7.2"
   ],
   "needs": [],
-  "note": "Tangent equation via differentiation"
+  "note": "Tangent equation via differentiation",
+  "sub": "P7.3a"
  },
  "8ma0-p1-qp-jun2022-q10b": {
   "spec": [
@@ -580,27 +663,31 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P8.3c"
  },
  "8ma0-p1-qp-jun2022-q11a": {
   "spec": [
    "P3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2a"
  },
  "8ma0-p1-qp-jun2022-q11b": {
   "spec": [
-   "P3.1",
-   "P3.2"
+   "P3.2",
+   "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2d"
  },
  "8ma0-p1-qp-jun2022-q12a": {
   "spec": [
    "P2.11"
   ],
   "needs": [],
-  "note": "cost model set-up; could be P7.3 context"
+  "note": "cost model set-up; could be P7.3 context",
+  "sub": "P2.11a"
  },
  "8ma0-p1-qp-jun2022-q12b": {
   "spec": [
@@ -609,7 +696,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.3d"
  },
  "8ma0-p1-qp-jun2022-q12c": {
   "spec": [
@@ -619,7 +707,8 @@
   "needs": [
    "a",
    "b"
-  ]
+  ],
+  "sub": "P7.1c"
  },
  "8ma0-p1-qp-jun2022-q12d": {
   "spec": [
@@ -629,14 +718,16 @@
    "a",
    "b"
   ],
-  "note": "Minimum value using C from (a), r from (b)"
+  "note": "Minimum value using C from (a), r from (b)",
+  "sub": "P7.3d"
  },
  "8ma0-p1-qp-jun2022-q13a": {
   "spec": [
    "P5.8",
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.8"
  },
  "8ma0-p1-qp-jun2022-q13b": {
   "spec": [
@@ -646,20 +737,23 @@
   "needs": [
    "a"
   ],
-  "note": "needs a via identity"
+  "note": "needs a via identity",
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-jun2022-q14": {
   "spec": [
    "P1.1",
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1a"
  },
  "8ma0-p1-qp-jun2023-q1a": {
   "spec": [
    "P7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.2"
  },
  "8ma0-p1-qp-jun2023-q1b": {
   "spec": [
@@ -668,55 +762,64 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.3c"
  },
  "8ma0-p1-qp-jun2023-q2": {
   "spec": [
    "P2.3",
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.3c"
  },
  "8ma0-p1-qp-jun2023-q3a": {
   "spec": [
    "P5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2023-q3b": {
   "spec": [
+   "P5.1",
    "P5.9"
   ],
   "needs": [
    "a"
   ],
-  "note": "Criticises answer to (a) in context"
+  "note": "Criticises answer to (a) in context",
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2023-q4": {
   "spec": [
    "P2.7",
    "P2.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.7b"
  },
  "8ma0-p1-qp-jun2023-q5": {
   "spec": [
    "P8.3",
    "P8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.3c"
  },
  "8ma0-p1-qp-jun2023-q6a": {
   "spec": [
    "P3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2a"
  },
  "8ma0-p1-qp-jun2023-q6b": {
   "spec": [
    "P3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2d"
  },
  "8ma0-p1-qp-jun2023-q7a": {
   "spec": [
@@ -724,7 +827,8 @@
    "P2.11"
   ],
   "needs": [],
-  "note": "Setting up linear model from context"
+  "note": "Setting up linear model from context",
+  "sub": "P3.1c"
  },
  "8ma0-p1-qp-jun2023-q7b": {
   "spec": [
@@ -732,7 +836,8 @@
    "P2.11"
   ],
   "needs": [],
-  "note": "Using linear model in context"
+  "note": "Using linear model in context",
+  "sub": "P3.1c"
  },
  "8ma0-p1-qp-jun2023-q7c": {
   "spec": [
@@ -741,7 +846,8 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "P3.1c"
  },
  "8ma0-p1-qp-jun2023-q8": {
   "spec": [
@@ -749,20 +855,23 @@
    "P3.1",
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.5b"
  },
  "8ma0-p1-qp-jun2023-q9": {
   "spec": [
    "P6.4",
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.4b"
  },
  "8ma0-p1-qp-jun2023-q10a": {
   "spec": [
    "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.1a"
  },
  "8ma0-p1-qp-jun2023-q10b": {
   "spec": [
@@ -771,32 +880,38 @@
   "needs": [
    "a"
   ],
-  "note": "Uses l2 equation given in (a)"
+  "note": "Uses l2 equation given in (a)",
+  "sub": "P3.1b"
  },
  "8ma0-p1-qp-jun2023-q11a": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-jun2023-q11b": {
   "spec": [
+   "P6.2",
    "P6.7",
    "P7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.2"
  },
  "8ma0-p1-qp-jun2023-q11c": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2023-q12a": {
   "spec": [
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.5"
  },
  "8ma0-p1-qp-jun2023-q12b": {
   "spec": [
@@ -805,7 +920,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-jun2023-q12c": {
   "spec": [
@@ -814,14 +930,16 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "P5.7b"
  },
  "8ma0-p1-qp-jun2023-q13a": {
   "spec": [
    "P10.4",
    "P10.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.4"
  },
  "8ma0-p1-qp-jun2023-q13c": {
   "spec": [
@@ -829,19 +947,22 @@
    "P10.5"
   ],
   "needs": [],
-  "note": "needs a? uses AB"
+  "note": "needs a? uses AB",
+  "sub": "P10.3b"
  },
  "8ma0-p1-qp-jun2023-q14": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2023-q15a": {
   "spec": [
    "P2.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.7d"
  },
  "8ma0-p1-qp-jun2023-q15b": {
   "spec": [
@@ -850,7 +971,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-jun2023-q16": {
   "spec": [
@@ -858,13 +980,15 @@
    "P7.3"
   ],
   "needs": [],
-  "note": "Integrate f' with stationary point conditions"
+  "note": "Integrate f' with stationary point conditions",
+  "sub": "P8.2b"
  },
  "8ma0-p1-qp-jun2023-q17a": {
   "spec": [
    "P1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1b"
  },
  "8ma0-p1-qp-jun2023-q17b": {
   "spec": [
@@ -872,20 +996,23 @@
    "P2.6"
   ],
   "needs": [],
-  "note": "Algebraic proof by expansion"
+  "note": "Algebraic proof by expansion",
+  "sub": "P1.1a"
  },
  "8ma0-p1-qp-jun2024-q1": {
   "spec": [
    "P8.2",
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.2a"
  },
  "8ma0-p1-qp-jun2024-q2a": {
   "spec": [
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6a"
  },
  "8ma0-p1-qp-jun2024-q2b": {
   "spec": [
@@ -894,22 +1021,25 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-jun2024-q2c": {
   "spec": [
-   "P2.6",
-   "P2.9"
+   "P2.9",
+   "P2.6"
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "P2.9a"
  },
  "8ma0-p1-qp-jun2024-q3a": {
   "spec": [
    "P10.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.4"
  },
  "8ma0-p1-qp-jun2024-q3b": {
   "spec": [
@@ -917,7 +1047,8 @@
    "P3.1"
   ],
   "needs": [],
-  "note": "Perpendicularity via gradients or Pythagoras"
+  "note": "Perpendicularity via gradients or Pythagoras",
+  "sub": "P10.5a"
  },
  "8ma0-p1-qp-jun2024-q3c": {
   "spec": [
@@ -928,13 +1059,15 @@
   "needs": [
    "b"
   ],
-  "note": "R defined in (b); magnitudes and parallel vectors"
+  "note": "R defined in (b); magnitudes and parallel vectors",
+  "sub": "P10.5a"
  },
  "8ma0-p1-qp-jun2024-q4a": {
   "spec": [
    "P5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2024-q4b": {
   "spec": [
@@ -942,20 +1075,23 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-jun2024-q5a": {
   "spec": [
    "P2.7"
   ],
   "needs": [],
-  "note": "Reciprocal graph sketch with asymptotes"
+  "note": "Reciprocal graph sketch with asymptotes",
+  "sub": "P2.7b"
  },
  "8ma0-p1-qp-jun2024-q5b": {
   "spec": [
    "P2.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.7d"
  },
  "8ma0-p1-qp-jun2024-q5c": {
   "spec": [
@@ -964,13 +1100,15 @@
   "needs": [
    "b"
   ],
-  "note": "C2 defined in (b); factorise cubic with known root"
+  "note": "C2 defined in (b); factorise cubic with known root",
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-jun2024-q6a": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2024-q6b": {
   "spec": [
@@ -978,7 +1116,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2024-q6c": {
   "spec": [
@@ -987,7 +1126,8 @@
   "needs": [
    "a",
    "b"
-  ]
+  ],
+  "sub": "P4.1c"
  },
  "8ma0-p1-qp-jun2024-q7a": {
   "spec": [
@@ -995,7 +1135,8 @@
    "P6.7"
   ],
   "needs": [],
-  "note": "Log-linear graph to find model constants"
+  "note": "Log-linear graph to find model constants",
+  "sub": "P6.6b"
  },
  "8ma0-p1-qp-jun2024-q7b": {
   "spec": [
@@ -1004,21 +1145,24 @@
   "needs": [
    "a"
   ],
-  "note": "Interpret ab; a,b defined in (a)"
+  "note": "Interpret ab; a,b defined in (a)",
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2024-q8a": {
   "spec": [
    "P7.3",
    "P7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.3a"
  },
  "8ma0-p1-qp-jun2024-q8b": {
   "spec": [
    "P2.7"
   ],
   "needs": [],
-  "note": "Verify intersection by substitution"
+  "note": "Verify intersection by substitution",
+  "sub": "P2.7d"
  },
  "8ma0-p1-qp-jun2024-q8c": {
   "spec": [
@@ -1028,32 +1172,37 @@
   "needs": [
    "a",
    "b"
-  ]
+  ],
+  "sub": "P8.3c"
  },
  "8ma0-p1-qp-jun2024-q9a": {
   "spec": [
    "P6.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.4a"
  },
  "8ma0-p1-qp-jun2024-q9b": {
   "spec": [
    "P6.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.4a"
  },
  "8ma0-p1-qp-jun2024-q9c": {
   "spec": [
    "P6.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.4a"
  },
  "8ma0-p1-qp-jun2024-q10a": {
   "spec": [
    "P3.2",
    "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2b"
  },
  "8ma0-p1-qp-jun2024-q10b": {
   "spec": [
@@ -1062,28 +1211,33 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P3.2a"
  },
  "8ma0-p1-qp-jun2024-q11a": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7a"
  },
  "8ma0-p1-qp-jun2024-q11b": {
   "spec": [
+   "P6.2",
    "P6.7",
    "P7.2",
    "P6.3"
   ],
   "needs": [],
-  "note": "Rates of exponential models, solve with ln"
+  "note": "Rates of exponential models, solve with ln",
+  "sub": "P6.2"
  },
  "8ma0-p1-qp-jun2024-q12a": {
   "spec": [
    "P2.11"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.11a"
  },
  "8ma0-p1-qp-jun2024-q12b": {
   "spec": [
@@ -1092,7 +1246,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.3d"
  },
  "8ma0-p1-qp-jun2024-q12c": {
   "spec": [
@@ -1103,7 +1258,8 @@
    "a",
    "b"
   ],
-  "note": "Second derivative test on P from (a), x from (b)"
+  "note": "Second derivative test on P from (a), x from (b)",
+  "sub": "P7.1c"
  },
  "8ma0-p1-qp-jun2024-q12d": {
   "spec": [
@@ -1112,13 +1268,15 @@
   "needs": [
    "b"
   ],
-  "note": "Evaluates model at minimum-perimeter design"
+  "note": "Evaluates model at minimum-perimeter design",
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2024-q13a": {
   "spec": [
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.5"
  },
  "8ma0-p1-qp-jun2024-q13b": {
   "spec": [
@@ -1127,7 +1285,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-jun2024-q13c": {
   "spec": [
@@ -1135,53 +1294,62 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "P5.7b"
  },
  "8ma0-p1-qp-jun2024-q14": {
   "spec": [
    "P1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1a"
  },
  "8ma0-p1-qp-jun2025-q1": {
   "spec": [
    "P2.9"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.9b"
  },
  "8ma0-p1-qp-jun2025-q2a": {
   "spec": [
    "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.1a"
  },
  "8ma0-p1-qp-jun2025-q2b": {
   "spec": [
    "P2.5"
   ],
   "needs": [],
-  "note": "Region defined by inequalities"
+  "note": "Region defined by inequalities",
+  "sub": "P2.5b"
  },
  "8ma0-p1-qp-jun2025-q3a": {
   "spec": [
    "P10.4",
    "P10.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.4"
  },
  "8ma0-p1-qp-jun2025-q3b": {
   "spec": [
+   "P10.5",
    "P5.1",
    "P10.2"
   ],
   "needs": [],
-  "note": "Cosine rule with vector magnitudes"
+  "note": "Cosine rule with vector magnitudes",
+  "sub": "P10.5a"
  },
  "8ma0-p1-qp-jun2025-q4a": {
   "spec": [
    "P3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2a"
  },
  "8ma0-p1-qp-jun2025-q4b": {
   "spec": [
@@ -1189,13 +1357,15 @@
    "P2.5"
   ],
   "needs": [],
-  "note": "Range of k for chord of circle, set notation"
+  "note": "Range of k for chord of circle, set notation",
+  "sub": "P3.2d"
  },
  "8ma0-p1-qp-jun2025-q5a": {
   "spec": [
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.1"
  },
  "8ma0-p1-qp-jun2025-q5b": {
   "spec": [
@@ -1203,78 +1373,90 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P8.2a"
  },
  "8ma0-p1-qp-jun2025-q6a": {
   "spec": [
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6a"
  },
  "8ma0-p1-qp-jun2025-q6b": {
   "spec": [
+   "P7.3",
    "P7.2",
    "P2.4"
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.3a"
  },
  "8ma0-p1-qp-jun2025-q7a": {
   "spec": [
    "P2.11"
   ],
   "needs": [],
-  "note": "Uses quadratic model to judge price"
+  "note": "Uses quadratic model to judge price",
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2025-q7b": {
   "spec": [
-   "P2.5",
-   "P2.11"
+   "P2.11",
+   "P2.5"
   ],
   "needs": [],
-  "note": "Quadratic inequality in context of model"
+  "note": "Quadratic inequality in context of model",
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2025-q7c": {
   "spec": [
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.3a"
  },
  "8ma0-p1-qp-jun2025-q7d": {
   "spec": [
-   "P2.3",
-   "P2.11"
+   "P2.11",
+   "P2.3"
   ],
   "needs": [
    "c"
-  ]
+  ],
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2025-q8": {
   "spec": [
    "P5.7",
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-jun2025-q9": {
   "spec": [
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.3b"
  },
  "8ma0-p1-qp-jun2025-q10": {
   "spec": [
    "P6.4",
    "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.4b"
  },
  "8ma0-p1-qp-jun2025-q11a": {
   "spec": [
    "P2.11"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.11a"
  },
  "8ma0-p1-qp-jun2025-q11b": {
   "spec": [
@@ -1283,7 +1465,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.3d"
  },
  "8ma0-p1-qp-jun2025-q11c": {
   "spec": [
@@ -1293,7 +1476,8 @@
   "needs": [
    "a",
    "b"
-  ]
+  ],
+  "sub": "P7.1c"
  },
  "8ma0-p1-qp-jun2025-q11d": {
   "spec": [
@@ -1302,7 +1486,8 @@
   "needs": [
    "a",
    "b"
-  ]
+  ],
+  "sub": "P2.11b"
  },
  "8ma0-p1-qp-jun2025-q11e": {
   "spec": [
@@ -1311,27 +1496,31 @@
   "needs": [
    "d"
   ],
-  "note": "P2.11 assumption"
+  "note": "P2.11 assumption",
+  "sub": "P2.11c"
  },
  "8ma0-p1-qp-jun2025-q12a": {
   "spec": [
    "P7.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.1b"
  },
  "8ma0-p1-qp-jun2025-q12b": {
   "spec": [
    "P7.1",
    "P2.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.1b"
  },
  "8ma0-p1-qp-jun2025-q13a": {
   "spec": [
    "P6.7",
    "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7a"
  },
  "8ma0-p1-qp-jun2025-q13b": {
   "spec": [
@@ -1340,7 +1529,8 @@
   "needs": [
    "a"
   ],
-  "note": "Uses complete model equation from (a)"
+  "note": "Uses complete model equation from (a)",
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2025-q13c": {
   "spec": [
@@ -1348,23 +1538,27 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-jun2025-q13d": {
   "spec": [
+   "P6.2",
    "P7.2",
    "P6.7",
    "P6.3"
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P6.2"
  },
  "8ma0-p1-qp-jun2025-q14a": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2025-q14b": {
   "spec": [
@@ -1372,13 +1566,15 @@
    "P2.4"
   ],
   "needs": [],
-  "note": "Binomial coefficients then nonlinear simultaneous equations"
+  "note": "Binomial coefficients then nonlinear simultaneous equations",
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2025-q15a": {
   "spec": [
    "P1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1b"
  },
  "8ma0-p1-qp-jun2025-q15b": {
   "spec": [
@@ -1386,41 +1582,47 @@
    "P2.6"
   ],
   "needs": [],
-  "note": "Disproof by factorisation"
+  "note": "Disproof by factorisation",
+  "sub": "P1.1b"
  },
  "8ma0-p1-qp-nov2020-q1": {
   "spec": [
    "P7.3",
    "P7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.3a"
  },
  "8ma0-p1-qp-nov2020-q2a": {
   "spec": [
    "P10.2",
    "P10.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.2"
  },
  "8ma0-p1-qp-nov2020-q2b": {
   "spec": [
    "P10.4",
    "P10.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.4"
  },
  "8ma0-p1-qp-nov2020-q3": {
   "spec": [
    "P2.2",
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.2"
  },
  "8ma0-p1-qp-nov2020-q4a": {
   "spec": [
    "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.1c"
  },
  "8ma0-p1-qp-nov2020-q4b": {
   "spec": [
@@ -1429,33 +1631,38 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P3.1c"
  },
  "8ma0-p1-qp-nov2020-q5a": {
   "spec": [
    "P5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-nov2020-q5b": {
   "spec": [
    "P5.1"
   ],
   "needs": [],
-  "note": "Cosine/sine rule lengths"
+  "note": "Cosine/sine rule lengths",
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-nov2020-q6": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-nov2020-q7a": {
   "spec": [
    "P8.3",
    "P8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.3a"
  },
  "8ma0-p1-qp-nov2020-q7b": {
   "spec": [
@@ -1463,39 +1670,45 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.3c"
  },
  "8ma0-p1-qp-nov2020-q8a": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-nov2020-q8b": {
   "spec": [
-   "P6.3",
-   "P6.7"
+   "P6.7",
+   "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-nov2020-q8c": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-nov2020-q8d": {
   "spec": [
    "P6.7"
   ],
   "needs": [],
-  "note": "Find exponential model constants from data"
+  "note": "Find exponential model constants from data",
+  "sub": "P6.7a"
  },
  "8ma0-p1-qp-nov2020-q9a": {
   "spec": [
    "P5.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.3"
  },
  "8ma0-p1-qp-nov2020-q9b": {
   "spec": [
@@ -1504,20 +1717,23 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.9a"
  },
  "8ma0-p1-qp-nov2020-q9c": {
   "spec": [
    "P5.7",
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-nov2020-q10a": {
   "spec": [
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6a"
  },
  "8ma0-p1-qp-nov2020-q10b": {
   "spec": [
@@ -1525,7 +1741,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-nov2020-q10c": {
   "spec": [
@@ -1533,21 +1750,24 @@
    "P8.2"
   ],
   "needs": [],
-  "note": "Area below axis by definite integral"
+  "note": "Area below axis by definite integral",
+  "sub": "P8.3b"
  },
  "8ma0-p1-qp-nov2020-q11": {
   "spec": [
    "P3.2",
    "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2b"
  },
  "8ma0-p1-qp-nov2020-q12a": {
   "spec": [
    "P6.6",
    "P6.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.6b"
  },
  "8ma0-p1-qp-nov2020-q12b": {
   "spec": [
@@ -1555,21 +1775,24 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-nov2020-q12c": {
   "spec": [
    "P6.7"
   ],
   "needs": [],
-  "note": "Using exponential model for prediction"
+  "note": "Using exponential model for prediction",
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-nov2020-q13": {
   "spec": [
    "P1.1"
   ],
   "needs": [],
-  "note": "proof of algebraic inequality; no clear content point"
+  "note": "proof of algebraic inequality; no clear content point",
+  "sub": "P1.1a"
  },
  "8ma0-p1-qp-nov2020-q14a": {
   "spec": [
@@ -1577,7 +1800,8 @@
    "P7.2",
    "P2.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.3b"
  },
  "8ma0-p1-qp-nov2020-q14b": {
   "spec": [
@@ -1586,40 +1810,46 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.1c"
  },
  "8ma0-p1-qp-nov2021-q1": {
   "spec": [
    "P2.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.5a"
  },
  "8ma0-p1-qp-nov2021-q2": {
   "spec": [
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.1"
  },
  "8ma0-p1-qp-nov2021-q3": {
   "spec": [
    "P8.2",
    "P2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P8.2a"
  },
  "8ma0-p1-qp-nov2021-q4a": {
   "spec": [
    "P10.3",
    "P10.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.3b"
  },
  "8ma0-p1-qp-nov2021-q4b": {
   "spec": [
    "P10.4",
    "P10.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P10.4"
  },
  "8ma0-p1-qp-nov2021-q5a": {
   "spec": [
@@ -1627,13 +1857,15 @@
    "P7.2"
   ],
   "needs": [],
-  "note": "Gradient of tangent by differentiation"
+  "note": "Gradient of tangent by differentiation",
+  "sub": "P7.3a"
  },
  "8ma0-p1-qp-nov2021-q5b": {
   "spec": [
    "P7.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.1b"
  },
  "8ma0-p1-qp-nov2021-q5c": {
   "spec": [
@@ -1642,14 +1874,16 @@
   "needs": [
    "a",
    "b"
-  ]
+  ],
+  "sub": "P7.1b"
  },
  "8ma0-p1-qp-nov2021-q6a": {
   "spec": [
    "P2.6",
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-nov2021-q6b": {
   "spec": [
@@ -1657,26 +1891,30 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.3c"
  },
  "8ma0-p1-qp-nov2021-q7a": {
   "spec": [
    "P5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-nov2021-q7b": {
   "spec": [
    "P5.1"
   ],
   "needs": [],
-  "note": "Cosine rule for diagonal"
+  "note": "Cosine rule for diagonal",
+  "sub": "P5.1a"
  },
  "8ma0-p1-qp-nov2021-q8a": {
   "spec": [
    "P4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-nov2021-q8b": {
   "spec": [
@@ -1684,7 +1922,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-nov2021-q9": {
   "spec": [
@@ -1692,52 +1931,60 @@
    "P8.2"
   ],
   "needs": [],
-  "note": "Definite integral equation for limit"
+  "note": "Definite integral equation for limit",
+  "sub": "P8.3a"
  },
  "8ma0-p1-qp-nov2021-q10a": {
   "spec": [
    "P1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1a"
  },
  "8ma0-p1-qp-nov2021-q10b": {
   "spec": [
    "P1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P1.1b"
  },
  "8ma0-p1-qp-nov2021-q11a": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7b"
  },
  "8ma0-p1-qp-nov2021-q11b": {
   "spec": [
    "P6.7",
    "P6.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7a"
  },
  "8ma0-p1-qp-nov2021-q11c": {
   "spec": [
    "P6.7"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.7c"
  },
  "8ma0-p1-qp-nov2021-q12": {
   "spec": [
    "P5.7",
    "P5.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-nov2021-q13a": {
   "spec": [
    "P6.6",
    "P6.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.6b"
  },
  "8ma0-p1-qp-nov2021-q13b": {
   "spec": [
@@ -1745,20 +1992,23 @@
    "P6.6"
   ],
   "needs": [],
-  "note": "Evaluating power-law model suitability"
+  "note": "Evaluating power-law model suitability",
+  "sub": "P2.11c"
  },
  "8ma0-p1-qp-nov2021-q13c": {
   "spec": [
    "P6.6",
    "P2.11"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P6.6c"
  },
  "8ma0-p1-qp-nov2021-q14a": {
   "spec": [
    "P2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P2.3a"
  },
  "8ma0-p1-qp-nov2021-q14b": {
   "spec": [
@@ -1766,7 +2016,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.3a"
  },
  "8ma0-p1-qp-nov2021-q14c": {
   "spec": [
@@ -1775,14 +2026,16 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "P8.3c"
  },
  "8ma0-p1-qp-nov2021-q15a": {
   "spec": [
-   "P3.1",
-   "P3.2"
+   "P3.2",
+   "P3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P3.2b"
  },
  "8ma0-p1-qp-nov2021-q15b": {
   "spec": [
@@ -1790,7 +2043,8 @@
    "P3.1"
   ],
   "needs": [],
-  "note": "Tangent point and radius for circle equation"
+  "note": "Tangent point and radius for circle equation",
+  "sub": "P3.2a"
  },
  "8ma0-p1-qp-nov2021-q15c": {
   "spec": [
@@ -1798,14 +2052,16 @@
    "P2.3"
   ],
   "needs": [],
-  "note": "Parallel tangent to circle"
+  "note": "Parallel tangent to circle",
+  "sub": "P3.2c"
  },
  "8ma0-p1-qp-nov2021-q16a": {
   "spec": [
-   "P7.2",
-   "P7.3"
+   "P7.3",
+   "P7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "P7.3a"
  },
  "8ma0-p1-qp-nov2021-q16b": {
   "spec": [
@@ -1814,7 +2070,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P7.3b"
  },
  "8ma0-p1-qp-nov2021-q16c": {
   "spec": [
@@ -1822,7 +2079,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-nov2021-q16d": {
   "spec": [
@@ -1831,69 +2089,81 @@
   ],
   "needs": [
    "c"
-  ]
+  ],
+  "sub": "P2.9a"
  },
  "8ma0-p2-qp-jun2018-q1a": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2a"
  },
  "8ma0-p2-qp-jun2018-q1b": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2b"
  },
  "8ma0-p2-qp-jun2018-q1c": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2b"
  },
  "8ma0-p2-qp-jun2018-q2a": {
   "spec": [
    "S3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.2b"
  },
  "8ma0-p2-qp-jun2018-q2b": {
   "spec": [
    "S3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.1b"
  },
  "8ma0-p2-qp-jun2018-q3a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p2-qp-jun2018-q3b": {
   "spec": [
    "S5.2",
    "S5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.2b"
  },
  "8ma0-p2-qp-jun2018-q4a": {
   "spec": [
    "S2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3a"
  },
  "8ma0-p2-qp-jun2018-q4b": {
   "spec": [
    "S2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3a"
  },
  "8ma0-p2-qp-jun2018-q4c": {
   "spec": [
+   "S2.4",
    "S2.3"
   ],
   "needs": [],
-  "note": "LDS: knowledge of Camborne monthly wind"
+  "note": "LDS: knowledge of Camborne monthly wind",
+  "sub": "S2.4c"
  },
  "8ma0-p2-qp-jun2018-q4d": {
   "spec": [
@@ -1903,46 +2173,53 @@
   ],
   "needs": [
    "c"
-  ]
+  ],
+  "sub": "S2.1b"
  },
  "8ma0-p2-qp-jun2018-q5a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1a"
  },
  "8ma0-p2-qp-jun2018-q5b": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p2-qp-jun2018-q5c": {
   "spec": [
    "S4.1",
    "P2.5"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1a"
  },
  "8ma0-p2-qp-jun2018-q6": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p2-qp-jun2018-q7a": {
   "spec": [
    "M7.2",
    "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2a"
  },
  "8ma0-p2-qp-jun2018-q7b": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2b"
  },
  "8ma0-p2-qp-jun2018-q7c": {
   "spec": [
@@ -1950,7 +2227,8 @@
    "M7.2"
   ],
   "needs": [],
-  "note": "Refinement of constant acceleration model"
+  "note": "Refinement of constant acceleration model",
+  "sub": "M7.3c"
  },
  "8ma0-p2-qp-jun2018-q8a": {
   "spec": [
@@ -1958,7 +2236,8 @@
    "P2.6"
   ],
   "needs": [],
-  "note": "Differentiate displacement, solve cubic"
+  "note": "Differentiate displacement, solve cubic",
+  "sub": "M7.4a"
  },
  "8ma0-p2-qp-jun2018-q8b": {
   "spec": [
@@ -1966,27 +2245,31 @@
    "M7.1"
   ],
   "needs": [],
-  "note": "Total distance with direction changes"
+  "note": "Total distance with direction changes",
+  "sub": "M7.4b"
  },
  "8ma0-p2-qp-jun2018-q8c": {
   "spec": [
    "M7.1",
    "P2.6"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.1a"
  },
  "8ma0-p2-qp-jun2018-q9a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p2-qp-jun2018-q9b": {
   "spec": [
    "M8.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4c"
  },
  "8ma0-p2-qp-jun2018-q9c": {
   "spec": [
@@ -1994,7 +2277,8 @@
    "M8.2"
   ],
   "needs": [],
-  "note": "Pulley connected particles equation of motion"
+  "note": "Pulley connected particles equation of motion",
+  "sub": "M8.4b"
  },
  "8ma0-p2-qp-jun2018-q9d": {
   "spec": [
@@ -2003,19 +2287,22 @@
   "needs": [
    "c"
   ],
-  "note": "Pulley model limitation affecting (c)"
+  "note": "Pulley model limitation affecting (c)",
+  "sub": "M8.4c"
  },
  "8ma0-p21-qp-jun2019-q1a": {
   "spec": [
    "S1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S1.1b"
  },
  "8ma0-p21-qp-jun2019-q1b": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2b"
  },
  "8ma0-p21-qp-jun2019-q1c": {
   "spec": [
@@ -2023,38 +2310,45 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S2.2b"
  },
  "8ma0-p21-qp-jun2019-q2": {
   "spec": [
    "S3.1",
    "S3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.1b"
  },
  "8ma0-p21-qp-jun2019-q3a": {
   "spec": [
+   "S4.3",
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.3"
  },
  "8ma0-p21-qp-jun2019-q3b": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2019-q4a": {
   "spec": [
    "S2.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.4b"
  },
  "8ma0-p21-qp-jun2019-q4b": {
   "spec": [
    "S2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3b"
  },
  "8ma0-p21-qp-jun2019-q4c": {
   "spec": [
@@ -2062,7 +2356,8 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S2.3a"
  },
  "8ma0-p21-qp-jun2019-q4d": {
   "spec": [
@@ -2071,14 +2366,16 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S2.3d"
  },
  "8ma0-p21-qp-jun2019-q5a": {
   "spec": [
    "S5.1",
    "S5.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.1a"
  },
  "8ma0-p21-qp-jun2019-q5b": {
   "spec": [
@@ -2087,14 +2384,16 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "S5.2b"
  },
  "8ma0-p21-qp-jun2019-q5c": {
   "spec": [
-   "S5.1",
-   "S5.2"
+   "S5.2",
+   "S5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.2a"
  },
  "8ma0-p21-qp-jun2019-q5d": {
   "spec": [
@@ -2104,58 +2403,67 @@
   "needs": [
    "c"
   ],
-  "note": "Actual significance of binomial test"
+  "note": "Actual significance of binomial test",
+  "sub": "S5.1a"
  },
  "8ma0-p21-qp-jun2022-q1a": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2a"
  },
  "8ma0-p21-qp-jun2022-q1b": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2b"
  },
  "8ma0-p21-qp-jun2022-q1c": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2b"
  },
  "8ma0-p21-qp-jun2022-q1d": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2b"
  },
  "8ma0-p21-qp-jun2022-q2a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2022-q2b": {
   "spec": [
    "S5.2",
    "S5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.2b"
  },
  "8ma0-p21-qp-jun2022-q3a": {
   "spec": [
-   "S2.1",
-   "S2.3"
+   "S2.3",
+   "S2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3b"
  },
  "8ma0-p21-qp-jun2022-q3b": {
   "spec": [
-   "P8.3",
-   "S2.1"
+   "S2.1",
+   "P8.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.1a"
  },
  "8ma0-p21-qp-jun2022-q3c": {
   "spec": [
@@ -2165,50 +2473,59 @@
   "needs": [
    "b"
   ],
-  "note": "Median from symmetric model defined in (b)"
+  "note": "Median from symmetric model defined in (b)",
+  "sub": "S2.3b"
  },
  "8ma0-p21-qp-jun2022-q4a": {
   "spec": [
+   "S2.4",
    "S2.1",
    "S2.3"
   ],
   "needs": [],
-  "note": "LDS: typical Daily Mean Pressure values"
+  "note": "LDS: typical Daily Mean Pressure values",
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-jun2022-q4b": {
   "spec": [
+   "S2.4",
    "S2.1",
    "S2.3"
   ],
   "needs": [],
-  "note": "LDS knowledge"
+  "note": "LDS knowledge",
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-jun2022-q5a": {
   "spec": [
    "S4.1",
    "S3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1a"
  },
  "8ma0-p21-qp-jun2022-q5b": {
   "spec": [
    "S4.1"
   ],
   "needs": [],
-  "note": "Discrete distribution to find m and n"
+  "note": "Discrete distribution to find m and n",
+  "sub": "S4.1a"
  },
  "8ma0-p21-qp-jun2023-q1a": {
   "spec": [
    "S2.3",
    "S2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3a"
  },
  "8ma0-p21-qp-jun2023-q1b": {
   "spec": [
    "S2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3a"
  },
  "8ma0-p21-qp-jun2023-q1c": {
   "spec": [
@@ -2216,46 +2533,55 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S2.3c"
  },
  "8ma0-p21-qp-jun2023-q2a": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2a"
  },
  "8ma0-p21-qp-jun2023-q2b": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2a"
  },
  "8ma0-p21-qp-jun2023-q2c": {
   "spec": [
+   "S2.4",
    "S2.2"
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-jun2023-q2d": {
   "spec": [
+   "S2.4",
    "S2.2"
   ],
   "needs": [],
-  "note": "LDS: wind speed Beaufort is qualitative"
+  "note": "LDS: wind speed Beaufort is qualitative",
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-jun2023-q3a": {
   "spec": [
    "S3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.2a"
  },
  "8ma0-p21-qp-jun2023-q3b": {
   "spec": [
    "S3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.1b"
  },
  "8ma0-p21-qp-jun2023-q4a": {
   "spec": [
@@ -2263,30 +2589,34 @@
    "S5.2"
   ],
   "needs": [],
-  "note": "Alternative hypothesis for binomial proportion"
+  "note": "Alternative hypothesis for binomial proportion",
+  "sub": "S5.1a"
  },
  "8ma0-p21-qp-jun2023-q4b": {
-  "spec": [
-   "S5.1",
-   "S5.2"
-  ],
-  "needs": []
- },
- "8ma0-p21-qp-jun2023-q4c": {
   "spec": [
    "S5.2",
    "S5.1"
   ],
+  "needs": [],
+  "sub": "S5.2a"
+ },
+ "8ma0-p21-qp-jun2023-q4c": {
+  "spec": [
+   "S5.1",
+   "S5.2"
+  ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S5.1a"
  },
  "8ma0-p21-qp-jun2023-q4d": {
   "spec": [
    "S5.2"
   ],
   "needs": [],
-  "note": "Conclusion of binomial test in context"
+  "note": "Conclusion of binomial test in context",
+  "sub": "S5.2b"
  },
  "8ma0-p21-qp-jun2023-q5a": {
   "spec": [
@@ -2294,39 +2624,46 @@
    "S3.2"
   ],
   "needs": [],
-  "note": "Probability distribution without replacement"
+  "note": "Probability distribution without replacement",
+  "sub": "S4.1a"
  },
  "8ma0-p21-qp-jun2023-q5b": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2024-q1": {
   "spec": [
    "S2.1",
    "S2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.1b"
  },
  "8ma0-p21-qp-jun2024-q2a": {
   "spec": [
+   "S2.4",
    "S2.1"
   ],
   "needs": [],
-  "note": "LDS: prevailing wind direction Camborne"
+  "note": "LDS: prevailing wind direction Camborne",
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-jun2024-q2b": {
   "spec": [
    "S2.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.4b"
  },
  "8ma0-p21-qp-jun2024-q3a": {
   "spec": [
    "S2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.1a"
  },
  "8ma0-p21-qp-jun2024-q3b": {
   "spec": [
@@ -2334,28 +2671,32 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "S2.1a"
  },
  "8ma0-p21-qp-jun2024-q3c": {
   "spec": [
-   "P8.3",
-   "S2.1"
+   "S2.1",
+   "P8.3"
   ],
   "needs": [],
-  "note": "Area under frequency density curve equals total"
+  "note": "Area under frequency density curve equals total",
+  "sub": "S2.1a"
  },
  "8ma0-p21-qp-jun2024-q4a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2024-q4b": {
   "spec": [
    "S5.2",
    "S5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.2b"
  },
  "8ma0-p21-qp-jun2024-q4c": {
   "spec": [
@@ -2363,20 +2704,23 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S5.1a"
  },
  "8ma0-p21-qp-jun2024-q5a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1a"
  },
  "8ma0-p21-qp-jun2024-q5b": {
   "spec": [
    "S3.1",
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.1b"
  },
  "8ma0-p21-qp-jun2024-q5c": {
   "spec": [
@@ -2384,7 +2728,8 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S4.1a"
  },
  "8ma0-p21-qp-jun2024-q5d": {
   "spec": [
@@ -2393,39 +2738,45 @@
   "needs": [
    "b",
    "c"
-  ]
+  ],
+  "sub": "S4.1a"
  },
  "8ma0-p21-qp-jun2025-q1a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2025-q1b": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2025-q1c": {
   "spec": [
    "S4.1"
   ],
   "needs": [],
-  "note": "Discrete binomial: P(X<=5.7)=P(X<=5)"
+  "note": "Discrete binomial: P(X<=5.7)=P(X<=5)",
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2025-q2a": {
   "spec": [
    "S1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S1.1a"
  },
  "8ma0-p21-qp-jun2025-q2b": {
   "spec": [
    "S2.4",
    "S2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.4a"
  },
  "8ma0-p21-qp-jun2025-q2c": {
   "spec": [
@@ -2434,45 +2785,52 @@
   "needs": [
    "b"
   ],
-  "note": "LDS knowledge"
+  "note": "LDS knowledge",
+  "sub": "S2.1b"
  },
  "8ma0-p21-qp-jun2025-q3a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-jun2025-q3b": {
   "spec": [
    "S5.2",
    "S5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.2b"
  },
  "8ma0-p21-qp-jun2025-q4a": {
   "spec": [
    "S2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3a"
  },
  "8ma0-p21-qp-jun2025-q4b": {
   "spec": [
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.2b"
  },
  "8ma0-p21-qp-jun2025-q5a": {
   "spec": [
    "S3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.2a"
  },
  "8ma0-p21-qp-jun2025-q5b": {
   "spec": [
    "S3.2"
   ],
   "needs": [],
-  "note": "Venn diagram probabilities"
+  "note": "Venn diagram probabilities",
+  "sub": "S3.2a"
  },
  "8ma0-p21-qp-jun2025-q5c": {
   "spec": [
@@ -2480,27 +2838,31 @@
    "S3.2"
   ],
   "needs": [],
-  "note": "Independence with Venn diagram"
+  "note": "Independence with Venn diagram",
+  "sub": "S3.1b"
  },
  "8ma0-p21-qp-nov2020-q1": {
   "spec": [
    "S2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.1a"
  },
  "8ma0-p21-qp-nov2020-q2a": {
   "spec": [
    "S2.4"
   ],
   "needs": [],
-  "note": "LDS knowledge; spec point unclear"
+  "note": "LDS knowledge; spec point unclear",
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-nov2020-q2b": {
   "spec": [
    "S2.4"
   ],
   "needs": [],
-  "note": "Outlier rule applied"
+  "note": "Outlier rule applied",
+  "sub": "S2.4a"
  },
  "8ma0-p21-qp-nov2020-q2c": {
   "spec": [
@@ -2508,38 +2870,45 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "S2.2a"
  },
  "8ma0-p21-qp-nov2020-q2d": {
   "spec": [
+   "S2.4",
    "S2.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-nov2020-q3": {
   "spec": [
    "S4.1",
    "S3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1a"
  },
  "8ma0-p21-qp-nov2020-q4a": {
   "spec": [
    "S1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S1.1b"
  },
  "8ma0-p21-qp-nov2020-q4b": {
   "spec": [
    "S1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S1.1b"
  },
  "8ma0-p21-qp-nov2020-q4c": {
   "spec": [
    "S2.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.3a"
  },
  "8ma0-p21-qp-nov2020-q4d": {
   "spec": [
@@ -2547,45 +2916,52 @@
   ],
   "needs": [
    "c"
-  ]
+  ],
+  "sub": "S2.3c"
  },
  "8ma0-p21-qp-nov2020-q5a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-nov2020-q5b": {
   "spec": [
    "S4.1"
   ],
   "needs": [],
-  "note": "Binomial of binomial outcome"
+  "note": "Binomial of binomial outcome",
+  "sub": "S4.1c"
  },
  "8ma0-p21-qp-nov2020-q5c": {
   "spec": [
    "S5.2",
    "S5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.2b"
  },
  "8ma0-p21-qp-nov2021-q1a": {
   "spec": [
    "S3.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.2a"
  },
  "8ma0-p21-qp-nov2021-q1b": {
   "spec": [
    "S3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.1a"
  },
  "8ma0-p21-qp-nov2021-q2a": {
   "spec": [
    "S2.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.1a"
  },
  "8ma0-p21-qp-nov2021-q2b": {
   "spec": [
@@ -2593,38 +2969,45 @@
    "S2.1"
   ],
   "needs": [],
-  "note": "Median by interpolation from histogram"
+  "note": "Median by interpolation from histogram",
+  "sub": "S2.3b"
  },
  "8ma0-p21-qp-nov2021-q2c": {
   "spec": [
    "S2.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S2.4a"
  },
  "8ma0-p21-qp-nov2021-q3a": {
   "spec": [
    "S1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S1.1b"
  },
  "8ma0-p21-qp-nov2021-q3b": {
   "spec": [
+   "S2.4",
    "S2.1"
   ],
   "needs": [],
-  "note": "LDS: qualitative wind variable and outcome"
+  "note": "LDS: qualitative wind variable and outcome",
+  "sub": "S2.4c"
  },
  "8ma0-p21-qp-nov2021-q3c": {
   "spec": [
    "S1.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S1.1a"
  },
  "8ma0-p21-qp-nov2021-q4a": {
   "spec": [
    "S4.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-nov2021-q4b": {
   "spec": [
@@ -2632,7 +3015,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "S4.1b"
  },
  "8ma0-p21-qp-nov2021-q4c": {
   "spec": [
@@ -2640,14 +3024,16 @@
    "S4.1"
   ],
   "needs": [],
-  "note": "S4.1 vs S4.3 boundary"
+  "note": "S4.1 vs S4.3 boundary",
+  "sub": "S4.3"
  },
  "8ma0-p21-qp-nov2021-q4d": {
   "spec": [
    "S5.2",
    "S5.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S5.2b"
  },
  "8ma0-p21-qp-nov2021-q4e": {
   "spec": [
@@ -2657,27 +3043,31 @@
   "needs": [
    "d"
   ],
-  "note": "p-value of the test in (d)"
+  "note": "p-value of the test in (d)",
+  "sub": "S5.1a"
  },
  "8ma0-p21-qp-nov2021-q5": {
   "spec": [
    "S3.2",
    "S3.1"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "S3.2b"
  },
  "8ma0-p22-qp-jun2019-q1a": {
   "spec": [
    "M8.3",
    "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-jun2019-q1b": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2a"
  },
  "8ma0-p22-qp-jun2019-q1c": {
   "spec": [
@@ -2686,7 +3076,8 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2019-q1d": {
   "spec": [
@@ -2697,7 +3088,8 @@
    "b",
    "c"
   ],
-  "note": "Free-fall refinement; T from (b), value in (c)"
+  "note": "Free-fall refinement; T from (b), value in (c)",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-jun2019-q1e": {
   "spec": [
@@ -2705,14 +3097,16 @@
    "M7.3"
   ],
   "needs": [],
-  "note": "Refinement of free-fall/constant acceleration model"
+  "note": "Refinement of free-fall/constant acceleration model",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-jun2019-q2a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2019-q2b": {
   "spec": [
@@ -2721,7 +3115,8 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "M7.3a"
  },
  "8ma0-p22-qp-jun2019-q2c": {
   "spec": [
@@ -2729,33 +3124,38 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "M8.4c"
  },
  "8ma0-p22-qp-jun2019-q3a": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-jun2019-q3b": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4b"
  },
  "8ma0-p22-qp-jun2022-q1a": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-jun2022-q1b": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-jun2022-q1c": {
   "spec": [
@@ -2763,7 +3163,8 @@
    "M7.3"
   ],
   "needs": [],
-  "note": "Refinement of free-fall model"
+  "note": "Refinement of free-fall model",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-jun2022-q1d": {
   "spec": [
@@ -2773,20 +3174,23 @@
   "needs": [
    "a"
   ],
-  "note": "Air resistance effect on (a)"
+  "note": "Air resistance effect on (a)",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-jun2022-q2a": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2a"
  },
  "8ma0-p22-qp-jun2022-q2b": {
   "spec": [
    "M7.2",
    "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2022-q2c": {
   "spec": [
@@ -2795,7 +3199,8 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2022-q2d": {
   "spec": [
@@ -2804,7 +3209,8 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2022-q2e": {
   "spec": [
@@ -2815,13 +3221,15 @@
    "b",
    "c"
   ],
-  "note": "Limitation of constant acceleration model"
+  "note": "Limitation of constant acceleration model",
+  "sub": "M7.3c"
  },
  "8ma0-p22-qp-jun2022-q3a": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-jun2022-q3b": {
   "spec": [
@@ -2829,61 +3237,70 @@
    "M7.1"
   ],
   "needs": [],
-  "note": "Total distance from displacement function"
+  "note": "Total distance from displacement function",
+  "sub": "M7.4b"
  },
  "8ma0-p22-qp-jun2022-q4a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2022-q4b": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2023-q1a": {
   "spec": [
    "M7.2"
   ],
   "needs": [],
-  "note": "Area under v-t graph is distance"
+  "note": "Area under v-t graph is distance",
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2023-q1b": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2023-q1c": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2023-q1d": {
   "spec": [
    "M7.2"
   ],
   "needs": [],
-  "note": "Area under v-t graph equation for X"
+  "note": "Area under v-t graph equation for X",
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2023-q2a": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-jun2023-q2b": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-jun2023-q2c": {
   "spec": [
@@ -2893,7 +3310,8 @@
   "needs": [
    "a"
   ],
-  "note": "Refinement improving (a)"
+  "note": "Refinement improving (a)",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-jun2023-q3a": {
   "spec": [
@@ -2901,13 +3319,15 @@
    "M7.1"
   ],
   "needs": [],
-  "note": "Instantaneous rest from velocity function"
+  "note": "Instantaneous rest from velocity function",
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-jun2023-q3b": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-jun2023-q3c": {
   "spec": [
@@ -2915,21 +3335,24 @@
    "M7.1"
   ],
   "needs": [],
-  "note": "Total distance by integration"
+  "note": "Total distance by integration",
+  "sub": "M7.4b"
  },
  "8ma0-p22-qp-jun2023-q4a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2023-q4b": {
   "spec": [
    "M8.4"
   ],
   "needs": [],
-  "note": "Connected particles refinement with heavy rope"
+  "note": "Connected particles refinement with heavy rope",
+  "sub": "M8.4c"
  },
  "8ma0-p22-qp-jun2023-q4c": {
   "spec": [
@@ -2937,33 +3360,38 @@
    "M8.1"
   ],
   "needs": [],
-  "note": "limitation of resistance model"
+  "note": "limitation of resistance model",
+  "sub": "M8.2a"
  },
  "8ma0-p22-qp-jun2024-q1a": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2024-q1b": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2a"
  },
  "8ma0-p22-qp-jun2024-q2a": {
   "spec": [
    "M7.4"
   ],
   "needs": [],
-  "note": "Differentiate velocity for acceleration"
+  "note": "Differentiate velocity for acceleration",
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-jun2024-q2b": {
   "spec": [
    "M7.4"
   ],
   "needs": [],
-  "note": "Integrate velocity for displacement"
+  "note": "Integrate velocity for displacement",
+  "sub": "M7.4b"
  },
  "8ma0-p22-qp-jun2024-q3": {
   "spec": [
@@ -2971,14 +3399,16 @@
    "M8.5",
    "P10.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.2b"
  },
  "8ma0-p22-qp-jun2024-q4a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2024-q4b": {
   "spec": [
@@ -2988,13 +3418,15 @@
   "needs": [
    "a"
   ],
-  "note": "Uses R=500 given in (a)"
+  "note": "Uses R=500 given in (a)",
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2024-q4c": {
   "spec": [
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.2a"
  },
  "8ma0-p22-qp-jun2024-q4d": {
   "spec": [
@@ -3002,7 +3434,8 @@
   ],
   "needs": [
    "c"
-  ]
+  ],
+  "sub": "M7.3a"
  },
  "8ma0-p22-qp-jun2024-q4e": {
   "spec": [
@@ -3012,14 +3445,16 @@
   "needs": [
    "c",
    "d"
-  ]
+  ],
+  "sub": "M8.2a"
  },
  "8ma0-p22-qp-jun2025-q1a": {
   "spec": [
    "M7.2",
    "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2b"
  },
  "8ma0-p22-qp-jun2025-q1b": {
   "spec": [
@@ -3027,21 +3462,24 @@
    "M7.2"
   ],
   "needs": [],
-  "note": "Limitation of constant acceleration model"
+  "note": "Limitation of constant acceleration model",
+  "sub": "M7.3c"
  },
  "8ma0-p22-qp-jun2025-q2a": {
   "spec": [
    "M8.5",
    "P10.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.5"
  },
  "8ma0-p22-qp-jun2025-q2b": {
   "spec": [
    "M8.2",
    "P10.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.2b"
  },
  "8ma0-p22-qp-jun2025-q2c": {
   "spec": [
@@ -3049,34 +3487,39 @@
    "M8.1"
   ],
   "needs": [],
-  "note": "Constant velocity so forces in equilibrium"
+  "note": "Constant velocity so forces in equilibrium",
+  "sub": "M8.4a"
  },
  "8ma0-p22-qp-jun2025-q3a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2025-q3b": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-jun2025-q3c": {
   "spec": [
    "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.3a"
  },
  "8ma0-p22-qp-jun2025-q3d": {
   "spec": [
    "M7.3"
   ],
   "needs": [],
-  "note": "Suvat after Q hits floor"
+  "note": "Suvat after Q hits floor",
+  "sub": "M7.3a"
  },
  "8ma0-p22-qp-jun2025-q3e": {
   "spec": [
@@ -3084,19 +3527,22 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "M8.4c"
  },
  "8ma0-p22-qp-jun2025-q3f": {
   "spec": [
    "M8.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4c"
  },
  "8ma0-p22-qp-jun2025-q4a": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-jun2025-q4b": {
   "spec": [
@@ -3104,41 +3550,47 @@
    "M7.1"
   ],
   "needs": [],
-  "note": "Total distance with direction changes"
+  "note": "Total distance with direction changes",
+  "sub": "M7.4b"
  },
  "8ma0-p22-qp-jun2025-q4c": {
   "spec": [
    "M7.4",
    "P7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-nov2020-q1a": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-nov2020-q1b": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-nov2020-q1c": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-nov2020-q1d": {
   "spec": [
    "M7.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.2a"
  },
  "8ma0-p22-qp-nov2020-q1e": {
   "spec": [
@@ -3148,7 +3600,8 @@
   "needs": [
    "a"
   ],
-  "note": "Air resistance effect on U from (a)"
+  "note": "Air resistance effect on U from (a)",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-nov2020-q1f": {
   "spec": [
@@ -3156,14 +3609,16 @@
    "M7.3"
   ],
   "needs": [],
-  "note": "Refinement of free-fall model"
+  "note": "Refinement of free-fall model",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-nov2020-q2a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-nov2020-q2b": {
   "spec": [
@@ -3171,34 +3626,39 @@
   ],
   "needs": [
    "a"
-  ]
+  ],
+  "sub": "M8.4c"
  },
  "8ma0-p22-qp-nov2020-q3a": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-nov2020-q3b": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4b"
  },
  "8ma0-p22-qp-nov2021-q1a": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-nov2021-q1b": {
   "spec": [
-   "M7.3",
-   "M8.3"
+   "M8.3",
+   "M7.3"
   ],
   "needs": [],
-  "note": "Vertical motion under gravity, total distance"
+  "note": "Vertical motion under gravity, total distance",
+  "sub": "M8.3a"
  },
  "8ma0-p22-qp-nov2021-q1c": {
   "spec": [
@@ -3206,20 +3666,23 @@
    "M7.3"
   ],
   "needs": [],
-  "note": "Refinement of free-fall model"
+  "note": "Refinement of free-fall model",
+  "sub": "M8.3b"
  },
  "8ma0-p22-qp-nov2021-q2a": {
   "spec": [
    "M7.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-nov2021-q2b": {
   "spec": [
    "M7.4"
   ],
   "needs": [],
-  "note": "Find k then solve v=0"
+  "note": "Find k then solve v=0",
+  "sub": "M7.4a"
  },
  "8ma0-p22-qp-nov2021-q2c": {
   "spec": [
@@ -3229,14 +3692,16 @@
   "needs": [
    "b"
   ],
-  "note": "Uses t=6 rest condition from (b)"
+  "note": "Uses t=6 rest condition from (b)",
+  "sub": "M7.4b"
  },
  "8ma0-p22-qp-nov2021-q3a": {
   "spec": [
    "M8.4",
    "M8.2"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-nov2021-q3b": {
   "spec": [
@@ -3244,7 +3709,8 @@
    "M7.3",
    "M8.3"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4b"
  },
  "8ma0-p22-qp-nov2021-q3c": {
   "spec": [
@@ -3252,12 +3718,14 @@
   ],
   "needs": [
    "b"
-  ]
+  ],
+  "sub": "M8.4c"
  },
  "8ma0-p22-qp-nov2021-q3d": {
   "spec": [
    "M8.4"
   ],
-  "needs": []
+  "needs": [],
+  "sub": "M8.4c"
  }
 }
