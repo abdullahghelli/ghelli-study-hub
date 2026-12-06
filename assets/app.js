@@ -1085,7 +1085,10 @@
   /* parts picked: a part card is its own part; a question with chosen parts uses those; otherwise the whole question */
   const whole = it => it.part ? data.items.find(x => x.src === it.src && x.q === it.q && !x.part) : it;
   const pick = it => { const w = whole(it); if (!w || !(w.parts || []).length) return null;
-    const sel = it.part ? [it.part] : partsSel[it.id]; return sel && w.parts.some(p => sel.includes(p.l)) ? { w, sel } : null; };
+    const sel = it.part ? [it.part] : partsSel[it.id]; if (!sel || !w.parts.some(p => sel.includes(p.l))) return null;
+    /* shown: a part card also shows the earlier parts it needs, as the card does (not ones from a topic taught later) */
+    const show = it.part ? [...qbCtxParts(it, data), it.part] : sel;
+    return { w, sel, show }; };
   const ref = it => { const pk = pick(it);
     return `${it.series} ${it.paper.replace(/^Paper\s*/, "P")} Q${String(it.q).padStart(2, "0")}${pk ? pk.sel.map(l => `(${l})`).join("") : it.part ? `(${it.part})` : ""}`; };
   const qMarks = it => { const pk = pick(it); return pk ? pk.w.parts.filter(p => pk.sel.includes(p.l)).reduce((a, p) => a + (p.m || 0), 0) : it.marks || 0; };
@@ -1097,7 +1100,7 @@
     const pk = pick(it);
     let groups;    /* runs of segments, each group shown in order; a new group starts after something left out */
     if (pk) {
-      const parts = pk.w.parts, keep = [{ k: -1, s: pk.w.stem || [] }, ...parts.map((p, k) => ({ k, s: p.s })).filter(g => pk.sel.includes(parts[g.k].l))];
+      const parts = pk.w.parts, keep = [{ k: -1, s: pk.w.stem || [] }, ...parts.map((p, k) => ({ k, s: p.s })).filter(g => pk.show.includes(parts[g.k].l))];
       groups = []; let prev = null;
       for (const g of keep) { if (!g.s.length) continue; if (prev !== null && g.k === prev + 1) groups[groups.length - 1].push(...g.s); else groups.push([...g.s]); prev = g.k; }
     } else {
@@ -1105,10 +1108,19 @@
       groups = stem ? [stem, it.segs.filter(sg => !stem.some(x => x[0] === sg[0] && Math.abs(x[1] - sg[1]) < 0.5))] : [it.segs];
     }
     const bands = [];
-    for (const g of groups) {
+    for (const [gi, g] of groups.entries()) {
       const byPage = {};
       g.forEach(([pn, y0, y1]) => { const b = byPage[pn] ||= [pn, y0, y1]; b[1] = Math.min(b[1], y0); b[2] = Math.max(b[2], y1); });
-      bands.push(...Object.values(byPage).sort((a, b) => a[0] - b[0]));
+      const run = Object.values(byPage).sort((a, b) => a[0] - b[0]);
+      /* where a part was left out, the edge next to it is "open": the paper there is the left-out part, so the band
+         isn't stretched into it and anything of it the band still catches is covered */
+      if (gi > 0) run[0].openAbove = true;
+      if (gi < groups.length - 1) run[run.length - 1].openBelow = true;
+      bands.push(...run);
+    }
+    if (pk && bands.length) {
+      const shownK = pk.w.parts.map((p, k) => pk.show.includes(p.l) ? k : -1).filter(k => k >= 0);
+      if (shownK.length && Math.max(...shownK) < pk.w.parts.length - 1) bands[bands.length - 1].openBelow = true;
     }
     /* a whole question starting with a sliver at the foot of a page (a stray line) leaves that sliver out */
     if (!pk && !it.part && bands.length > 1 && bands[0][2] - bands[0][1] < 25) bands.shift();
@@ -1139,7 +1151,7 @@
   /* the paper's own furniture inside a band, to cover: the grey rules down the sides of the writing area, and the
      line under a question's total. Found on the rendered page: a thin line running down most of the band within
      24 pt of either side, or one running across most of it at its foot (only under the question's last band) */
-  const furniture = async (it, m, pn, x0, x1, t, b, last, findNum) => {
+  const furniture = async (it, m, pn, x0, x1, t, b, last, findNum, open = {}) => {
     try {
       return await window.Viewer.withDoc(it.src, async doc => {
         const S = 2, page = await doc.getPage(pn), vp = page.getViewport({ scale: S });
@@ -1191,10 +1203,12 @@
           const rowInk = y => { for (let x = 0; x < W; x++) if (free(x) && inked(x, y)) return true; return false; };
           const left = y => { for (let x = 0; x < W; x++) if (free(x) && inked(x, y)) return x; return W; };
           const sliver = (from, step) => {
-            /* ink at the edge itself, then a gap of 2 pt or more, all within 6 pt of the edge */
+            /* ink at the edge itself, then a gap of 2 pt or more, all within 6 pt of the edge (14 pt on an open edge,
+               next to a part left out: a whole line of that part, tall maths and all) */
             if (!rowInk(from) && !rowInk(from + step)) return null;
             let y = from, end = -1, x = W;
-            for (let k = 0; k < 6 * S && y >= 0 && y < H; k++, y += step) {
+            const reach = ((step > 0 ? open.top : open.bot) ? 14 : 6) * S;
+            for (let k = 0; k < reach && y >= 0 && y < H; k++, y += step) {
               if (rowInk(y)) { end = y; x = Math.min(x, left(y)); continue; }
               let gap = 0, z = y; while (gap < 2 * S && z >= 0 && z < H && !rowInk(z)) { gap++; z += step; }
               /* ink only at the far right is a part's mark count, "(2)": the question's own, left as it is */
@@ -1407,7 +1421,7 @@
       const wsPics = it => {
         const pk = pick(it);
         if (pk && pk.w.pp) return [...(pk.w.ps || []).map(r => qbPic(pk.w.src, r)),
-          ...pk.w.parts.filter(p => pk.sel.includes(p.l)).flatMap(p => ((pk.w.pp[p.l] || {}).q || []).map(r => qbPic(pk.w.src, r)))];
+          ...pk.w.parts.filter(p => pk.show.includes(p.l)).flatMap(p => ((pk.w.pp[p.l] || {}).q || []).map(r => qbPic(pk.w.src, r)))];
         return qbPics(it, data);
       };
 
@@ -1423,10 +1437,11 @@
         const x0 = (m.x0 || m.W * 0.092) - 4, x1 = (m.x1 || m.W * 0.905) + 6;
         const num = await numberBox(it, bands[0], m);
         heading(k + 1, ref(it), (bands[0][2] - bands[0][1]) * Math.min(1, COLW / (x1 - x0)));
-        for (const [j, [pn, t, b]] of bands.entries()) {
-          const covers = await furniture(it, m, pn, x0, x1, t - 3, b + 6, j === bands.length - 1, j === 0 && !num);
+        for (const [j, band] of bands.entries()) {
+          const [pn, t0, b0] = band, t = band.openAbove ? t0 + 2 : t0 - 3, b = band.openBelow ? b0 + 1 : b0 + 6;
+          const covers = await furniture(it, m, pn, x0, x1, t, b, j === bands.length - 1, j === 0 && !num, { top: band.openAbove, bot: band.openBelow });
           if (j === 0 && num) covers.push(num);
-          await drawBand(doc, pn, x0, x1, t - 3, b + 6, covers);
+          await drawBand(doc, pn, x0, x1, t, b, covers);
         }
         y -= 18;
       }
@@ -1616,12 +1631,24 @@
      a crop of it (a part, or a question's opening lines, cut from the whole question), top and bottom per 1000 of its height.
      As shown: { src, n, h (shown height per 1000 of width), full (the whole picture's), crop, ctx } */
   const qbPic = (src, [n, h, top, bot, cov], extra) => ({ src, n, full: h, h: top == null ? h : h * (bot - top) / 1000, crop: top == null ? null : [top, bot], cov: cov || null, ...extra });
+  /* the earlier parts a part card needs and shows: each, unless it belongs to a topic taught later than the card's own
+     (a part with a card of its own has that card's topic; any other part, the whole question's) */
+  function qbCtxParts(it, data) {
+    const need = (it.ctx && it.ctx.parts) || []; if (!need.length) return [];
+    const order = id => data.topics.findIndex(t => t.id === id), mine = order(it.topic), w = qbWholeOf(it, data);
+    if (mine < 0 || !w) return need;
+    return need.filter(l => {
+      const card = data.items.find(x => x.src === it.src && x.q === it.q && x.part === l);
+      const k = order(card ? card.topic : w.topic);
+      return k < 0 || k <= mine;
+    });
+  }
   /* a question's pictures, in order (a part card: the question's opening lines, any earlier part it needs, then itself) */
   function qbPics(it, data) {
     if (it.pq) return it.pq.map(r => qbPic(it.src, r));
     const w = it.part && qbWholeOf(it, data), own = w && w.pp && w.pp[it.part];
     if (!own || !own.q) return null;
-    const ctx = (it.ctx && it.ctx.parts || []).flatMap(l => ((w.pp[l] || {}).q || []).map(r => qbPic(it.src, r, { ctx: l })));
+    const ctx = qbCtxParts(it, data).flatMap(l => ((w.pp[l] || {}).q || []).map(r => qbPic(it.src, r, { ctx: l })));
     return [...(w.ps || []).map(r => qbPic(it.src, r)), ...ctx, ...own.q.map(r => qbPic(it.src, r))];
   }
   /* its mark scheme rows as pictures; a worksheet keeping some parts: just theirs */
@@ -1816,7 +1843,7 @@
         let lastCtx = null;
         for (const p of pics) {
           /* earlier parts this part needs: labelled and faded, so the part itself stands out */
-          if (p.ctx && !lastCtx) { const lb = document.createElement("p"); lb.className = "qb-ctx-label"; lb.textContent = `From part${it.ctx.parts.length > 1 ? "s" : ""} ${it.ctx.parts.map(l => `(${l})`).join(" ")}`; frag.appendChild(lb); }
+          if (p.ctx && !lastCtx) { const sh = qbCtxParts(it, data), lb = document.createElement("p"); lb.className = "qb-ctx-label"; lb.textContent = `From part${sh.length > 1 ? "s" : ""} ${sh.map(l => `(${l})`).join(" ")}`; frag.appendChild(lb); }
           lastCtx = p.ctx || null;
           const im = qbPicImg(p, data, p.ctx ? "qb-ctx" : ""); ims.push(im); frag.appendChild(im);
         }
@@ -1840,10 +1867,15 @@
       const cssW = el.clientWidth || 700, dpr = Math.min(window.devicePixelRatio || 1, 2), scale = cssW / (x1 - x0);
       const done = await window.Viewer.withDoc(it.src, async doc => {
         const cx0 = it.ctx ? it.ctx.start : -1, cx1 = it.ctx ? it.ctx.start + it.ctx.n : -1;
+        /* earlier parts from a topic taught later are left out (qbCtxParts): their pieces of the paper are skipped */
+        const shown = qbCtxParts(it, data), wq = qbWholeOf(it, data);
+        const ctxOf = ([pn, y0]) => { const p = ((wq && wq.parts) || []).find(p => (p.s || []).some(([q, a]) => q === pn && Math.abs(a - y0) < 0.5)); return p ? p.l : null; };
+        let labelled = false;
         for (const [k, [pn, y0, y1]] of it.segs.entries()) {
           if (el._qb !== token) return false;
+          if (k >= cx0 && k < cx1) { const l = ctxOf([pn, y0]); if (l && !shown.includes(l)) continue; }
           /* earlier parts this part needs: labelled and faded, so the part itself stands out */
-          if (k === cx0) { const lb = document.createElement("p"); lb.className = "qb-ctx-label"; lb.textContent = `From part${it.ctx.parts.length > 1 ? "s" : ""} ${it.ctx.parts.map(p => `(${p})`).join(", ")}, for reference`; frag.appendChild(lb); }
+          if (k >= cx0 && k < cx1 && !labelled && shown.length) { labelled = true; const lb = document.createElement("p"); lb.className = "qb-ctx-label"; lb.textContent = `From part${shown.length > 1 ? "s" : ""} ${shown.map(p => `(${p})`).join(", ")}, for reference`; frag.appendChild(lb); }
           const page = await doc.getPage(pn);
           const cv = document.createElement("canvas");
           const vp = page.getViewport({ scale: scale * dpr, offsetX: -(x0 - cx) * scale * dpr, offsetY: -(y0 - cy) * scale * dpr });
