@@ -78,6 +78,9 @@
   const ROLE_TAG = document.querySelector('meta[name="gsh-role"]');
   const role = () => ROLE_TAG ? ROLE_TAG.content : (window.GSHAccount?.user()?.role || "");
   const seesPapers = () => role() === "teacher";
+  /* the worksheet builder (+ Worksheet, the worksheet bar, Build PDF) is for the teacher only, for now; students
+     gather questions into their own quiz instead (+ My quiz), and nothing is downloadable for them */
+  const buildsWs = () => role() === "teacher";
   const OPEN_PAGES = ["sign-in", "privacy"];
 
   /* ---------- Routing ---------- */
@@ -458,7 +461,8 @@
     qbProg = { key: "qbp:" + src, map: store.get("qbp:" + src, {}) };
     st.show = ["all", "new", "weak", "got"].includes(st.show) ? st.show : "all";
     qbWs = { key: "ws:" + src, bank: key, data, ids: store.get("ws:" + src, []).filter(id => data.items.some(i => i.id === id)), parts: store.get("ws:" + src + ":parts", {}) };
-    qbWsBar();
+    qbMyQz = { key: "myqz:" + src, ids: store.get("myqz:" + src, []).filter(id => data.items.some(i => i.id === id)) };
+    qbWsBar(); qbMineBar();
     const want = +new URLSearchParams(location.search).get("topic");
     if (want) {
       const t0 = qbTopicFor(data, key, want);
@@ -468,7 +472,7 @@
     if (!st.topic || !data.topics.some(t => t.id === st.topic)) st.topic = data.topics[0].id;
     const askMix = new URLSearchParams(location.search).has("mix");
     const shared = new URLSearchParams(location.search).get("ws"), sharedTitle = new URLSearchParams(location.search).get("t");
-    if (shared) { history.replaceState(history.state, "", location.pathname); setTimeout(() => qbSharedOffer(shared, sharedTitle), 300); }
+    if (shared) { history.replaceState(history.state, "", location.pathname); if (buildsWs()) setTimeout(() => qbSharedOffer(shared, sharedTitle), 300); }
     if (askMix) history.replaceState(history.state, "", location.pathname);
     const workId = new URLSearchParams(location.search).get("a"), reviewSid = new URLSearchParams(location.search).get("s");
     if (workId) history.replaceState(history.state, "", location.pathname);
@@ -521,7 +525,9 @@
       if (w.review) return window.CardInk.setContext({ key: `review:${w.id}:${reviewSid}`, readOnly: true, preset: w.inks });
       window.CardInk.setContext({ key: "work:" + w.id, preset: w.inks, sync: (iid, d) => { w.inks[iid] = d; return window.GSHAccount.saveCardInk(w.id, iid, d); } });
     };
-    const quizGo = (ids, mix) => { if (ids.length) window.CardInk?.resetQuiz(ids); qz = ids.length ? { ids, k: 0, res: {}, mix } : null; render(); box.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    const quizGo = (ids, mix, mine) => { if (ids.length) window.CardInk?.resetQuiz(ids); qz = ids.length ? { ids, k: 0, res: {}, mix, mine } : null; render(); box.scrollIntoView({ block: "start", behavior: "smooth" }); };
+    /* a student's own quiz: the questions they added, in the order they added them */
+    qbMineStart = () => quizGo(qbMyQz.ids.filter(id => data.items.some(i => i.id === id)), undefined, true);
     /* ----- Mixed quiz: questions from several topics, taken in turn from each so no one topic fills it ----- */
     const mixKey = "qz-mix:" + src;
     const mixItems = (tid, paper) => data.items.filter(i => i.topic === tid && (!data.papers || paper === "all" || i.ptype === paper));
@@ -580,8 +586,8 @@
       if (!qz.end && qz.k < n) {
         const it = data.items.find(x => x.id === qz.ids[qz.k]);
         const wp = qz.work && qz.work.parts[it.id];
-        return `<section class="qb-main qz ${qz.mix ? "mix" : ""} ${qz.work ? "work" : ""}" aria-label="Quiz">
-          <div class="qz-head"><div class="qz-title"><small>${qz.work?.review ? `${esc(qz.work.review)}'s work · ${esc(qz.work.title)}` : qz.work ? "Set work · " + esc(qz.work.title) : qz.mix ? "Mixed quiz" : "Quiz · " + esc(tp.name)}</small><b>Question ${qz.k + 1} of ${n}</b></div>
+        return `<section class="qb-main qz ${qz.mix || qz.mine ? "mix" : ""} ${qz.work ? "work" : ""}" aria-label="Quiz">
+          <div class="qz-head"><div class="qz-title"><small>${qz.work?.review ? `${esc(qz.work.review)}'s work · ${esc(qz.work.title)}` : qz.work ? "Set work · " + esc(qz.work.title) : qz.mine ? "My quiz" : qz.mix ? "Mixed quiz" : "Quiz · " + esc(tp.name)}</small><b>Question ${qz.k + 1} of ${n}</b></div>
             ${qz.work?.review ? `<a class="qb-btn" href="/teacher">Back to Teacher page</a>` : qz.work ? `<a class="qb-btn" href="/my-work">Save and leave</a>` : `<button type="button" class="qb-btn" data-qz-end>End quiz</button>`}</div>
           <div class="qz-bar" data-qz-bar style="--n:${n}">${qzBar()}</div>
           ${qz.work?.review ? `<p class="qz-work">Their mark: <b>${{ got: "Got it", part: "Partly", miss: "Missed it", skip: "Skipped" }[qz.res[it.id]] || "not marked"}</b>${wp ? ` · set just part${wp.length > 1 ? "s" : ""} ${wp.map(l => `(${l})`).join(", ")}` : ""}. Their answer is written on the question and in the space below it.</p>` : qz.work ? `<p class="qz-work">${wp ? `Do just part${wp.length > 1 ? "s" : ""} ${wp.map(l => `(${l})`).join(", ")} of this question. ` : ""}Tap <b>✎ Write</b> and answer in the space below the question (or on its answer lines). Your teacher sees what you write. Then show the answer and mark how it went.</p>` : `<p class="qz-work">Answer in the space below the question (tap it to write), then show the answer and mark how it went.</p>`}
@@ -597,13 +603,13 @@
       /* mixed quiz: how each topic went, weakest first, each a link to its questions */
       const byTopic = {};
       done.forEach(id => { const t = item(id).topic, b = byTopic[t] = byTopic[t] || { n: 0, got: 0, weak: 0 }; b.n++; if (qz.res[id] === "got") b.got++; if (["miss", "part"].includes(qz.res[id])) b.weak++; });
-      const topicRows = qz.mix ? Object.entries(byTopic).sort((a, b) => a[1].got / a[1].n - b[1].got / b[1].n || b[1].n - a[1].n).map(([tid, b]) => {
+      const topicRows = qz.mix || qz.mine ? Object.entries(byTopic).sort((a, b) => a[1].got / a[1].n - b[1].got / b[1].n || b[1].n - a[1].n).map(([tid, b]) => {
         const t = data.topics.find(x => x.id === tid);
         return `<li class="${b.got === b.n ? "all" : b.weak ? "weak" : ""}"><button type="button" class="qz-tlink" data-qz-topic="${tid}">${t.num ? `<b>${t.num}</b> ` : ""}${esc(t.name)}</button><span>${b.got}/${b.n}</span></li>`;
       }).join("") : "";
       return `<section class="qb-main qz" aria-label="Quiz results">
         <div class="qz-done">
-          <small>${qz.work ? "Set work · " + esc(qz.work.title) : qz.mix ? "Mixed quiz" : "Quiz · " + esc(tp.name)}</small>
+          <small>${qz.work ? "Set work · " + esc(qz.work.title) : qz.mine ? "My quiz" : qz.mix ? "Mixed quiz" : "Quiz · " + esc(tp.name)}</small>
           <h2>${c.got === done.length ? "Every one right 🎉" : qz.work ? "Work done" : "Quiz done"}</h2>
           <p class="qz-sum"><b>${c.got}</b> of ${done.length} got it${c.part ? ` · ${c.part} partly` : ""}${c.miss ? ` · ${c.miss} missed` : ""}${c.skip ? ` · ${c.skip} skipped` : ""}</p>
           <div class="qz-bar big" style="--n:${done.length}">${done.map(id => `<i class="b-${qz.res[id] || "skip"}"></i>`).join("")}</div>
@@ -613,7 +619,7 @@
             ${qz.work?.review ? `<a class="qb-btn primary" href="/teacher">Back to Teacher page</a><button type="button" class="qb-btn" data-qz-redo>Look again</button>` : qz.work ? `<a class="qb-btn primary" href="/my-work">Back to My work</a><button type="button" class="qb-btn" data-qz-redo>Change a mark</button>` : ""}
             ${weak.length && !qz.work ? `<button type="button" class="qb-btn primary" data-qz-retry>Retry ${weak.length === 1 ? "the one" : `the ${weak.length}`} I missed or got partly</button>` : ""}
             ${qz.work ? "" : `<button type="button" class="qb-btn ${weak.length ? "" : "primary"}" data-qz-again>Quiz again</button>`}
-            ${weak.length && !qz.work ? `<button type="button" class="qb-btn" data-qz-ws>Add ${weak.length === 1 ? "it" : "them"} to my worksheet</button>` : ""}
+            ${buildsWs() && weak.length && !qz.work ? `<button type="button" class="qb-btn" data-qz-ws>Add ${weak.length === 1 ? "it" : "them"} to my worksheet</button>` : ""}
             ${qz.work ? "" : `<button type="button" class="qb-btn" data-qz-back>Back to questions</button>`}
           </div>
         </div>
@@ -643,7 +649,7 @@
       qbSummary(data, key);
       qzList = list;
       box.classList.toggle("qz-on", !!qz);
-      document.querySelectorAll("[data-stab]").forEach(a => { const on = a.dataset.stab === (qz && (qz.setup || qz.mix) ? "quiz" : "questions"); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+      document.querySelectorAll("[data-stab]").forEach(a => { const on = a.dataset.stab === (qz && (qz.setup || qz.mix || qz.mine) ? "quiz" : "questions"); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
       if (qz && qz.setup) { box.innerHTML = setupView(); return; }
       inkContext();
       if (qz) { box.innerHTML = quizView(tp); qbObserve(box, data); window.CardInk?.mount(box); qzNav(); return; }
@@ -665,7 +671,8 @@
           <div class="qb-show" role="group" aria-label="Show">${[["all", "All"], ["new", "Not tried"], ["weak", "Missed or partly"], ["got", "Got it"]].map(([v, l]) => `<button type="button" class="qb-showbtn ${st.show === v ? "on" : ""}" data-qb-show="${v}" aria-pressed="${st.show === v}">${l}</button>`).join("")}</div>
           <div class="qb-acts">
             ${qn ? `<details class="qb-menu"><summary class="qb-btn primary">Quiz me</summary><div class="qb-pop"><p>One question at a time, missed and new ones first.</p><div class="qz-ns">${[5, 10, 20].filter(n => n < qn).map(n => `<button type="button" class="qb-btn" data-qz-n="${n}">${n}</button>`).join("")}${qn <= 20 ? `<button type="button" class="qb-btn" data-qz-n="${qn}">All ${qn}</button>` : ""}<small>questions</small></div></div></details>` : ""}
-            ${list.length || qbSaved().length ? `<details class="qb-menu"><summary class="qb-btn">Worksheet</summary><div class="qb-pop">
+            ${!buildsWs() && list.length ? `<button type="button" class="qb-btn" data-qb-mineall></button>` : ""}
+            ${buildsWs() && (list.length || qbSaved().length) ? `<details class="qb-menu"><summary class="qb-btn">Worksheet</summary><div class="qb-pop">
               ${list.length ? `<button type="button" class="qb-btn" data-qb-wsall></button>
               <span class="qb-fill"><label for="qb-fill-n">Fill to</label><input id="qb-fill-n" type="number" min="1" max="300" value="${store.get("ws-fill", 40)}" inputmode="numeric"><span>marks</span><button type="button" class="qb-btn" data-qb-fill>Fill</button></span>` : ""}
               ${qbSaved().length ? `<button type="button" class="qb-btn" data-qb-saved>Saved worksheets (${qbSaved().length})</button>` : ""}
@@ -690,7 +697,7 @@
           ${toolbar}
           ${waiting ? `<p class="qb-empty qb-pick">Tick one or more spec points above to load their questions.</p>` : list.length ? list.map(i => qbCard(i, data)).join("") : (st.show !== "all" && bySpec.length ? `<p class="qb-empty">${{ new: "You've tried every question here.", weak: "Nothing missed here. 🎉", got: "None marked Got it yet." }[st.show]}</p>` : `<p class="qb-empty">No questions for this topic${nOn ? " with these filters" : ""} yet.</p>`)}
         </section>`;
-      qbObserve(box, data); window.CardInk?.mount(box); qbWsAll(box);
+      qbObserve(box, data); window.CardInk?.mount(box); qbWsAll(box); qbMineAll(box);
     };
     box.onclick = e => {
       /* folding boxes: note the new state straight away (a redraw can come before the toggle event) */
@@ -729,9 +736,9 @@
         }
         if (e.target.closest("[data-qz-redo]")) { qz.end = false; qz.k = 0; qz.work.sent = !!qz.work.review; render(); box.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
         if (e.target.closest("[data-qz-back]")) { qz = null; render(); return; }
-        if (e.target.closest("[data-qz-again]")) { quizGo(qz.mix ? mixPool(qz.mix).slice(0, qz.ids.length) : quizPool(qzList).slice(0, qz.ids.length), qz.mix); return; }
+        if (e.target.closest("[data-qz-again]")) { if (qz.mine) { qbMineStart(); return; } quizGo(qz.mix ? mixPool(qz.mix).slice(0, qz.ids.length) : quizPool(qzList).slice(0, qz.ids.length), qz.mix); return; }
         const weak = () => qzDone().filter(id => ["miss", "part"].includes(qz.res[id]));
-        if (e.target.closest("[data-qz-retry]")) { quizGo(shuffle(weak()), qz.mix); return; }
+        if (e.target.closest("[data-qz-retry]")) { quizGo(shuffle(weak()), qz.mix, qz.mine); return; }
         const qw = e.target.closest("[data-qz-ws]");
         if (qw) {
           const add = weak().filter(id => !qbWs.ids.includes(id));
@@ -816,6 +823,15 @@
       }
       const wb = e.target.closest("[data-qb-ws]");
       if (wb) { qbWsToggle(wb.dataset.qbWs); qbWsAll(box); return; }
+      const mb = e.target.closest("[data-qb-myqz]");
+      if (mb) { qbMineToggle(mb.dataset.qbMyqz); qbMineAll(box); return; }
+      const ma = e.target.closest("[data-qb-mineall]");
+      if (ma) {
+        const ids = [...box.querySelectorAll("[data-qb-card]")].map(c => c.dataset.qbCard);
+        if (ma.dataset.qbMineall === "remove") qbMyQz.ids = qbMyQz.ids.filter(id => !ids.includes(id));
+        else qbMyQz.ids = qbMyQz.ids.concat(ids.filter(id => !qbMyQz.ids.includes(id)));
+        store.set(qbMyQz.key, qbMyQz.ids); ids.forEach(qbMineRefresh); qbMineBar(); qbMineAll(box); return;
+      }
       const ub = e.target.closest("[data-qb-unit]");
       if (ub) { st.topic = (data.topics.find(t => t.group === ub.dataset.qbUnit && filtered(t.id).length) || data.topics.find(t => t.group === ub.dataset.qbUnit)).id; render(); return; }
       const tb = e.target.closest("[data-qb-topic]");
@@ -876,7 +892,7 @@
   const qbWsSave = () => { for (const k in qbWs.parts) if (!qbWs.ids.includes(k)) delete qbWs.parts[k]; store.set(qbWs.key, qbWs.ids); store.set(qbWs.key + ":parts", qbWs.parts); };
   /* the part chips on a card: tap (a) to put only part (a) on the worksheet, tap more to add them */
   const qbPartsHtml = i => {
-    if (i.part || !(i.parts || []).length) return "";
+    if (!buildsWs() || i.part || !(i.parts || []).length) return "";
     const on = qbWs.ids.includes(i.id), sel = qbWs.parts[i.id];
     return `<span class="qb-parts" data-qb-parts="${i.id}"><small>Parts</small>${i.parts.map(p => {
       const lit = on && (!sel || sel.includes(p.l));
@@ -900,9 +916,49 @@
     qbWsSave(); qbRefreshCard(id); qbWsBar();
   }
   const qbWsButton = id => {
+    if (!buildsWs()) return "";
     const on = qbWs.ids.includes(id);
     return `<button class="qb-btn wsb${on ? " on" : ""}" data-qb-ws="${id}" aria-pressed="${on}">${on ? "✓ On worksheet" : "+ Worksheet"}</button>`;
   };
+  /* ----- My quiz (students): questions gathered from any topic of this bank, then taken as a quiz ----- */
+  let qbMyQz = { key: "", ids: [] }, qbMineStart = () => {};
+  const qbMineButton = id => {
+    if (buildsWs()) return "";
+    const on = qbMyQz.ids.includes(id);
+    return `<button class="qb-btn wsb${on ? " on" : ""}" data-qb-myqz="${id}" aria-pressed="${on}">${on ? "✓ In my quiz" : "+ My quiz"}</button>`;
+  };
+  const qbMineRefresh = id => document.querySelectorAll(`[data-qb-myqz="${CSS.escape(id)}"]`).forEach(b => b.outerHTML = qbMineButton(id));
+  function qbMineToggle(id) {
+    const k = qbMyQz.ids.indexOf(id);
+    if (k >= 0) qbMyQz.ids.splice(k, 1); else qbMyQz.ids.push(id);
+    store.set(qbMyQz.key, qbMyQz.ids); qbMineRefresh(id); qbMineBar();
+  }
+  function qbMineAll(box) {
+    const b = box.querySelector("[data-qb-mineall]"); if (!b) return;
+    const ids = [...box.querySelectorAll("[data-qb-card]")].map(c => c.dataset.qbCard), n = ids.filter(id => qbMyQz.ids.includes(id)).length;
+    const all = n === ids.length;
+    b.dataset.qbMineall = all ? "remove" : "add"; b.classList.toggle("on", all);
+    b.textContent = all ? `Remove all ${ids.length} from my quiz` : n ? `+ Add the other ${ids.length - n} to my quiz` : `+ Add all ${ids.length} to my quiz`;
+  }
+  function qbMineBar() {
+    if (buildsWs()) return;
+    let bar = $("#qb-ws-bar");
+    const n = qbMyQz.ids.length;
+    if (!n) { bar?.remove(); document.body.classList.remove("ws-on"); return; }
+    if (!bar) {
+      bar = document.createElement("div"); bar.id = "qb-ws-bar"; bar.className = "qb-ws-bar";
+      bar.onclick = e => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.mq === "clear") { const was = qbMyQz.ids; qbMyQz.ids = []; store.set(qbMyQz.key, []); was.forEach(qbMineRefresh); qbMineBar(); const box = $("#qb"); if (box) qbMineAll(box); }
+        if (b.dataset.mq === "start") qbMineStart();
+      };
+      document.body.appendChild(bar);
+    }
+    document.body.classList.add("ws-on");
+    bar.innerHTML = `<span><b>My quiz</b> · ${n} question${n === 1 ? "" : "s"}</span>
+      <button class="qb-btn" data-mq="clear">Clear</button>
+      <button class="qb-btn primary" data-mq="start">Start quiz</button>`;
+  }
   function qbWsToggle(id) {
     const k = qbWs.ids.indexOf(id);
     if (k >= 0) qbWs.ids.splice(k, 1); else qbWs.ids.push(id);
@@ -955,6 +1011,7 @@
     };
   }
   function qbWsBar() {
+    if (!buildsWs()) return;
     let bar = $("#qb-ws-bar");
     const n = qbWs.ids.length;
     if (!n) { bar?.remove(); document.body.classList.remove("ws-on"); return; }
@@ -1547,7 +1604,7 @@
         ${i.ms && !qbHasAns(i) && !i.mcq ? `<button class="qb-btn ms" data-qb-open="ms" data-qb-id="${i.id}">Mark scheme</button>` : ""}
         ${window.CardInk ? window.CardInk.button(i.id) : ""}
         ${seesPapers() ? `<button class="qb-btn" data-qb-open="paper" data-qb-id="${i.id}">Open paper</button>` : ""}
-        ${qbPartsHtml(i)}${qbWsButton(i.id)}
+        ${qbPartsHtml(i)}${qbWsButton(i.id)}${qbMineButton(i.id)}
       </footer>
     </article>`;
   }

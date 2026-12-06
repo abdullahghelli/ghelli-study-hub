@@ -137,7 +137,7 @@
       <p class="acct-err" id="acct-err" role="alert" hidden></p>
       <ul class="acct-notes">
         <li><b>Students:</b> use the Google account your teacher added. If you don't have one, ask your teacher or a parent.</li>
-        <li>The question banks, quizzes and worksheets are for Ghelli tutoring students: sign in to use them.</li>
+        <li>The question banks and quizzes are for Ghelli tutoring students: sign in to use them.</li>
         <li>We only get your name and email from Google. Read the <a class="link" href="/privacy">privacy policy</a>.</li>
       </ul></div>`;
     const err = m => { const el = $("#acct-err"); if (el) { el.hidden = !m; el.textContent = m || ""; } };
