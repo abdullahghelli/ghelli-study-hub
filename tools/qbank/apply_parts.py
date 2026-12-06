@@ -40,9 +40,11 @@ def main(code):
     if code == "8fm0":   # cp:2.7, fs1:2.4: section id, then the point (spec_fm8.py)
         return main_fm8(d, tags, path)
     ig = code == "4ma1"
-    if ig:  # F1.6G -> section 1.6, one group, codes kept in parts_4ma1.json for the notes
-        for t in tags.values():
-            t["spec"] = list(dict.fromkeys("I" + c[1:-1] for c in t["spec"]))
+    sub = {}
+    if ig:  # F1.6G or F1.6Eb -> section 1.6, one group; each part's main sub-outcome kept as "sub" (subs_4ma1.json)
+        for k, t in tags.items():
+            sub[k] = t["spec"][0]
+            t["spec"] = list(dict.fromkeys("I" + re.match(r"[FH](\d+\.\d+)", c).group(1) for c in t["spec"]))
         GROUP["I"] = "ig"
     tid = lambda c: topic_of.get((GROUP[c[0]], int(c[1:].split(".")[0])))
     wholes = [it for it in d["items"] if not it.get("part")]
@@ -68,6 +70,12 @@ def main(code):
         w.update(topic=top, spec=[show(c) for c in allc], checked=True)
         if labs:
             w["partSpec"] = {l: [show(c) for c in tags[w["id"] + l]["spec"]] for l in labs}
+        for k in ("sub", "partSub"):
+            w.pop(k, None)
+        if sub:
+            w["sub"] = list(dict.fromkeys(sub[k] for k in keys))
+            if labs:
+                w["partSub"] = {l: sub[w["id"] + l] for l in labs}
         items.append(w)
         # parts whose main point is in an earlier topic, listed there too
         segs = {p["l"]: p for p in w.get("parts") or []}
@@ -87,8 +95,21 @@ def main(code):
             mp = p.get("mp") or ([w["msPage"], w["msY"]] if "msPage" in w else None)
             if mp:
                 pi.update(msPage=mp[0], msY=mp[1])
+            if sub:
+                pi["sub"] = [sub[w["id"] + l]]
+            # its answer pictures are its own part of the whole question's (tools/qimg/cut.py gives them both)
+            pa = ((w.get("pp") or {}).get(l) or {}).get("a")
+            if pa:
+                pi["pa"] = pa
             items.append(pi)
     d["items"] = items
+    if sub:   # sub-outcome names by section: {"1.6": [["F1.6Ea", short name, statement], ...]}
+        names = json.load(open(os.path.join(HERE, f"subs_{code}.json")))
+        used = {c for it in items for c in it.get("sub") or []}
+        subs = {}
+        for c in sorted(used, key=lambda c: (tuple(int(x) for x in re.match(r"[FH](\d+)\.(\d+)", c).groups()), c[0] != "F", c)):
+            subs.setdefault(re.match(r"[FH](\d+\.\d+)", c).group(1), []).append([c] + names[c])
+        d["subs"] = subs
     json.dump(d, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     n_parts = sum(1 for it in items if it.get("part"))
     print(f"{code}: {len(items)} items ({len(items) - n_parts} questions, {n_parts} parts listed under earlier topics),"

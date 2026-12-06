@@ -1,0 +1,926 @@
+{
+"F1.1H": [
+"Primes, factors and multiples",
+"identify prime factors, common factors and common multiples"
+],
+"F1.2F": [
+"Adding and subtracting fractions",
+"add and subtract fractions and mixed numbers using common denominators"
+],
+"F1.2I": [
+"Multiplying and dividing fractions",
+"multiply and divide fractions and mixed numbers"
+],
+"H1.3A": [
+"Recurring decimals to fractions",
+"use algebra to convert recurring decimals into fractions"
+],
+"F1.4A": [
+"Squares and cubes",
+"identify square numbers and cube numbers"
+],
+"F1.4C": [
+"Index laws with numbers",
+"use index notation and index laws for multiplying and dividing powers of numbers"
+],
+"F1.4D": [
+"Prime factorisation",
+"write a number as a product of powers of its prime factors"
+],
+"F1.4Ea": [
+"HCF and LCM of numbers",
+"find the HCF or LCM of two or three numbers"
+],
+"F1.4Eb": [
+"HCF and LCM from prime factors",
+"find the HCF or LCM of numbers given as products of prime factors"
+],
+"F1.4Ec": [
+"HCF and LCM problems",
+"solve problems with HCF or LCM, including finding unknown powers from a given HCF or LCM"
+],
+"H1.4Ba": [
+"Simplifying surds",
+"simplify surds and expressions such as √45 + √20"
+],
+"H1.4Bb": [
+"Expanding brackets with surds",
+"expand and simplify brackets containing surds"
+],
+"H1.4Bc": [
+"Rationalising the denominator",
+"rationalise the denominator of a fraction, including a + b√c denominators"
+],
+"H1.4Bd": [
+"Surd equations and problems",
+"solve equations or problems (lengths, areas, volumes) with surds"
+],
+"H1.4C": [
+"Fractional and negative indices with numbers",
+"use index laws with integer, fractional and negative powers of numbers"
+],
+"F1.5A": [
+"Set notation",
+"list members of sets using ∪, ∩, ∈ and ∉"
+],
+"F1.5B": [
+"Using set notation",
+"use set notation to describe sets"
+],
+"F1.5C": [
+"Universal and empty sets",
+"use the universal set and the empty set"
+],
+"F1.5D": [
+"Complement of a set",
+"understand and use the complement of a set"
+],
+"F1.5E": [
+"Venn diagrams",
+"use Venn diagrams to represent sets"
+],
+"H1.5A": [
+"Sets in algebraic terms and subsets",
+"use sets defined algebraically, and subsets"
+],
+"H1.5Ba": [
+"Completing a Venn diagram",
+"complete a Venn diagram from information about numbers in sets"
+],
+"H1.5Bb": [
+"Venn diagrams with an unknown",
+"form and solve an equation from a Venn diagram"
+],
+"H1.5C": [
+"Number of elements n(A)",
+"use n(A) to find the number of elements in a set"
+],
+"F1.6B": [
+"One number as a percentage of another",
+"write one number as a percentage of another"
+],
+"F1.6D": [
+"Percentage multipliers",
+"use percentages as multipliers"
+],
+"F1.6Ea": [
+"Percentage increase and decrease",
+"increase or decrease an amount by a percentage, in context"
+],
+"F1.6Eb": [
+"Percentage change",
+"work out a percentage change, profit or loss"
+],
+"F1.6F": [
+"Reverse percentages",
+"find the original amount before a percentage increase or decrease"
+],
+"F1.6G": [
+"Compound interest and depreciation",
+"work out compound interest and depreciation"
+],
+"H1.6A": [
+"Repeated percentage change",
+"work out the effect of repeated percentage changes"
+],
+"H1.6B": [
+"Compound interest problems",
+"solve compound interest problems"
+],
+"F1.7A": [
+"Ratio notation",
+"write and simplify ratios, and link them to fractions"
+],
+"F1.7B": [
+"Sharing in a ratio",
+"divide a quantity in a given ratio"
+],
+"F1.7D": [
+"Direct proportion with numbers",
+"find an unknown quantity from quantities in direct proportion"
+],
+"F1.7E": [
+"Ratio and proportion problems",
+"solve word problems about ratio and proportion"
+],
+"F1.8C": [
+"Upper and lower bounds",
+"write down the upper and lower bounds of a rounded value"
+],
+"F1.8D": [
+"Estimation",
+"estimate the answer to a calculation"
+],
+"H1.8Aa": [
+"Bounds in a formula",
+"find the upper or lower bound of a value given by a formula"
+],
+"H1.8Ab": [
+"Bounds problems in context",
+"solve problems with bounds in context (shapes, speed, density)"
+],
+"F1.9Aa": [
+"Converting to and from standard form",
+"write numbers in standard form and as ordinary numbers"
+],
+"F1.9Ab": [
+"Calculating in standard form",
+"add, subtract, multiply and divide numbers in standard form"
+],
+"F1.9Ac": [
+"Standard form in context",
+"solve problems with standard form in context, e.g. from a table"
+],
+"H1.9A": [
+"Standard form problems",
+"solve problems involving standard form"
+],
+"F1.10B": [
+"Units of measure",
+"calculate with standard units of mass, length, area, volume and capacity"
+],
+"F1.10C": [
+"Time and money",
+"calculate with time and money"
+],
+"F2.1C": [
+"Zero power",
+"use a power of zero (x⁰ = 1)"
+],
+"F2.1Da": [
+"Multiplying and dividing powers",
+"multiply and divide powers of the same base, including finding a missing power"
+],
+"F2.1Db": [
+"Power of a power",
+"raise a power, or a term with a coefficient, to a power, e.g. (2x³y⁵)⁴"
+],
+"F2.1Dc": [
+"Dividing terms with powers",
+"simplify a quotient of terms with coefficients and powers, e.g. 15k⁴m³ ÷ 5km²"
+],
+"F2.1Dd": [
+"Equations with an unknown power",
+"find or express an unknown power when the bases differ or the answer is an expression, e.g. 2²ʸ × 2³ʸ⁺² = 4ⁿ"
+],
+"H2.1Aa": [
+"Fractional and negative powers",
+"simplify expressions with fractional or negative powers, e.g. (16x⁸y⁶)^½"
+],
+"H2.1Ab": [
+"Writing in the form axⁿ",
+"write an expression with fractional or negative powers in the form axⁿ"
+],
+"H2.1Ac": [
+"Finding an unknown power",
+"find an unknown power from fractional or negative powers"
+],
+"F2.2A": [
+"Substitution",
+"evaluate expressions by substituting values"
+],
+"F2.2C": [
+"Expanding single brackets",
+"multiply a single term over a bracket and simplify"
+],
+"F2.2D": [
+"Common factors",
+"factorise by taking out common factors"
+],
+"F2.2E": [
+"Expanding double brackets",
+"expand the product of two linear expressions"
+],
+"F2.2F": [
+"Factorising x² + bx + c",
+"factorise quadratics of the form x² + bx + c"
+],
+"H2.2A": [
+"Expanding three brackets",
+"expand the product of three linear expressions"
+],
+"H2.2Ba": [
+"Factorising ax² + bx + c",
+"factorise quadratics where the coefficient of x² is not 1"
+],
+"H2.2Bb": [
+"Difference of two squares",
+"factorise the difference of two squares, taking out a common factor first if needed"
+],
+"H2.2Ca": [
+"Adding and subtracting algebraic fractions",
+"write a sum or difference of algebraic fractions as a single fraction"
+],
+"H2.2Cb": [
+"Simplifying algebraic fractions",
+"simplify an algebraic fraction by factorising and cancelling"
+],
+"H2.2Cc": [
+"Multiplying and dividing algebraic fractions",
+"multiply or divide algebraic fractions, factorising first"
+],
+"H2.2Cd": [
+"Equations with algebraic fractions",
+"solve equations involving algebraic fractions"
+],
+"H2.2Ce": [
+"Combining formulae into a single fraction",
+"substitute one formula into another and simplify to a single fraction"
+],
+"H2.2Da": [
+"Completing the square: x² + bx + c",
+"write x² + bx + c in the form (x + p)² + q"
+],
+"H2.2Db": [
+"Completing the square: ax² + bx + c",
+"write ax² + bx + c in the form a(x + p)² + q"
+],
+"H2.2Dc": [
+"Completing the square: a − b(x − c)²",
+"write a quadratic with a negative x² term in the form a − b(x − c)²"
+],
+"H2.2Dd": [
+"Turning points from completed square",
+"use the completed square to find a turning point or line of symmetry, or sketch the curve"
+],
+"H2.2E": [
+"Algebraic proof",
+"prove results about numbers using algebra"
+],
+"F2.3C": [
+"Substituting into formulae",
+"substitute values into formulae"
+],
+"F2.3E": [
+"Deriving formulae",
+"derive a formula or expression"
+],
+"F2.3F": [
+"Changing the subject (once)",
+"change the subject where it appears once"
+],
+"H2.3Aa": [
+"Changing the subject (twice)",
+"change the subject where it appears twice, by factorising"
+],
+"H2.3Ab": [
+"Changing the subject (powers and roots)",
+"change the subject where it is squared, cubed or under a root"
+],
+"F2.4Aa": [
+"Linear equations with brackets",
+"solve linear equations with brackets or the unknown on both sides"
+],
+"F2.4Ab": [
+"Linear equations with a fraction",
+"solve linear equations with one fraction"
+],
+"F2.4Ac": [
+"Linear equations with two fractions",
+"solve linear equations with two or more fractions"
+],
+"F2.4B": [
+"Forming linear equations",
+"set up and solve linear equations from a context"
+],
+"H2.5Aa": [
+"Direct proportion",
+"set up and use direct proportion, including to a square, cube or root"
+],
+"H2.5Ab": [
+"Inverse proportion",
+"set up and use inverse proportion, including to a square or cube"
+],
+"H2.5Ac": [
+"Linked proportions",
+"combine two proportion relationships"
+],
+"F2.6A": [
+"Simultaneous linear equations",
+"solve two linear simultaneous equations"
+],
+"H2.6B": [
+"Simultaneous equations graphically",
+"interpret the solution as the intersection of two lines"
+],
+"F2.7A": [
+"Solving quadratics by factorising",
+"solve x² + bx + c = 0 by factorising"
+],
+"H2.7A": [
+"Equations leading to a quadratic",
+"solve equations (with indices or algebraic fractions) that rearrange to a quadratic, by factorising"
+],
+"H2.7Ba": [
+"The quadratic formula",
+"solve quadratic equations with the quadratic formula"
+],
+"H2.7Bb": [
+"Solving by completing the square",
+"solve quadratic equations by completing the square"
+],
+"H2.7C": [
+"Forming quadratic equations",
+"form and solve quadratic equations from a context"
+],
+"H2.7D": [
+"Linear and quadratic simultaneous equations",
+"solve simultaneous equations, one linear and one quadratic"
+],
+"F2.8A": [
+"Integers satisfying an inequality",
+"list the integers that satisfy an inequality"
+],
+"F2.8B": [
+"Inequalities on a number line",
+"show or read an inequality on a number line"
+],
+"F2.8Ca": [
+"Solving linear inequalities",
+"solve a linear inequality"
+],
+"F2.8Cb": [
+"Double inequalities",
+"solve a double inequality, or list the integers it allows"
+],
+"F2.8D": [
+"Drawing lines for regions",
+"draw the lines x = a, y = b and x + y = c"
+],
+"F2.8Ea": [
+"Shading a region",
+"shade the region satisfied by a set of inequalities"
+],
+"F2.8Eb": [
+"Inequalities for a shaded region",
+"write the inequalities that describe a shaded region"
+],
+"H2.8Aa": [
+"Solving quadratic inequalities",
+"solve a quadratic inequality"
+],
+"H2.8Ab": [
+"Forming quadratic inequalities",
+"form and solve a quadratic inequality from a context"
+],
+"H2.8B": [
+"Harder regions",
+"find the inequalities for harder regions"
+],
+"F3.1A": [
+"Generating sequences",
+"generate terms of a sequence from a rule"
+],
+"F3.1C": [
+"nth term of an arithmetic sequence",
+"find the nth term of an arithmetic sequence"
+],
+"H3.1A": [
+"First term and common difference",
+"use the first term and common difference of an arithmetic sequence"
+],
+"H3.1Ca": [
+"Sum of an arithmetic series",
+"find the sum of a number of terms of an arithmetic series"
+],
+"H3.1Cb": [
+"Unknowns from a given sum",
+"find the first term, common difference or number of terms when a sum is given"
+],
+"H3.1Cc": [
+"Arithmetic series in context",
+"solve problems in context with arithmetic series (savings, polygon angles, multiples)"
+],
+"H3.2B": [
+"Function notation",
+"use function notation to evaluate functions"
+],
+"H3.2Ca": [
+"Values excluded from a domain",
+"find the value that must be excluded from the domain of a function"
+],
+"H3.2Cb": [
+"Domain and range",
+"state the domain or range of a function or its inverse"
+],
+"H3.2Da": [
+"Composite functions",
+"evaluate or find composite functions fg(x)"
+],
+"H3.2Db": [
+"Equations with composite functions",
+"solve equations or inequalities involving composite functions"
+],
+"H3.2Dc": [
+"Inverse functions",
+"find the inverse of a function"
+],
+"H3.2Dd": [
+"Inverse of a quadratic function",
+"find the inverse of a quadratic function with a restricted domain, by completing the square"
+],
+"F3.3A": [
+"Interpreting graphs",
+"interpret information from linear and non-linear graphs"
+],
+"F3.3E": [
+"Midpoint of a line segment",
+"find the midpoint of a line segment"
+],
+"F3.3G": [
+"Gradient of a line",
+"find the gradient of a straight line"
+],
+"F3.3Ha": [
+"Gradient and y-intercept",
+"find the gradient and y-intercept from the equation of a line"
+],
+"F3.3Hb": [
+"Finding the equation of a line",
+"find the equation of a line from a graph, a gradient and a point, or two points"
+],
+"F3.3I": [
+"Plotting linear and quadratic graphs",
+"complete a table of values and plot linear and quadratic graphs"
+],
+"H3.3Aa": [
+"Plotting cubic and reciprocal graphs",
+"complete a table and draw cubic or reciprocal graphs"
+],
+"H3.3Ab": [
+"Recognising graphs",
+"match equations to the shapes of their graphs"
+],
+"H3.3Ac": [
+"Trigonometric graphs",
+"sketch and use graphs of sin, cos and tan"
+],
+"H3.3Ba": [
+"Transforming points",
+"find the coordinates of the image of a point (such as a turning point) under a transformation"
+],
+"H3.3Bb": [
+"Sketching transformed graphs",
+"draw or sketch the graph of a transformed function"
+],
+"H3.3Bc": [
+"Transforming trig graphs",
+"draw or use transformations of trigonometric graphs"
+],
+"H3.3Bd": [
+"Equation of a transformed curve",
+"find the equation of a curve after a translation or other transformation"
+],
+"H3.3Ca": [
+"Trig graphs: finding a, b and c",
+"find the constants in y = a sin(bx + c) + d type graphs"
+],
+"H3.3Cb": [
+"Describing transformations",
+"describe a transformation of a function algebraically"
+],
+"H3.3D": [
+"Gradients of curves",
+"find the gradient of a non-linear graph"
+],
+"H3.3E": [
+"Intersections of graphs",
+"find where a line and a curve intersect, and solve equations using graphs"
+],
+"H3.3F": [
+"Gradient from two points",
+"find the gradient of a line through two points"
+],
+"H3.3Ga": [
+"Parallel and perpendicular lines",
+"find gradients and equations of parallel and perpendicular lines"
+],
+"H3.3Gb": [
+"Coordinate geometry of shapes",
+"solve problems with lines and shapes (triangles, kites, squares, circles) on coordinate axes"
+],
+"H3.4B": [
+"Differentiation",
+"differentiate integer powers of x"
+],
+"H3.4Ca": [
+"Gradient at a point",
+"find the gradient at a point, or the points where the gradient has a given value"
+],
+"H3.4Cb": [
+"Turning points",
+"find stationary or turning points"
+],
+"H3.4Cc": [
+"Increasing and decreasing",
+"find where a curve has a positive or negative gradient"
+],
+"H3.4Cd": [
+"Optimisation",
+"find a maximum or minimum value in a practical problem"
+],
+"H3.4Ce": [
+"Tangents",
+"find tangents, or use that a line is a tangent"
+],
+"H3.4E": [
+"Kinematics",
+"use calculus for displacement, velocity and acceleration"
+],
+"F4.1B": [
+"Angles and parallel lines",
+"use angle facts for intersecting lines, parallel lines and straight lines"
+],
+"F4.1C": [
+"Angles in a triangle",
+"use the angle sum and exterior angle of a triangle"
+],
+"F4.1D": [
+"Types of triangle",
+"use angle properties of isosceles, equilateral and right-angled triangles"
+],
+"F4.2D": [
+"Angles in regular polygons",
+"calculate interior and exterior angles of regular polygons"
+],
+"F4.2E": [
+"Angle sum of polygons",
+"use the angle sum of a polygon"
+],
+"F4.4D": [
+"Bearings",
+"use three-figure bearings"
+],
+"F4.4F": [
+"Speed, distance and time",
+"use average speed = distance ÷ time"
+],
+"F4.4Ga": [
+"Density",
+"use density = mass ÷ volume"
+],
+"F4.4Gb": [
+"Pressure",
+"use pressure = force ÷ area"
+],
+"F4.4Gc": [
+"Converting speed units",
+"convert between km/h and m/s"
+],
+"F4.5C": [
+"Scale drawings",
+"solve problems using scale drawings"
+],
+"F4.5Da": [
+"Perpendicular bisector",
+"construct the perpendicular bisector of a line"
+],
+"F4.5Db": [
+"Angle bisector",
+"construct the bisector of an angle"
+],
+"F4.6A": [
+"Parts of a circle",
+"use the terms centre, radius, chord, diameter, tangent, arc, sector and segment"
+],
+"F4.6B": [
+"Chord and tangent properties",
+"use chord and tangent properties of circles"
+],
+"H4.6A": [
+"Intersecting chords",
+"use the intersecting chord properties"
+],
+"H4.6C": [
+"Circle theorems",
+"use the angle properties of circles (circle theorems)"
+],
+"F4.8A": [
+"Pythagoras' theorem",
+"use Pythagoras' theorem in two dimensions"
+],
+"F4.8Ba": [
+"Trigonometry: finding a side",
+"use sin, cos or tan to find a length"
+],
+"F4.8Bb": [
+"Trigonometry: finding an angle",
+"use sin, cos or tan to find an angle"
+],
+"F4.8C": [
+"Trigonometry problems in 2D",
+"use trigonometry to solve problems in two dimensions"
+],
+"H4.8B": [
+"Angles of elevation and depression",
+"use angles of elevation and depression"
+],
+"H4.8Ca": [
+"Sine and cosine rules",
+"use the sine or cosine rule in a triangle"
+],
+"H4.8Cb": [
+"Sine and cosine rules in problems",
+"use the sine and cosine rules in bearings or multi-step problems"
+],
+"H4.8D": [
+"Pythagoras in 3D",
+"use Pythagoras' theorem in three dimensions"
+],
+"H4.8E": [
+"Area of a triangle: ½ab sin C",
+"use ½ab sin C for the area of a triangle"
+],
+"H4.8Fa": [
+"Angle between a line and a plane",
+"find the angle between a line and a plane"
+],
+"H4.8Fb": [
+"3D trigonometry",
+"find lengths or other angles in 3D shapes"
+],
+"F4.9A": [
+"Converting length and area units",
+"convert between metric units of length and area"
+],
+"F4.9C": [
+"Area of triangles and rectangles",
+"find areas of shapes made from triangles and rectangles"
+],
+"F4.9D": [
+"Area of parallelograms and trapezia",
+"find the area of parallelograms and trapezia"
+],
+"F4.9E": [
+"Circles: circumference and area",
+"find circumferences and areas of circles and parts of circles"
+],
+"H4.9Aa": [
+"Arc length and sector perimeter",
+"find arc lengths and perimeters of sectors"
+],
+"H4.9Ab": [
+"Area of a sector",
+"find the area of a sector, or the radius or angle from it"
+],
+"H4.9Ac": [
+"Segments and shaded regions",
+"find areas of segments and shaded regions involving sectors"
+],
+"F4.10C": [
+"Surface area of prisms",
+"find the surface area of shapes made from triangles and rectangles"
+],
+"F4.10D": [
+"Surface area of a cylinder",
+"find the surface area of a cylinder"
+],
+"F4.10E": [
+"Volume of prisms and cylinders",
+"find the volume of prisms, cuboids and cylinders"
+],
+"F4.10F": [
+"Converting volume units",
+"convert between units of volume"
+],
+"H4.10Aa": [
+"Spheres and hemispheres",
+"find the surface area and volume of spheres and hemispheres"
+],
+"H4.10Ab": [
+"Cones and frustums",
+"find the surface area and volume of cones and frustums"
+],
+"H4.10Ac": [
+"Composite solids",
+"find the surface area and volume of solids made from spheres, cones and cylinders"
+],
+"F4.11Aa": [
+"Similar shapes: lengths",
+"find lengths in similar shapes"
+],
+"F4.11Ab": [
+"Similar triangles with parallel lines",
+"find lengths in similar triangles formed by parallel lines"
+],
+"F4.11B": [
+"Maps and scale drawings",
+"use and interpret maps and scale drawings"
+],
+"H4.11A": [
+"Areas of similar shapes",
+"use the fact that areas of similar shapes are in the ratio of the squares of their lengths"
+],
+"H4.11B": [
+"Volumes of similar shapes",
+"use the fact that volumes of similar shapes are in the ratio of the cubes of their lengths"
+],
+"H4.11C": [
+"Similar areas and volumes problems",
+"solve problems with areas and volumes of similar shapes"
+],
+"H5.1Da": [
+"Column vectors",
+"add and subtract column vectors and multiply them by a scalar"
+],
+"H5.1Db": [
+"Vectors in diagrams",
+"write vectors in diagrams in terms of a and b"
+],
+"H5.1E": [
+"Magnitude of a vector",
+"find the magnitude of a vector"
+],
+"H5.1Ga": [
+"Vector proof",
+"use vectors to prove that points lie on a straight line or that lines are parallel"
+],
+"H5.1Gb": [
+"Vector methods: ratios and unknowns",
+"use vectors to find a ratio or an unknown scalar"
+],
+"F5.2B": [
+"Rotation",
+"rotate a shape about a point"
+],
+"F5.2E": [
+"Reflection",
+"reflect a shape in a mirror line"
+],
+"F5.2G": [
+"Translation",
+"translate a shape"
+],
+"F5.2H": [
+"Column vectors in translations",
+"use column vectors to describe translations"
+],
+"F5.2L": [
+"Enlargement",
+"enlarge a shape by a scale factor"
+],
+"F5.2M": [
+"Describing transformations",
+"describe a transformation fully"
+],
+"F6.1C": [
+"Interpreting statistical diagrams",
+"interpret statistical diagrams"
+],
+"H6.1Aa": [
+"Drawing histograms",
+"draw or complete a histogram"
+],
+"H6.1Ab": [
+"Interpreting histograms",
+"use a histogram to find frequencies and estimates"
+],
+"H6.1Ac": [
+"Probability from a histogram",
+"estimate a probability from a histogram"
+],
+"H6.1Ba": [
+"Cumulative frequency tables",
+"complete a cumulative frequency table"
+],
+"H6.1Bb": [
+"Drawing cumulative frequency graphs",
+"draw a cumulative frequency graph"
+],
+"H6.1Ca": [
+"Estimates from cumulative frequency",
+"use a cumulative frequency graph to estimate numbers or percentages"
+],
+"H6.1Cb": [
+"Probability from cumulative frequency",
+"estimate a probability from a cumulative frequency graph"
+],
+"F6.2Ba": [
+"Finding missing values from averages",
+"find unknown values from a given mode, median, range or mean of one list"
+],
+"F6.2Bb": [
+"Combined and new means",
+"use totals from given means to find a combined, new or missing mean"
+],
+"F6.2Bc": [
+"Averages from a frequency table",
+"find averages from a discrete frequency table"
+],
+"F6.2C": [
+"Mean from grouped data",
+"estimate the mean from grouped data"
+],
+"F6.2D": [
+"Modal class",
+"find the modal class of grouped data"
+],
+"H6.2A": [
+"Median from cumulative frequency",
+"estimate the median from a cumulative frequency graph"
+],
+"H6.2B": [
+"Measures of spread",
+"understand and compare measures of spread"
+],
+"H6.2C": [
+"Interquartile range from data",
+"find the interquartile range of a list of data"
+],
+"H6.2D": [
+"Interquartile range from cumulative frequency",
+"estimate the interquartile range from a cumulative frequency graph"
+],
+"F6.3C": [
+"Theoretical probability",
+"use probabilities from theoretical models"
+],
+"F6.3D": [
+"Probability from a Venn diagram",
+"find probabilities from a Venn diagram"
+],
+"F6.3E": [
+"Sample spaces",
+"use sample spaces and events"
+],
+"F6.3G": [
+"Relative frequency",
+"estimate probabilities from collected data"
+],
+"F6.3H": [
+"Probability of an event not happening",
+"use P(not A) = 1 − P(A)"
+],
+"F6.3I": [
+"Mutually exclusive events",
+"add probabilities of mutually exclusive events"
+],
+"F6.3J": [
+"Expected frequency",
+"work out an expected frequency"
+],
+"H6.3A": [
+"Tree diagrams",
+"complete and use a probability tree diagram"
+],
+"H6.3B": [
+"Independent events",
+"work out probabilities of independent events"
+],
+"H6.3Ca": [
+"Dependent events",
+"work out probabilities of dependent events, including objects taken without replacement"
+],
+"H6.3Cb": [
+"Conditional probability from given information",
+"find a conditional probability from a Venn diagram, table or given condition"
+],
+"H6.3Cc": [
+"Probability problems with an unknown",
+"form and solve an equation from a probability problem"
+],
+"H6.3D": [
+"Probability problems",
+"apply probability to simple problems"
+]
+}
