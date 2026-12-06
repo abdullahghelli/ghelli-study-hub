@@ -182,6 +182,13 @@
   ],
   "sub": "P8.8a"
  },
+ "9ma0-p1-qp-jun2018-q11a": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1b"
+ },
  "9ma0-p1-qp-jun2018-q11b": {
   "spec": [
    "P4.1"
@@ -1304,6 +1311,13 @@
   "needs": [],
   "note": "Sector and segment areas in radians",
   "sub": "P5.1b"
+ },
+ "9ma0-p1-qp-jun2024-q12a": {
+  "spec": [
+   "P5.6"
+  ],
+  "needs": [],
+  "sub": "P5.6b"
  },
  "9ma0-p1-qp-jun2024-q12b": {
   "spec": [
@@ -2748,6 +2762,13 @@
   "note": "Minimum value using (a)'s surface area expression",
   "sub": "P7.3d"
  },
+ "9ma0-p2-qp-jun2019-q14a": {
+  "spec": [
+   "P8.5"
+  ],
+  "needs": [],
+  "sub": "P8.5a"
+ },
  "9ma0-p2-qp-jun2019-q14b": {
   "spec": [
    "P8.8"
@@ -2950,6 +2971,13 @@
   "needs": [],
   "note": "Parallel condition then magnitude; p is an answer",
   "sub": "P10.3b"
+ },
+ "9ma0-p2-qp-jun2022-q14a": {
+  "spec": [
+   "P2.10"
+  ],
+  "needs": [],
+  "sub": "P2.10"
  },
  "9ma0-p2-qp-jun2022-q14b": {
   "spec": [
@@ -3478,6 +3506,13 @@
   ],
   "needs": [],
   "sub": "P8.5b"
+ },
+ "9ma0-p2-qp-jun2024-q12a": {
+  "spec": [
+   "P2.10"
+  ],
+  "needs": [],
+  "sub": "P2.10"
  },
  "9ma0-p2-qp-jun2024-q12b": {
   "spec": [
@@ -4401,6 +4436,13 @@
    "b"
   ],
   "sub": "P8.8b"
+ },
+ "9ma0-p2-qp-nov2021-q15a": {
+  "spec": [
+   "P5.6"
+  ],
+  "needs": [],
+  "sub": "P5.6b"
  },
  "9ma0-p2-qp-nov2021-q15b": {
   "spec": [
@@ -5857,6 +5899,13 @@
    "c"
   ],
   "sub": "S4.2b"
+ },
+ "9ma0-p31-qp-nov2021-q1a": {
+  "spec": [
+   "S1.1"
+  ],
+  "needs": [],
+  "sub": "S1.1b"
  },
  "9ma0-p31-qp-nov2021-q1b": {
   "spec": [

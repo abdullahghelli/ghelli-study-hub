@@ -54,6 +54,13 @@
   "needs": [],
   "sub": "P6.4b"
  },
+ "8ma0-p1-qp-jun2018-q6a": {
+  "spec": [
+   "P2.11"
+  ],
+  "needs": [],
+  "sub": "P2.11b"
+ },
  "8ma0-p1-qp-jun2018-q6b": {
   "spec": [
    "P2.11",
@@ -148,6 +155,13 @@
   ],
   "needs": [],
   "sub": "P7.1a"
+ },
+ "8ma0-p1-qp-jun2018-q11a": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1a"
  },
  "8ma0-p1-qp-jun2018-q11b": {
   "spec": [
@@ -598,6 +612,13 @@
   ],
   "needs": [],
   "sub": "P4.1a"
+ },
+ "8ma0-p1-qp-jun2022-q7a": {
+  "spec": [
+   "P2.6"
+  ],
+  "needs": [],
+  "sub": "P2.6b"
  },
  "8ma0-p1-qp-jun2022-q7b": {
   "spec": [
