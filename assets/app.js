@@ -1086,7 +1086,7 @@
   const whole = it => it.part ? data.items.find(x => x.src === it.src && x.q === it.q && !x.part) : it;
   const pick = it => { const w = whole(it); if (!w || !(w.parts || []).length) return null;
     const sel = it.part ? [it.part] : partsSel[it.id]; if (!sel || !w.parts.some(p => sel.includes(p.l))) return null;
-    /* shown: a part card also shows the earlier parts it needs, as the card does (not ones from a topic taught later) */
+    /* shown: a part card also shows the earlier parts it needs, as the card does */
     const show = it.part ? [...qbCtxParts(it, data), it.part] : sel;
     return { w, sel, show }; };
   const ref = it => { const pk = pick(it);
@@ -1631,18 +1631,9 @@
      a crop of it (a part, or a question's opening lines, cut from the whole question), top and bottom per 1000 of its height.
      As shown: { src, n, h (shown height per 1000 of width), full (the whole picture's), crop, ctx } */
   const qbPic = (src, [n, h, top, bot, cov], extra) => ({ src, n, full: h, h: top == null ? h : h * (bot - top) / 1000, crop: top == null ? null : [top, bot], cov: cov || null, ...extra });
-  /* the earlier parts a part card needs and shows: each, unless it belongs to a topic taught later than the card's own
-     (a part with a card of its own has that card's topic; any other part, the whole question's) */
-  function qbCtxParts(it, data) {
-    const need = (it.ctx && it.ctx.parts) || []; if (!need.length) return [];
-    const order = id => data.topics.findIndex(t => t.id === id), mine = order(it.topic), w = qbWholeOf(it, data);
-    if (mine < 0 || !w) return need;
-    return need.filter(l => {
-      const card = data.items.find(x => x.src === it.src && x.q === it.q && x.part === l);
-      const k = order(card ? card.topic : w.topic);
-      return k < 0 || k <= mine;
-    });
-  }
+  /* the earlier parts a part card needs ("Hence", "Using your answer to (a)"): always shown, whatever their topic,
+     since the part can't be answered without them */
+  function qbCtxParts(it, data) { return (it.ctx && it.ctx.parts) || []; }
   /* a question's pictures, in order (a part card: the question's opening lines, any earlier part it needs, then itself) */
   function qbPics(it, data) {
     if (it.pq) return it.pq.map(r => qbPic(it.src, r));
@@ -1867,7 +1858,6 @@
       const cssW = el.clientWidth || 700, dpr = Math.min(window.devicePixelRatio || 1, 2), scale = cssW / (x1 - x0);
       const done = await window.Viewer.withDoc(it.src, async doc => {
         const cx0 = it.ctx ? it.ctx.start : -1, cx1 = it.ctx ? it.ctx.start + it.ctx.n : -1;
-        /* earlier parts from a topic taught later are left out (qbCtxParts): their pieces of the paper are skipped */
         const shown = qbCtxParts(it, data), wq = qbWholeOf(it, data);
         const ctxOf = ([pn, y0]) => { const p = ((wq && wq.parts) || []).find(p => (p.s || []).some(([q, a]) => q === pn && Math.abs(a - y0) < 0.5)); return p ? p.l : null; };
         let labelled = false;
