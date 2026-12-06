@@ -48,6 +48,8 @@ def main(code):
         GROUP["I"] = "ig"
     tid = lambda c: topic_of.get((GROUP[c[0]], int(c[1:].split(".")[0])))
     wholes = [it for it in d["items"] if not it.get("part")]
+    # part cards keep the answer pictures tools/qimg/cut.py gave them (a part card new to the bank has none yet)
+    old_pa = {it["id"]: it["pa"] for it in d["items"] if it.get("part") and it.get("pa")}
     items, missing = [], []
     for w in wholes:
         labs = [p["l"] for p in w.get("parts") or []]
@@ -97,8 +99,9 @@ def main(code):
                 pi.update(msPage=mp[0], msY=mp[1])
             if sub:
                 pi["sub"] = [sub[w["id"] + l]]
-            # its answer pictures are its own part of the whole question's (tools/qimg/cut.py gives them both)
-            pa = ((w.get("pp") or {}).get(l) or {}).get("a")
+            # its answer pictures: as cut before, else its own part of the whole question's answer, else the whole
+            # question's answer (until tools/qimg/cut.py next cuts the bank)
+            pa = old_pa.get(pi["id"]) or ((w.get("pp") or {}).get(l) or {}).get("a") or w.get("pa")
             if pa:
                 pi["pa"] = pa
             items.append(pi)
