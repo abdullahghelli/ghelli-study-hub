@@ -311,12 +311,19 @@
   ],
   "sub": "P7.3c"
  },
- "9ma0-p1-qp-jun2019-q4": {
+ "9ma0-p1-qp-jun2019-q4a": {
   "spec": [
    "P4.1"
   ],
   "needs": [],
   "sub": "P4.1b"
+ },
+ "9ma0-p1-qp-jun2019-q4b": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1c"
  },
  "9ma0-p1-qp-jun2019-q5a": {
   "spec": [
@@ -345,7 +352,7 @@
   ],
   "sub": "P2.9a"
  },
- "9ma0-p1-qp-jun2019-q6": {
+ "9ma0-p1-qp-jun2019-q6a": {
   "spec": [
    "P5.7",
    "P5.6",
@@ -353,6 +360,13 @@
   ],
   "needs": [],
   "sub": "P5.7a"
+ },
+ "9ma0-p1-qp-jun2019-q6b": {
+  "spec": [
+   "P5.7"
+  ],
+  "needs": [],
+  "sub": "P5.7b"
  },
  "9ma0-p1-qp-jun2019-q7a": {
   "spec": [
@@ -586,14 +600,21 @@
   "note": "Distance from origin via centre and radius; centre is an answer",
   "sub": "P3.2d"
  },
- "9ma0-p1-qp-jun2022-q4": {
+ "9ma0-p1-qp-jun2022-q4a": {
+  "spec": [
+   "P8.4"
+  ],
+  "needs": [],
+  "sub": "P8.4"
+ },
+ "9ma0-p1-qp-jun2022-q4b": {
   "spec": [
    "P8.4",
+   "P8.3",
    "P8.2",
    "P6.4"
   ],
   "needs": [],
-  "note": "Limit of sum as integral, integrate 2/x, log laws",
   "sub": "P8.4"
  },
  "9ma0-p1-qp-jun2022-q5a": {
@@ -1119,12 +1140,19 @@
   "needs": [],
   "sub": "P2.6a"
  },
- "9ma0-p1-qp-jun2024-q2": {
+ "9ma0-p1-qp-jun2024-q2a": {
   "spec": [
    "P4.1"
   ],
   "needs": [],
   "sub": "P4.1b"
+ },
+ "9ma0-p1-qp-jun2024-q2b": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1c"
  },
  "9ma0-p1-qp-jun2024-q3a": {
   "spec": [
@@ -1346,14 +1374,23 @@
   "note": "Solve trig equation in model and evaluate other model",
   "sub": "P5.9"
  },
- "9ma0-p1-qp-jun2024-q13": {
+ "9ma0-p1-qp-jun2024-q13a": {
   "spec": [
    "P8.5",
    "P5.6",
-   "P8.2"
+   "P5.5"
   ],
   "needs": [],
   "sub": "P8.5a"
+ },
+ "9ma0-p1-qp-jun2024-q13b": {
+  "spec": [
+   "P8.3",
+   "P8.2",
+   "P5.6"
+  ],
+  "needs": [],
+  "sub": "P8.3a"
  },
  "9ma0-p1-qp-jun2024-q14a": {
   "spec": [
@@ -1467,11 +1504,19 @@
   "note": "'Hence prove' via discriminant of Q(x) from (a)",
   "sub": "P2.3b"
  },
- "9ma0-p1-qp-jun2025-q5": {
+ "9ma0-p1-qp-jun2025-q5a": {
+  "spec": [
+   "P8.4"
+  ],
+  "needs": [],
+  "sub": "P8.4"
+ },
+ "9ma0-p1-qp-jun2025-q5b": {
   "spec": [
    "P8.4",
    "P8.3",
-   "P8.2"
+   "P8.2",
+   "P2.1"
   ],
   "needs": [],
   "sub": "P8.4"
@@ -1710,14 +1755,20 @@
   "note": "Hence integrate cosec^2 and apply limits",
   "sub": "P8.3b"
  },
- "9ma0-p1-qp-nov2020-q1": {
+ "9ma0-p1-qp-nov2020-q1a": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1b"
+ },
+ "9ma0-p1-qp-nov2020-q1b": {
   "spec": [
    "P4.1",
    "P2.2"
   ],
   "needs": [],
-  "note": "Binomial expansion and approximation for root 5",
-  "sub": "P4.1b"
+  "sub": "P4.1c"
  },
  "9ma0-p1-qp-nov2020-q2": {
   "spec": [
@@ -1844,15 +1895,21 @@
   "note": "Range of transformed functions",
   "sub": "P2.8a"
  },
- "9ma0-p1-qp-nov2020-q10": {
+ "9ma0-p1-qp-nov2020-q10a": {
   "spec": [
-   "P8.6",
-   "P8.5",
-   "P2.10",
-   "P8.3"
+   "P8.5"
   ],
   "needs": [],
-  "note": "Substitution, partial fractions, ln integration, limits",
+  "sub": "P8.5a"
+ },
+ "9ma0-p1-qp-nov2020-q10b": {
+  "spec": [
+   "P8.6",
+   "P2.10",
+   "P8.3",
+   "P6.4"
+  ],
+  "needs": [],
   "sub": "P8.6"
  },
  "9ma0-p1-qp-nov2020-q11a": {
@@ -2274,14 +2331,19 @@
   "needs": [],
   "sub": "P10.4"
  },
- "9ma0-p2-qp-jun2018-q3": {
+ "9ma0-p2-qp-jun2018-q3a": {
   "spec": [
-   "P2.7",
    "P1.1",
    "P2.2"
   ],
   "needs": [],
-  "note": "Counter-example with surds; modulus graph",
+  "sub": "P1.1b"
+ },
+ "9ma0-p2-qp-jun2018-q3b": {
+  "spec": [
+   "P2.7"
+  ],
+  "needs": [],
   "sub": "P2.7c"
  },
  "9ma0-p2-qp-jun2018-q4": {
@@ -2434,17 +2496,23 @@
   "note": "Prove decreasing via derivative of (a)'s partial fractions",
   "sub": "P7.4a"
  },
- "9ma0-p2-qp-jun2018-q12": {
+ "9ma0-p2-qp-jun2018-q12a": {
   "spec": [
    "P5.8",
-   "P5.7",
    "P5.6",
-   "P5.5",
-   "P1.1"
+   "P5.5"
   ],
   "needs": [],
-  "note": "Prove identity then hence solve trig equation",
   "sub": "P5.8"
+ },
+ "9ma0-p2-qp-jun2018-q12b": {
+  "spec": [
+   "P5.7",
+   "P5.5",
+   "P5.6"
+  ],
+  "needs": [],
+  "sub": "P5.7a"
  },
  "9ma0-p2-qp-jun2018-q13": {
   "spec": [
@@ -2722,17 +2790,20 @@
   "note": "Long-term behaviour of (c)'s iteration: periodic",
   "sub": "P9.2b"
  },
- "9ma0-p2-qp-jun2019-q12": {
+ "9ma0-p2-qp-jun2019-q12a": {
   "spec": [
    "P5.8",
-   "P5.6",
-   "P5.7",
-   "P5.4",
-   "P1.1"
+   "P5.6"
   ],
   "needs": [],
-  "note": "Prove cot identity then solve",
   "sub": "P5.8"
+ },
+ "9ma0-p2-qp-jun2019-q12b": {
+  "spec": [
+   "P5.7"
+  ],
+  "needs": [],
+  "sub": "P5.7a"
  },
  "9ma0-p2-qp-jun2019-q13a": {
   "spec": [
@@ -2792,10 +2863,16 @@
   "needs": [],
   "sub": "P2.7c"
  },
- "9ma0-p2-qp-jun2022-q2": {
+ "9ma0-p2-qp-jun2022-q2a": {
   "spec": [
-   "P6.5",
    "P6.1"
+  ],
+  "needs": [],
+  "sub": "P6.1"
+ },
+ "9ma0-p2-qp-jun2022-q2b": {
+  "spec": [
+   "P6.5"
   ],
   "needs": [],
   "sub": "P6.5"
@@ -2864,12 +2941,19 @@
   "needs": [],
   "sub": "P9.3"
  },
- "9ma0-p2-qp-jun2022-q7": {
+ "9ma0-p2-qp-jun2022-q7a": {
   "spec": [
    "P4.1"
   ],
   "needs": [],
   "sub": "P4.1b"
+ },
+ "9ma0-p2-qp-jun2022-q7b": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1c"
  },
  "9ma0-p2-qp-jun2022-q8": {
   "spec": [
@@ -3167,7 +3251,14 @@
   "note": "Normal at point; derivative is answer only",
   "sub": "P7.5a"
  },
- "9ma0-p2-qp-jun2023-q8": {
+ "9ma0-p2-qp-jun2023-q8a": {
+  "spec": [
+   "P5.6"
+  ],
+  "needs": [],
+  "sub": "P5.6b"
+ },
+ "9ma0-p2-qp-jun2023-q8b": {
   "spec": [
    "P5.6",
    "P4.4"
@@ -3969,13 +4060,20 @@
   "note": "Position vectors and scalar multiples",
   "sub": "P10.5b"
  },
- "9ma0-p2-qp-nov2020-q3": {
+ "9ma0-p2-qp-nov2020-q3a": {
   "spec": [
-   "P6.4",
-   "P6.3"
+   "P6.4"
   ],
   "needs": [],
-  "note": "Log laws; log of negative undefined",
+  "sub": "P6.4b"
+ },
+ "9ma0-p2-qp-nov2020-q3b": {
+  "spec": [
+   "P6.4",
+   "P6.3",
+   "P2.3"
+  ],
+  "needs": [],
   "sub": "P6.4b"
  },
  "9ma0-p2-qp-nov2020-q4": {
@@ -3993,14 +4091,23 @@
   "needs": [],
   "sub": "P6.5"
  },
- "9ma0-p2-qp-nov2020-q6": {
+ "9ma0-p2-qp-nov2020-q6a": {
   "spec": [
-   "P8.3",
-   "P2.6",
-   "P8.2"
+   "P2.6"
   ],
   "needs": [],
-  "sub": "P8.3a"
+  "sub": "P2.6c"
+ },
+ "9ma0-p2-qp-nov2020-q6b": {
+  "spec": [
+   "P8.6",
+   "P8.3",
+   "P2.6",
+   "P8.2",
+   "P6.4"
+  ],
+  "needs": [],
+  "sub": "P8.6"
  },
  "9ma0-p2-qp-nov2020-q7a": {
   "spec": [
@@ -4381,13 +4488,21 @@
   ],
   "sub": "P2.9a"
  },
- "9ma0-p2-qp-nov2021-q12": {
+ "9ma0-p2-qp-nov2021-q12a": {
   "spec": [
-   "P8.5",
-   "P8.3"
+   "P8.5"
   ],
   "needs": [],
   "sub": "P8.5a"
+ },
+ "9ma0-p2-qp-nov2021-q12b": {
+  "spec": [
+   "P8.3",
+   "P8.2",
+   "P6.4"
+  ],
+  "needs": [],
+  "sub": "P8.3a"
  },
  "9ma0-p2-qp-nov2021-q13a": {
   "spec": [

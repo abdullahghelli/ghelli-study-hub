@@ -1,0 +1,638 @@
+{
+ "cp:1.1a": [
+  "Induction for sums of series",
+  "prove by induction a formula for the sum of a series"
+ ],
+ "cp:1.1b": [
+  "Induction for divisibility",
+  "prove by induction that an expression in n is divisible by a given integer"
+ ],
+ "cp:1.1c": [
+  "Induction for matrix powers",
+  "prove by induction a general formula for the nth power of a matrix"
+ ],
+ "cp:1.1d": [
+  "Induction in other contexts",
+  "prove by induction a result in another context, such as a formula for the nth derivative"
+ ],
+ "cp:2.1": [
+  "Solving cubics and quartics",
+  "solve quadratic, cubic and quartic equations with real coefficients given enough information about a root or factor"
+ ],
+ "cp:2.2": [
+  "Complex arithmetic",
+  "add, subtract, multiply and divide complex numbers in the form x + iy, using real and imaginary parts"
+ ],
+ "cp:2.3a": [
+  "Using the complex conjugate",
+  "use z* and properties such as zz* = |z|² to simplify expressions and find complex numbers z (no polynomial involved)"
+ ],
+ "cp:2.3b": [
+  "Conjugate pairs of roots",
+  "use the fact that non-real roots of a polynomial with real coefficients occur in conjugate pairs to state or deduce roots"
+ ],
+ "cp:2.4": [
+  "Argand diagrams",
+  "represent and interpret complex numbers, roots, sums and differences on an Argand diagram"
+ ],
+ "cp:2.5": [
+  "Modulus-argument form",
+  "convert between Cartesian and modulus-argument form"
+ ],
+ "cp:2.6": [
+  "Multiplying in modulus-argument form",
+  "use |z1z2| = |z1||z2| and arg(z1z2) = arg z1 + arg z2 (and the quotient results) to multiply and divide"
+ ],
+ "cp:2.7a": [
+  "Sketching loci and regions",
+  "sketch, shade or write the equation of loci and regions such as |z − a| = b, |z − a| = |z − b| and arg(z − a) = β"
+ ],
+ "cp:2.7b": [
+  "Problems with loci",
+  "solve problems using loci and regions, such as intersection points, areas of regions and greatest or least values of |z| or arg z"
+ ],
+ "cp:2.8a": [
+  "Powers with de Moivre's theorem",
+  "use de Moivre's theorem to evaluate powers of complex numbers or find n for which zⁿ has a given property"
+ ],
+ "cp:2.8b": [
+  "Multiple angle formulae",
+  "use de Moivre's theorem or z^n ± z^−n to express multiple angles in powers of sin θ and cos θ or powers in multiple angles, and use these results to solve equations"
+ ],
+ "cp:2.8c": [
+  "Sums of series with de Moivre",
+  "use de Moivre's theorem and geometric series in z to find sums of complex or trigonometric series"
+ ],
+ "cp:2.9": [
+  "Exponential form",
+  "use e^iθ = cos θ + i sin θ and the form re^iθ"
+ ],
+ "cp:2.10": [
+  "nth roots of complex numbers",
+  "find the n distinct nth roots of re^iθ and show they form a regular n-gon"
+ ],
+ "cp:2.11": [
+  "Roots of unity in geometry",
+  "use complex roots of unity to find vertices, lengths and areas of regular polygons in the Argand diagram"
+ ],
+ "cp:3.1": [
+  "Matrix arithmetic",
+  "add, subtract and multiply conformable matrices and multiply by a scalar, including in matrix models"
+ ],
+ "cp:3.2": [
+  "Zero and identity matrices",
+  "use zero and identity matrices, e.g. in matrix equations such as M² + kM = aI"
+ ],
+ "cp:3.3": [
+  "Matrix transformations",
+  "find and describe the matrices of single and combined linear transformations in 2-D and 3-D"
+ ],
+ "cp:3.4": [
+  "Invariant points and lines",
+  "find invariant points, lines of invariant points and invariant lines of a transformation"
+ ],
+ "cp:3.5": [
+  "Determinants as scale factors",
+  "calculate determinants and use them as area or volume scale factors, including orientation"
+ ],
+ "cp:3.6a": [
+  "Singular matrices",
+  "use the determinant to find when a matrix is singular or show that it is non-singular"
+ ],
+ "cp:3.6b": [
+  "Inverse matrices",
+  "find the inverse of a non-singular 2 × 2 or 3 × 3 matrix, including in terms of a constant, and use it (e.g. to reverse a matrix model)"
+ ],
+ "cp:3.7": [
+  "Simultaneous equations by matrices",
+  "form and solve three linear simultaneous equations using the inverse matrix"
+ ],
+ "cp:3.8": [
+  "Geometry of three planes",
+  "interpret the solution or failure of solution of three linear equations as planes meeting in a point, a sheaf or a prism"
+ ],
+ "cp:4.1a": [
+  "Evaluating expressions in the roots",
+  "find the values of expressions in the roots, such as Σα², Σ1/α and (α + k)(β + k)(γ + k), from the coefficients of a polynomial"
+ ],
+ "cp:4.1b": [
+  "Coefficients from the roots",
+  "find unknown coefficients or roots of a polynomial from given roots or from given values of expressions in the roots"
+ ],
+ "cp:4.2": [
+  "Transforming the roots",
+  "form a polynomial equation whose roots are a linear transformation of the roots of a given polynomial"
+ ],
+ "cp:4.3a": [
+  "Summing with standard formulae",
+  "use the formulae for Σr, Σr² and Σr³ to find a closed form for the sum of a series"
+ ],
+ "cp:4.3b": [
+  "Using summation results",
+  "use a summation result to evaluate a sum between limits or solve a problem, including rewriting a sum (e.g. splitting odd and even terms)"
+ ],
+ "cp:4.4": [
+  "Method of differences",
+  "use the method of differences, including partial fractions, to sum a series"
+ ],
+ "cp:4.5": [
+  "Maclaurin series by differentiation",
+  "find the Maclaurin series of a function by repeated differentiation and use it to approximate values"
+ ],
+ "cp:4.6": [
+  "Standard Maclaurin series",
+  "use the standard Maclaurin series to expand compound functions and use them for approximations"
+ ],
+ "cp:5.1a": [
+  "Calculating volumes of revolution",
+  "calculate a volume of revolution about the x- or y-axis using π∫y² dx or π∫x² dy, from Cartesian or parametric equations"
+ ],
+ "cp:5.1b": [
+  "Modelling with volumes of revolution",
+  "use a volume-of-revolution model in context: find its constants from measurements, use the volume (e.g. mass, capacity, rate of filling) and comment on or limit the model"
+ ],
+ "cp:5.2": [
+  "Improper integrals",
+  "explain why an integral is improper and evaluate it or show that it diverges using limits"
+ ],
+ "cp:5.3": [
+  "Mean value of a function",
+  "find the mean value of a function over an interval"
+ ],
+ "cp:5.4": [
+  "Partial fractions with quadratic factors",
+  "integrate using partial fractions with a quadratic factor ax² + c in the denominator"
+ ],
+ "cp:5.5a": [
+  "Differentiating inverse trig functions",
+  "prove or find the derivatives of arcsin x, arccos x, arctan x and expressions containing them"
+ ],
+ "cp:5.5b": [
+  "Using inverse trig derivatives",
+  "use derivatives of inverse trigonometric functions to find gradients, stationary points, tangents or normals"
+ ],
+ "cp:5.6": [
+  "Inverse trig integrals",
+  "integrate functions of the form (a² − x²)^−½ and (a² + x²)^−1 and choose trigonometric substitutions"
+ ],
+ "cp:6.1": [
+  "Equations of lines in 3-D",
+  "use vector and Cartesian equations of lines in 3-D, including intersecting, parallel and skew lines"
+ ],
+ "cp:6.2": [
+  "Equations of planes",
+  "find and use vector and Cartesian equations of a plane, including whether a line lies in it"
+ ],
+ "cp:6.3a": [
+  "Angle between two lines",
+  "use the scalar product to find the angle between two lines, or to find an unknown from a given angle"
+ ],
+ "cp:6.3b": [
+  "Angles and normals with planes",
+  "use normal vectors and the form r.n = k to find the angle between a line and a plane or between two planes, or unknown constants in a plane's equation"
+ ],
+ "cp:6.4": [
+  "Perpendicular vectors",
+  "use the scalar product to show that vectors are perpendicular"
+ ],
+ "cp:6.5a": [
+  "Line and plane intersections",
+  "find the point where a line meets a plane, including the foot of a perpendicular and reflections in a plane"
+ ],
+ "cp:6.5b": [
+  "Perpendicular distances",
+  "find the perpendicular distance from a point to a plane or a line, or between two lines, and use it to find unknown points"
+ ],
+ "cp:7.1": [
+  "Polar coordinates",
+  "use polar coordinates and convert between polar and Cartesian coordinates"
+ ],
+ "cp:7.2": [
+  "Sketching polar curves",
+  "sketch polar curves and use their features, such as the greatest and least values of r"
+ ],
+ "cp:7.3a": [
+  "Areas enclosed by polar curves",
+  "use ½∫r² dθ to find areas enclosed by or between polar curves, including in modelling contexts"
+ ],
+ "cp:7.3b": [
+  "Tangents to polar curves",
+  "find points where the tangent to a polar curve is parallel or perpendicular to the initial line"
+ ],
+ "cp:8.1": [
+  "Hyperbolic function definitions",
+  "use the exponential definitions of sinh, cosh and tanh, their graphs, domains and ranges"
+ ],
+ "cp:8.2": [
+  "Differentiating hyperbolic functions",
+  "differentiate and integrate hyperbolic functions, including repeated derivatives"
+ ],
+ "cp:8.4": [
+  "Logarithmic forms of inverse hyperbolics",
+  "derive and use the logarithmic forms of the inverse hyperbolic functions, e.g. to solve hyperbolic equations exactly"
+ ],
+ "cp:8.5": [
+  "Inverse hyperbolic integrals",
+  "integrate functions of the form (x² + a²)^−½ and (x² − a²)^−½ and choose hyperbolic substitutions"
+ ],
+ "cp:9.1": [
+  "Integrating factors",
+  "solve first order linear differential equations using an integrating factor"
+ ],
+ "cp:9.2": [
+  "General and particular solutions",
+  "find general and particular solutions of differential equations from initial or boundary conditions"
+ ],
+ "cp:9.3a": [
+  "Forming differential equations",
+  "form a differential equation from a description of a situation, or find unknown constants in it from given information"
+ ],
+ "cp:9.3b": [
+  "Using differential equation models",
+  "use the solution of a first or second order model to answer questions in context, such as values, times, rates and maxima"
+ ],
+ "cp:9.3c": [
+  "Evaluating differential equation models",
+  "comment on, evaluate or state limitations of a differential equation model against given information or for large t"
+ ],
+ "cp:9.4": [
+  "Auxiliary equation",
+  "solve y″ + ay′ + by = 0 using the auxiliary equation"
+ ],
+ "cp:9.5": [
+  "Particular integrals",
+  "solve y″ + ay′ + by = f(x) by adding a particular integral to the complementary function"
+ ],
+ "cp:9.7": [
+  "Simple harmonic motion",
+  "solve ẍ = −ω²x and relate the solution to the motion"
+ ],
+ "cp:9.8a": [
+  "Using oscillation models",
+  "use a second order model of damped or forced oscillations: find constants and particular solutions and interpret positions or maxima"
+ ],
+ "cp:9.8b": [
+  "Evaluating oscillation models",
+  "comment on, evaluate or state limitations of a damped or forced oscillation model"
+ ],
+ "cp:9.9a": [
+  "Coupled to second order",
+  "eliminate a variable from a pair of coupled first order equations to form a second order differential equation"
+ ],
+ "cp:9.9b": [
+  "Solving coupled systems",
+  "find the general solution for the second variable and particular solutions of a coupled system, and use them to find a time or value"
+ ],
+ "cp:9.9c": [
+  "Interpreting coupled models",
+  "interpret the solutions of a coupled model in context and comment on its limitations"
+ ],
+ "fs:1.1a": [
+  "Mean and variance",
+  "find E(X) and Var(X) for a discrete distribution, including E(aX+b) and Var(aX+b), or find unknown probabilities or values from a given mean or variance"
+ ],
+ "fs:1.1b": [
+  "Functions of a random variable",
+  "find E(g(X)), Var(g(X)) or probabilities of events defined by a non-linear function g(X) or by independent copies of X (e.g. X1X2)"
+ ],
+ "fs:2.1a": [
+  "Poisson model assumptions",
+  "state the conditions or assumptions needed for a Poisson model in context, or comment on its suitability or limitations"
+ ],
+ "fs:2.1b": [
+  "Poisson probabilities",
+  "calculate Poisson probabilities, including scaling the rate to a different interval and combining them with other probabilities"
+ ],
+ "fs:2.1c": [
+  "Additive property of Poisson",
+  "use X + Y ~ Po(λ + μ) for independent Poisson variables, including the independence condition and probabilities conditional on a total"
+ ],
+ "fs:2.2": [
+  "Mean and variance of B and Po",
+  "use E(X) = np, Var(X) = np(1 − p) and E(Y) = Var(Y) = λ for binomial and Poisson distributions"
+ ],
+ "fs:2.3a": [
+  "Using the Poisson approximation",
+  "use Po(np) to approximate B(n, p) to estimate probabilities or an unknown p"
+ ],
+ "fs:2.3b": [
+  "Validity of the Poisson approximation",
+  "explain whether Po(np) is a suitable approximation to B(n, p), using n large and p small"
+ ],
+ "fs:3.1a": [
+  "Geometric probabilities",
+  "recognise a geometric model and find its probabilities, including cumulative probabilities and turn-taking games"
+ ],
+ "fs:3.1b": [
+  "Negative binomial probabilities",
+  "recognise a negative binomial model and find probabilities for the rth success on, or by, the xth trial"
+ ],
+ "fs:3.2": [
+  "Mean and variance of geometric",
+  "use μ = 1/p and σ² = (1 − p)/p² for a geometric distribution, including E(X²) and comparing expected scores"
+ ],
+ "fs:3.3": [
+  "Mean and variance of negative binomial",
+  "use μ = r/p and σ² = r(1 − p)/p² for a negative binomial distribution, including finding p or r"
+ ],
+ "fs:4.1a": [
+  "Poisson mean tests",
+  "state hypotheses in terms of λ and carry out a test for a Poisson mean using an observed value"
+ ],
+ "fs:4.1b": [
+  "Poisson critical regions",
+  "find the critical region (one- or two-tailed) and its actual significance level for a test of a Poisson mean"
+ ],
+ "fs:4.2": [
+  "Geometric parameter tests",
+  "state hypotheses in terms of p and find a critical region or carry out a test for the parameter of a geometric distribution"
+ ],
+ "fs:5.1": [
+  "Central limit theorem",
+  "use X̄ ≈ N(μ, σ²/n) for large n to estimate probabilities or values for a sample mean from any distribution, and explain why the CLT is needed"
+ ],
+ "fs:6.1a": [
+  "Expected frequencies",
+  "calculate expected frequencies, or estimate a parameter from the data, for a χ² goodness of fit test or contingency table"
+ ],
+ "fs:6.1b": [
+  "Goodness of fit tests",
+  "state the model and hypotheses and carry out a χ² goodness of fit test for a uniform, binomial, Poisson or geometric model, combining cells when Eᵢ < 5"
+ ],
+ "fs:6.1c": [
+  "Contingency table tests",
+  "state hypotheses and carry out a χ² test of association in a contingency table"
+ ],
+ "fs:6.1d": [
+  "Degrees of freedom",
+  "determine and justify the degrees of freedom and critical value when asked on their own, including when parameters are estimated"
+ ],
+ "fs:6.1e": [
+  "Interpreting χ² tests",
+  "interpret or compare χ² test results in context, or explain how changing the data affects the test statistic"
+ ],
+ "fs:7.1a": [
+  "PGFs and probabilities",
+  "find or verify a PGF, find unknown constants, recognise a standard distribution from its PGF and find probabilities from a PGF"
+ ],
+ "fs:7.1b": [
+  "PGF of a linear function",
+  "find the PGF of Y = aX + b from G_X(t), and probabilities for Y"
+ ],
+ "fs:7.2": [
+  "Mean and variance from PGFs",
+  "use G′(1) and G″(1) to find E(X) and Var(X)"
+ ],
+ "fs:7.3": [
+  "PGF of a sum",
+  "use G_{X+Y}(t) = G_X(t)G_Y(t) for independent random variables"
+ ],
+ "fs:8.1a": [
+  "Type I errors and size",
+  "find P(Type I error) or the size of a test, including tests with a second sample"
+ ],
+ "fs:8.1b": [
+  "Type II errors and power",
+  "find P(Type II error) or the power of a test for a given true parameter, including finding n or a critical value to meet a condition"
+ ],
+ "fs:8.1c": [
+  "Power functions and comparing tests",
+  "find a power function, or use size and power to compare tests or describe how changes affect power"
+ ],
+ "fm:1.1": [
+  "Momentum and impulse in 1D",
+  "use the impulse-momentum principle and conservation of momentum for particles moving in a straight line"
+ ],
+ "fm:1.2": [
+  "Impulse and momentum as vectors",
+  "use I = mv − mu in vector form to find velocities, impulses, magnitudes or angles of deflection"
+ ],
+ "fm:2.1a": [
+  "Power and driving force",
+  "use P = Fv with constant or variable resistance, on level or inclined roads and when towing, to find speed, acceleration, power or tension"
+ ],
+ "fm:2.1b": [
+  "Work-energy principle",
+  "use kinetic and potential energy and work done against resistance or friction in the work-energy principle (no elastic energy)"
+ ],
+ "fm:3.1a": [
+  "Hooke's law in equilibrium",
+  "use T = λx/l where forces balance to find extensions, lengths, moduli or the position of maximum speed"
+ ],
+ "fm:3.1b": [
+  "Hooke's law with acceleration",
+  "use T = λx/l with Newton's second law to find the acceleration of a particle on a string or spring"
+ ],
+ "fm:3.2": [
+  "Elastic potential energy",
+  "use EPE = λx²/2l with the work-energy principle or conservation of mechanical energy to find speeds, distances or moduli"
+ ],
+ "fm:4.1a": [
+  "Direct collisions",
+  "use conservation of momentum and Newton's law of restitution to find velocities, e, or the range of e for given directions after a direct collision"
+ ],
+ "fm:4.1b": [
+  "Kinetic energy loss in direct impact",
+  "find the kinetic energy lost in a direct collision between spheres, or use a given kinetic energy change to find e"
+ ],
+ "fm:4.2a": [
+  "Conditions for further collisions",
+  "decide whether a further collision occurs after successive direct impacts, or find the range of e for which it does"
+ ],
+ "fm:4.2b": [
+  "Successive direct impacts",
+  "find speeds, times, impulses or kinetic energy loss for successive direct impacts or a sphere hitting a plane wall, when no further-collision condition is asked"
+ ],
+ "fm:5.1a": [
+  "Oblique impact with a surface",
+  "find velocities, e, impulse, angles or kinetic energy loss when a sphere hits a smooth fixed surface obliquely once"
+ ],
+ "fm:5.1b": [
+  "Oblique impact of two spheres",
+  "use momentum along the line of centres, restitution and unchanged perpendicular components to find velocities, e, angles or impulse when two spheres collide obliquely"
+ ],
+ "fm:5.2": [
+  "Successive oblique impacts",
+  "find velocities, angles, e or energy loss for a sphere hitting two or more smooth plane surfaces in turn"
+ ],
+ "fd:1.1a": [
+  "Tracing algorithms",
+  "implement an algorithm given as a flow chart or in text, recording values at each step and interpreting the output"
+ ],
+ "fd:1.1b": [
+  "Order of an algorithm",
+  "use the order of an algorithm (e.g. n², n log n) to estimate run times for a larger problem and explain why the estimate is approximate"
+ ],
+ "fd:1.2a": [
+  "Bin packing lower bound",
+  "calculate a lower bound for the number of bins and use it to show a packing into k bins is impossible or to bound an unknown item"
+ ],
+ "fd:1.2b": [
+  "First-fit and first-fit decreasing",
+  "pack items using first-fit or first-fit decreasing, or deduce an unknown item or bin size from a given packing"
+ ],
+ "fd:1.2c": [
+  "Bubble sort",
+  "carry out a bubble sort pass by pass and count comparisons, including the maximum number of comparisons for n items"
+ ],
+ "fd:1.2d": [
+  "Quick sort",
+  "carry out a quick sort, choosing the middle item as pivot, showing each pass"
+ ],
+ "fd:1.3a": [
+  "Eulerian and semi-Eulerian graphs",
+  "use the orders (degrees) of the nodes to decide whether a graph is Eulerian, semi-Eulerian or neither, including degree-sum arguments"
+ ],
+ "fd:1.3b": [
+  "Types of graph",
+  "use the terms complete (K_n), planar, isomorphic and tree, e.g. count arcs needed for K_n or draw a non-isomorphic graph, when the planarity algorithm is not required"
+ ],
+ "fd:1.4a": [
+  "Hamiltonian cycles",
+  "find or complete a Hamiltonian cycle on a graph"
+ ],
+ "fd:1.4b": [
+  "Planarity algorithm",
+  "use the planarity algorithm, starting from a Hamiltonian cycle, to decide whether a graph is planar"
+ ],
+ "fd:2.1a": [
+  "Networks and distance matrices",
+  "draw a network from a given matrix of weights (or write the matrix for a network) when no algorithm is being applied"
+ ],
+ "fd:2.1b": [
+  "Kruskal's algorithm",
+  "use Kruskal's algorithm to find a minimum spanning tree and its weight"
+ ],
+ "fd:2.1c": [
+  "Prim's algorithm",
+  "use Prim's algorithm, including on a distance matrix, to find, draw and weigh a minimum spanning tree"
+ ],
+ "fd:2.2a": [
+  "Dijkstra's algorithm",
+  "use Dijkstra's algorithm to find the shortest path between two vertices and its length"
+ ],
+ "fd:2.2b": [
+  "Floyd's initial tables",
+  "set up the initial distance (time) and route tables for Floyd's algorithm, including directed arcs"
+ ],
+ "fd:2.2c": [
+  "Floyd's algorithm iterations",
+  "perform iterations of Floyd's algorithm and use the final route table to find a shortest route"
+ ],
+ "fd:3.1a": [
+  "Route inspection",
+  "use the route inspection algorithm, considering all pairings of odd nodes, to find the arcs repeated and the route length for a given start and finish"
+ ],
+ "fd:3.1b": [
+  "Adapted route inspection problems",
+  "adapt route inspection when arcs are removed, the start or finish must be chosen, or arc weights are unknown and must be deduced"
+ ],
+ "fd:3.2a": [
+  "TSP upper bounds",
+  "find upper bounds using the nearest neighbour algorithm or a doubled minimum spanning tree, choose the best upper bound, and interpret a tour in the original network"
+ ],
+ "fd:3.2b": [
+  "TSP lower bounds",
+  "find lower bounds by deleting a vertex and using a residual minimum spanning tree, and choose the best lower bound"
+ ],
+ "fd:4.1": [
+  "Drawing activity networks",
+  "draw an activity-on-arc network from a precedence table using the minimum number of dummies, and explain why dummies are needed"
+ ],
+ "fd:4.2": [
+  "Precedence tables from networks",
+  "complete a precedence table of immediate predecessors from a given activity network"
+ ],
+ "fd:4.3a": [
+  "Event times and critical paths",
+  "find early and late event times, the minimum completion time and the critical activities or path"
+ ],
+ "fd:4.3b": [
+  "Lower bound for workers",
+  "calculate a lower bound for the number of workers needed to complete a project in the minimum time"
+ ],
+ "fd:4.4a": [
+  "Total float",
+  "calculate the total float of an activity, or use a given float to find an unknown duration or event time"
+ ],
+ "fd:4.4b": [
+  "Gantt (cascade) charts",
+  "draw a Gantt (cascade) chart for a project"
+ ],
+ "fd:4.5a": [
+  "Drawing resource histograms",
+  "draw a resource histogram with every activity at its earliest start and read off the workers needed at given times"
+ ],
+ "fd:4.5b": [
+  "Workers from a resource histogram",
+  "deduce the number of workers each activity needs from a given resource histogram"
+ ],
+ "fd:4.5c": [
+  "Resource levelling",
+  "use floats to decide whether activities can be moved so the project needs fewer workers without delay"
+ ],
+ "fd:4.6": [
+  "Scheduling with fewest workers",
+  "schedule activities on a grid to complete the project in the minimum time with the fewest workers, or decide whether a given number of workers suffices"
+ ],
+ "fd:5.1a": [
+  "Formulating linear programs",
+  "formulate a linear programming problem from a context, stating the objective and simplified constraints, and interpret solutions in context"
+ ],
+ "fd:5.1b": [
+  "Reformulating with substitutions",
+  "use substitutions to rewrite a linear program with non-zero lower bounds as one with non-negative variables"
+ ],
+ "fd:5.2a": [
+  "Graphing constraints",
+  "draw constraints and identify the feasible region, or write down the inequalities that define a given feasible region"
+ ],
+ "fd:5.2b": [
+  "Objective line and vertex methods",
+  "find the optimal point using the objective line or vertex method, including integer solutions and ranges of an objective coefficient"
+ ],
+ "fd:5.3a": [
+  "Setting up a simplex tableau",
+  "set up an initial simplex tableau with slack variables, formulate the problem from a given tableau, or explain why simplex cannot be used directly (when no artificial variables are involved)"
+ ],
+ "fd:5.3b": [
+  "Simplex iterations",
+  "choose the pivot with reasons and perform simplex iterations stating the row operations"
+ ],
+ "fd:5.3c": [
+  "Interpreting simplex tableaux",
+  "read the values of variables and the profit equation from a tableau, decide whether it is optimal, and spot errors in a tableau"
+ ],
+ "fd:5.4a": [
+  "Two-stage simplex set-up",
+  "set up the initial tableau for the two-stage simplex method (surplus and artificial variables, both objective rows) or formulate the problem from such a tableau"
+ ],
+ "fd:5.4b": [
+  "Two-stage simplex iterations",
+  "perform and interpret iterations of the two-stage simplex method, including recognising a basic feasible solution and optimality"
+ ],
+ "fd:5.4c": [
+  "Big-M set-up",
+  "set up the initial big-M tableau, formulate the problem from such a tableau, or explain why the ordinary simplex algorithm cannot be used"
+ ],
+ "fd:5.4d": [
+  "Big-M iterations",
+  "choose the most efficient pivot, perform and interpret iterations of the big-M method, including feasibility and final values"
+ ],
+ "A:S4.1b": [
+  "Binomial probabilities",
+  "state a binomial model B(n, p) for a context and calculate individual or cumulative binomial probabilities and expected numbers np"
+ ],
+ "A:S5.3": [
+  "Normal mean hypothesis tests",
+  "carry out a test for the mean of a Normal distribution with known variance using X̄ ~ N(μ, σ²/n) and interpret the result in context"
+ ],
+ "A:S5.1a": [
+  "Hypothesis testing language",
+  "state hypotheses, identify errors in a given test, and write down or find the p-value or actual significance level of a test (finding a critical region: see S5.2a)"
+ ],
+ "A:M8.6b": [
+  "Friction in motion",
+  "use F = µR with Newton's second law for a particle moving on a rough surface, including connected particles and inclined planes"
+ ]
+}

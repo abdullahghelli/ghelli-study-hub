@@ -178,13 +178,19 @@
   "note": "Binomial coefficient comparison; condition in stem",
   "sub": "P4.1a"
  },
- "8ma0-p1-qp-jun2018-q12": {
+ "8ma0-p1-qp-jun2018-q12a": {
   "spec": [
-   "P5.7",
    "P5.5"
   ],
   "needs": [],
-  "note": "Identity rearrangement then quadratic trig equation",
+  "sub": "P5.5"
+ },
+ "8ma0-p1-qp-jun2018-q12b": {
+  "spec": [
+   "P5.7",
+   "P2.3"
+  ],
+  "needs": [],
   "sub": "P5.7a"
  },
  "8ma0-p1-qp-jun2018-q13a": {
@@ -257,10 +263,17 @@
   "needs": [],
   "sub": "P2.3c"
  },
- "8ma0-p1-qp-jun2019-q3": {
+ "8ma0-p1-qp-jun2019-q3a": {
   "spec": [
-   "P8.3",
-   "P8.2"
+   "P8.2",
+   "P2.1"
+  ],
+  "needs": [],
+  "sub": "P8.2a"
+ },
+ "8ma0-p1-qp-jun2019-q3b": {
+  "spec": [
+   "P8.3"
   ],
   "needs": [],
   "sub": "P8.3a"
@@ -343,12 +356,19 @@
   "note": "Discriminant zero for tangency",
   "sub": "P2.3b"
  },
- "8ma0-p1-qp-jun2019-q8": {
+ "8ma0-p1-qp-jun2019-q8a": {
   "spec": [
    "P4.1"
   ],
   "needs": [],
   "sub": "P4.1a"
+ },
+ "8ma0-p1-qp-jun2019-q8b": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1c"
  },
  "8ma0-p1-qp-jun2019-q9a": {
   "spec": [
@@ -427,14 +447,22 @@
   "needs": [],
   "sub": "P2.9a"
  },
- "8ma0-p1-qp-jun2019-q12": {
+ "8ma0-p1-qp-jun2019-q12a": {
   "spec": [
    "P5.8",
+   "P5.5",
+   "P2.6"
+  ],
+  "needs": [],
+  "sub": "P5.8"
+ },
+ "8ma0-p1-qp-jun2019-q12b": {
+  "spec": [
    "P5.7",
    "P5.5"
   ],
   "needs": [],
-  "sub": "P5.8"
+  "sub": "P5.7a"
  },
  "8ma0-p1-qp-jun2019-q13": {
   "spec": [
@@ -606,7 +634,14 @@
   "needs": [],
   "sub": "P6.7c"
  },
- "8ma0-p1-qp-jun2022-q6": {
+ "8ma0-p1-qp-jun2022-q6a": {
+  "spec": [
+   "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1a"
+ },
+ "8ma0-p1-qp-jun2022-q6b": {
   "spec": [
    "P4.1"
   ],
@@ -660,7 +695,14 @@
   "needs": [],
   "sub": "P6.2"
  },
- "8ma0-p1-qp-jun2022-q9": {
+ "8ma0-p1-qp-jun2022-q9a": {
+  "spec": [
+   "P6.4"
+  ],
+  "needs": [],
+  "sub": "P6.4a"
+ },
+ "8ma0-p1-qp-jun2022-q9b": {
   "spec": [
    "P6.4",
    "P6.3"
@@ -812,7 +854,14 @@
   "note": "Criticises answer to (a) in context",
   "sub": "P5.1a"
  },
- "8ma0-p1-qp-jun2023-q4": {
+ "8ma0-p1-qp-jun2023-q4a": {
+  "spec": [
+   "P2.7"
+  ],
+  "needs": [],
+  "sub": "P2.7b"
+ },
+ "8ma0-p1-qp-jun2023-q4b": {
   "spec": [
    "P2.7",
    "P2.5"
@@ -961,6 +1010,14 @@
   ],
   "needs": [],
   "sub": "P10.4"
+ },
+ "8ma0-p1-qp-jun2023-q13b": {
+  "spec": [
+   "P10.2",
+   "P2.2"
+  ],
+  "needs": [],
+  "sub": "P10.2"
  },
  "8ma0-p1-qp-jun2023-q13c": {
   "spec": [
@@ -1670,9 +1727,17 @@
   "note": "Cosine/sine rule lengths",
   "sub": "P5.1a"
  },
- "8ma0-p1-qp-nov2020-q6": {
+ "8ma0-p1-qp-nov2020-q6a": {
   "spec": [
    "P4.1"
+  ],
+  "needs": [],
+  "sub": "P4.1a"
+ },
+ "8ma0-p1-qp-nov2020-q6b": {
+  "spec": [
+   "P4.1",
+   "P2.3"
   ],
   "needs": [],
   "sub": "P4.1a"
@@ -1807,13 +1872,19 @@
   "note": "Using exponential model for prediction",
   "sub": "P6.7b"
  },
- "8ma0-p1-qp-nov2020-q13": {
+ "8ma0-p1-qp-nov2020-q13a": {
   "spec": [
    "P1.1"
   ],
   "needs": [],
-  "note": "proof of algebraic inequality; no clear content point",
   "sub": "P1.1a"
+ },
+ "8ma0-p1-qp-nov2020-q13b": {
+  "spec": [
+   "P1.1"
+  ],
+  "needs": [],
+  "sub": "P1.1b"
  },
  "8ma0-p1-qp-nov2020-q14a": {
   "spec": [

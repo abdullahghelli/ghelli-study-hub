@@ -25,7 +25,7 @@
  ],
  "cp:2.3b": [
   "Coefficients from complex roots",
-  "use a given non-real root and its conjugate (with Argand diagram geometry where given) to find unknown coefficients or the other roots"
+  "use a given non-real root and its conjugate to build a quadratic factor, then find unknown coefficients or the other roots (by factorising, with Argand diagram geometry where given)"
  ],
  "cp:2.4": [
   "Argand diagrams",
@@ -105,7 +105,7 @@
  ],
  "cp:4.1b": [
   "Finding roots and coefficients",
-  "use relationships between roots and coefficients to find unknown roots or coefficients when roots are given in a related form or some roots are known"
+  "use the sums and products of the roots to find unknown roots or coefficients, when roots are given in a related form or some roots are known"
  ],
  "cp:4.2a": [
   "Equation with transformed roots",
@@ -285,7 +285,7 @@
  ],
  "fm1:3.1a": [
   "Speeds after direct impact",
-  "use Newton's law of restitution, with conservation of momentum, to find speeds after a single direct impact or the coefficient of restitution"
+  "use Newton's law of restitution, with conservation of momentum, to find speeds or the coefficient of restitution after a single direct impact (between two spheres, or a sphere and a wall)"
  ],
  "fm1:3.1b": [
   "Direction and range of e",
@@ -301,7 +301,7 @@
  ],
  "fm1:3.2b": [
   "Successive impact calculations",
-  "find speeds, positions, kinetic energy changes or subsequent motion in successive impacts of spheres and/or a sphere with a wall"
+  "find speeds, positions, kinetic energy changes or subsequent motion over two or more impacts of spheres and/or a sphere with a wall"
  ],
  "d1:1.1a": [
   "Tracing an algorithm",
@@ -381,7 +381,7 @@
  ],
  "d1:4.3b": [
   "Critical activities",
-  "identify the critical activities, critical path and minimum completion time, or explain why an activity cannot be critical"
+  "identify the critical activities, critical path and minimum completion time from the event times, or explain why an activity cannot be critical"
  ],
  "d1:4.3c": [
   "Lower bound for workers",
@@ -389,7 +389,7 @@
  ],
  "d1:4.4a": [
   "Total float",
-  "calculate and use the total float of an activity, including the effect of delaying or extending an activity"
+  "calculate and use the total float of an activity, including the effect of delaying or extending an activity on the project"
  ],
  "d1:4.4b": [
   "Gantt charts",
@@ -409,7 +409,7 @@
  ],
  "d1:5.2c": [
   "Finding the optimal solution",
-  "find the optimal point using the objective line or vertex method, including cases where integer solutions are required"
+  "find the optimal point using the objective line or vertex method (graphically or by solving the boundary lines algebraically), including cases where integer solutions are required"
  ],
  "d1:5.2d": [
   "Deducing the objective function",

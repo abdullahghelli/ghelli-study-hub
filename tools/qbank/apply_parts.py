@@ -42,8 +42,8 @@ def main(code):
         d["points"].get(g, {}).pop(pt, None)
     order = {t["id"]: k for k, t in enumerate(d["topics"])}
     topic_of = {(t["group"], t["num"]): t["id"] for t in d["topics"]}
-    if code == "8fm0":   # cp:2.7, fs1:2.4: section id, then the point (spec_fm8.py)
-        return main_fm8(d, tags, path)
+    if code in ("8fm0", "9fm0"):   # cp:2.7, fs1:2.4: section id, then the point (spec_fm8.py, spec_fm.py)
+        return main_fm8(d, tags, path, code)
     ig = code == "4ma1"
     sub = {k: t["sub"] for k, t in tags.items() if t.get("sub")}
     if ig:  # F1.6G or F1.6Eb -> section 1.6, one group; each part's main sub-outcome kept as "sub" (subs_4ma1.json)
@@ -126,12 +126,13 @@ def main(code):
           f" {sum(1 for it in items if it.get('ctx'))} with earlier parts shown; untagged: {missing}")
 
 
-def main_fm8(d, tags, path):
-    """8FM0: every section is its own group; codes are "<group>:<point>". Same placement as main()."""
+def main_fm8(d, tags, path, code="8fm0"):
+    """8FM0 and 9FM0: every section is its own group; codes are "<group>:<point>". Same placement as main().
+    9FM0 parts that only use A level Maths have codes "A:S4.1"; they sit in their paper's own section."""
     # papers with no published mark scheme yet (June 2024 Papers 21 to 28) stay out of the bank for now;
     # their tags are kept in parts_8fm0.json, so rebuilding brings them back once the mark schemes are out
     d["items"] = [it for it in d["items"] if it.get("ms")]
-    import spec_fm8 as S
+    S = __import__("spec_fm8" if code == "8fm0" else "spec_fm")
     order = {t["id"]: k for k, t in enumerate(d["topics"])}
     topic_of = {(t["group"], t["num"]): t["id"] for t in d["topics"]}
     grp = lambda c: c.split(":")[0]
@@ -149,14 +150,14 @@ def main_fm8(d, tags, path):
         allc = []
         for k in keys:
             for c in tags[k]["spec"]:
-                if c not in allc: allc.append(c)
+                if c not in allc and grp(c) != "A": allc.append(c)   # A level codes stay in the tags only
         top = max((tid(c) for c in main if own(c) and tid(c)), key=order.get, default=None) or \
-            max((tid(c) for c in allc if own(c) and tid(c)), key=order.get)
+            max((tid(c) for c in allc if own(c) and tid(c)), key=order.get, default=None) or w["topic"]
         for k in ("partSpec", "partTopics", "checked"):
             w.pop(k, None)
         w.update(topic=top, spec=[show(c) for c in allc], checked=True)
         if labs:
-            w["partSpec"] = {l: [show(c) for c in tags[w["id"] + l]["spec"]] for l in labs}
+            w["partSpec"] = {l: [show(c) for c in tags[w["id"] + l]["spec"] if grp(c) != "A"] for l in labs}
         for k in ("sub", "partSub"):
             w.pop(k, None)
         if all(tags[k].get("sub") for k in keys):
@@ -174,7 +175,7 @@ def main_fm8(d, tags, path):
             need = [n for n in t["needs"] if n in segs and n < l]
             ctx = [sg for n in need for sg in segs[n]["s"]]
             pi = {k: w[k] for k in ("series", "year", "paper", "ptype", "q", "src", "ms") if k in w}
-            pi.update(id=w["id"] + l, part=l, topic=tid(m), spec=[show(c) for c in t["spec"]], marks=p.get("m"),
+            pi.update(id=w["id"] + l, part=l, topic=tid(m), spec=[show(c) for c in t["spec"] if grp(c) != "A"], marks=p.get("m"),
                       segs=(w.get("stem") or []) + ctx + p["s"], text=(w.get("text") or "")[:400], checked=True)
             if need:
                 pi["ctx"] = dict(start=len(w.get("stem") or []), n=len(ctx), parts=need)
@@ -185,7 +186,7 @@ def main_fm8(d, tags, path):
                 pi["sub"] = [t["sub"]]
             items.append(pi)
     d["items"] = items
-    put_subs(d, items, json.load(open(os.path.join(HERE, "subs_8fm0.json"))), {g: g + ":" for g, _ in S.GROUPS})
+    put_subs(d, items, json.load(open(os.path.join(HERE, f"subs_{code}.json"))), {g: g + ":" for g, _ in S.GROUPS})
     # the points list: every point some question uses, with its name
     used = {}
     for it in items:
@@ -196,7 +197,7 @@ def main_fm8(d, tags, path):
     d["points"] = {g: {k: n for k, n in S.NAMES[g].items() if k in used.get(g, ())} for g, _ in S.GROUPS}
     json.dump(d, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     n_parts = sum(1 for it in items if it.get("part"))
-    print(f"8fm0: {len(items)} items ({len(items) - n_parts} questions, {n_parts} parts listed under earlier topics),"
+    print(f"{code}: {len(items)} items ({len(items) - n_parts} questions, {n_parts} parts listed under earlier topics),"
           f" {sum(1 for it in items if it.get('ctx'))} with earlier parts shown; untagged: {missing}")
 
 
