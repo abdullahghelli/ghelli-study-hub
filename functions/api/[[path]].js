@@ -143,7 +143,8 @@ async function assignmentFor(db, id, user) {
   const mine = await db.prepare("SELECT 1 FROM assignees WHERE assignment_id = ? AND student_id = ?").bind(id, user.id).first();
   return mine ? a : null;
 }
-const shape = a => ({ id: a.id, title: a.title, kind: a.kind, bank: a.bank, due: a.due, created: a.created_at, payload: JSON.parse(a.payload) });
+const readJSON = t => { try { return typeof t === "string" ? JSON.parse(t) : t ?? null; } catch (e) { return null; } };
+const shape = a => ({ id: a.id, title: a.title, kind: a.kind, bank: a.bank, due: a.due, created: a.created_at, payload: readJSON(a.payload) });
 
 async function route(ctx, parts) {
   const { request: req, env } = ctx, db = env.DB, method = req.method;
@@ -237,7 +238,8 @@ async function route(ctx, parts) {
       const { results } = await db.prepare(`SELECT a.*, x.status, x.score, x.total, x.done_at,
           (SELECT COUNT(*) FROM marks m WHERE m.assignment_id = a.id AND m.student_id = x.student_id) AS marked
         FROM assignees x JOIN assignments a ON a.id = x.assignment_id WHERE x.student_id = ? ORDER BY a.created_at DESC`).bind(me.id).all();
-      return json({ assignments: results.map(r => ({ ...shape(r), status: r.status, score: r.score, total: r.total, doneAt: r.done_at, marked: r.marked })) });
+      /* a piece of work that can't be read is left out rather than breaking the whole list */
+      return json({ assignments: results.map(r => ({ ...shape(r), status: r.status, score: r.score, total: r.total, doneAt: r.done_at, marked: r.marked })).filter(r => r.payload) });
     }
     if (!b && method === "POST") {
       if (!teacher) return fail(403, "teachers_only", "Only teachers can set work.");
@@ -347,6 +349,7 @@ export async function onRequest(ctx) {
     return await route(ctx, u.pathname.replace(/^\/api\/?/, "").split("/").filter(Boolean));
   } catch (e) {
     console.error(e);
-    return fail(500, "server_error", "Something went wrong on the server. Try again.");
+    const why = String(e && e.message || e).replace(/\s+/g, " ").slice(0, 160);
+    return fail(500, "server_error", `Something went wrong on the server (${why}). Try again.`);
   }
 }
