@@ -1726,7 +1726,7 @@
       };
       const mLab = paperLab(mcqs), wLab = paperLab(written);
       const nQ = n => `${n} question${n === 1 ? "" : "s"}`;
-      const counts = [mcqs.length ? `${mLab ? mLab + " " : ""}multiple choice (${nQ(mcqs.length)})` : "", written.length ? `${wLab ? wLab + " " : ""}structured (${nQ(written.length)})` : "",
+      const counts = [mcqs.length ? `${mLab ? mLab + " " : ""}multiple choice (${nQ(mcqs.length)})` : "", written.length ? (mcqs.length ? `${wLab ? wLab + " " : ""}structured (${nQ(written.length)})` : `${wLab ? wLab + " " : ""}(${nQ(written.length)})`) : "",
         opts.ms ? "Mark schemes follow each section." : ""].filter(Boolean).join("  ·  ");
       const SECS = [];
       const qLabel = (n, it) => {
@@ -1826,7 +1826,8 @@
       }
 
       if (written.length) {
-        const name = `Structured Questions${wLab ? ` (${wLab})` : ""}`;
+        /* "Structured" only tells them apart from multiple choice */
+        const kind = mcqs.length ? "Structured Questions" : "Questions", name = `${kind}${wLab ? ` (${wLab})` : ""}`;
         oddStart(); SECS.push([name, pages.length]); line(`${title} – ${name}`, 14, bold, 8);
         for (const [k, it] of written.entries()) {
           if (k) newPage();
@@ -1835,7 +1836,8 @@
           y -= 12;
         }
         if (opts.ms) {
-          oddStart(); SECS.push(["Mark Scheme – Structured Questions", pages.length]); line("Mark Scheme – Structured Questions", 14, bold, 8);
+          const msName = mcqs.length ? "Mark Scheme – Structured Questions" : "Mark Scheme";
+          oddStart(); SECS.push([msName, pages.length]); line(msName, 14, bold, 8);
           for (const [k, it] of written.entries()) {
             if (!it.ms || !it.msPage) continue;
             const msDoc = await load(it.ms), pc = msDoc.getPageCount();
