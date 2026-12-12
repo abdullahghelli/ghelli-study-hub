@@ -1032,14 +1032,13 @@
   /* every worksheet carries the site owner's name, bottom right of every page */
   const WS_FOOTER = "Abdullah Ghelli";
   function qbWsDialog() {
-    const o = store.get("ws-opts", { cover: true, ms: true, footer: "" });
+    const o = store.get("ws-opts", { ms: true });
     const data = qbWs.data, topic = (data.topics.find(t => t.id === qbState.topic) || {}).name || "";
     const dlg = document.createElement("div"); dlg.className = "qb-dlg-wrap";
     dlg.innerHTML = `<form class="qb-dlg" role="dialog" aria-modal="true" aria-labelledby="qb-dlg-h">
       <h2 id="qb-dlg-h">Build worksheet</h2>
       <label class="qb-field"><span>Title</span><input name="title" value="${esc(o.titleFor === data.spec ? o.title : `${data.spec} · ${topic}`)}" maxlength="80"></label>
-      <label class="qb-check"><input type="checkbox" name="cover" ${o.cover ? "checked" : ""}><span><b>Cover page</b><small>Title, name and date lines, total marks, suggested time and the list of questions</small></span></label>
-      <label class="qb-check"><input type="checkbox" name="ms" ${o.ms ? "checked" : ""}><span><b>Mark schemes at the back</b><small>Untick for a student copy without answers</small></span></label>
+      <label class="qb-check"><input type="checkbox" name="ms" ${o.ms !== false ? "checked" : ""}><span><b>Mark schemes</b><small>After each section. Untick for a student copy without answers</small></span></label>
       <div class="qb-dlg-btns"><button type="button" class="qb-btn" data-x>Cancel</button><button type="submit" class="qb-btn primary">Build PDF</button></div>
     </form>`;
     document.body.appendChild(dlg);
@@ -1049,7 +1048,7 @@
     dlg.onkeydown = e => { if (e.key === "Escape") close(); };
     f.onsubmit = e => {
       e.preventDefault();
-      const opts = { title: f.title.value.trim(), titleFor: data.spec, footer: WS_FOOTER, cover: f.cover.checked, ms: f.ms.checked };
+      const opts = { title: f.title.value.trim(), titleFor: data.spec, ms: f.ms.checked };
       store.set("ws-opts", opts); close();
       qbWsBuild($("#qb-ws-bar [data-ws=build]"), opts);
     };
@@ -1278,20 +1277,23 @@
               rects.push({ x0: l - 2, x1: r + 2, y0: t - 1, y1: b + 1 }, { x0: l - 7, x1: r + 7, y0: t - 1, y1: t + 6 }, { x0: l - 7, x1: r + 7, y0: b - 6, y1: b + 1 });
             } start = -1; }
           } };
-          runs(0, edge); runs(W - edge, W);
+          /* only outside the paper's text column (a graph's or table's own border inside it is the question's) */
+          const inL = Math.max(0, Math.min(edge, Math.floor(((m.x0 || x0) + 1 - x0) * S))), inR = Math.min(W, Math.max(W - edge, Math.ceil(((m.x1 || x1) - 1 - x0) * S)));
+          runs(0, inL); runs(inR, W);
         }
         /* foot: a row inked across 70% of the width, in the last 16 pt, at most 3 pt thick */
         if (last) {
           const row = y => { let n = 0; for (let x = 0; x < W; x++) if (inked(x, y)) n++; return n; };
           let start = -1;
           for (let y = Math.max(0, H - 16 * S); y <= H; y++) {
-            const on = y < H && row(y) > 0.7 * W;
+            const on = y < H && row(y) > 0.9 * W;
             if (on && start < 0) start = y;
             if (!on && start >= 0) { if (y - start <= 3 * S) {
               /* the line and anything under it, starting just above it (a total can sit 1.5 pt over it); wider at its two
                  ends, where it meets the side rules' hooks */
               const top = t + pt(start);
-              rects.push({ x0: x0 - 1, x1: x1 + 1, y0: top - 0.6, y1: b + 1 }, { x0: x0 - 1, x1: x0 + 10, y0: top - 3, y1: b + 1 }, { x0: x1 - 10, x1: x1 + 1, y0: top - 3, y1: b + 1 });
+              const bot = t + pt(y) + 0.6;
+              rects.push({ x0: x0 - 1, x1: x1 + 1, y0: top - 0.6, y1: bot }, { x0: x0 - 1, x1: x0 + 10, y0: top - 3, y1: bot }, { x0: x1 - 10, x1: x1 + 1, y0: top - 3, y1: bot });
             } start = -1; }
           }
         }
@@ -1317,7 +1319,8 @@
             }
             return null;
           };
-          const top = sliver(0, 1), bot = sliver(H - 1, -1);
+          /* an edge at the top or foot of the paper's page has nothing else beside it: no sliver to look for */
+          const top = open.noTop ? null : sliver(0, 1), bot = open.noBot ? null : sliver(H - 1, -1);
           if (top !== null) rects.push({ x0: x0 - 1, x1: x1 + 1, y0: t - 1, y1: t + pt(top + 1) + 0.4 });
           if (bot !== null) rects.push({ x0: x0 - 1, x1: x1 + 1, y0: t + pt(bot) - 0.4, y1: b + 1 });
         }
@@ -1408,201 +1411,562 @@
   }
   window.GSHCut = { plan: (src, ids) => seesPapers() ? qbCutPlan(src, ids) : Promise.reject(new Error("teacher only")) };
 
-  async function qbWsBuild(btn, opts = { cover: false, ms: true, title: "" }) {
-    opts = { ...opts, footer: WS_FOOTER };
-    const data = qbWs.data, items = qbWs.ids.map(id => data.items.find(i => i.id === id)).filter(Boolean);
+  /* ----- The worksheet, laid out to the house standard (the same for every bank):
+     page 1 a cover (title, the bank's name, a counts line and a clickable Contents list); page 2 blank; then the
+     learning-outcomes checklist; then multiple choice (packed, never split) and its answer table; then the written
+     questions (each on a new page, only the parts picked and the opening lines they need, with their writing space)
+     and their mark scheme rows. Every section starts on an odd page, so it falls on a right-hand page when printed
+     double-sided. Every page: its number centred at the top, the worksheet's name bottom left and the author bottom
+     right. Bookmarks for each section. Questions are cut straight from the papers, so text stays sharp at any zoom. */
+  const WS_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  /* the series' month students know: the last month it names (Feb/Mar -> MAR, May/Jun -> JUN, January -> JAN) */
+  const wsMonth = s => { const ms = String(s).toLowerCase().match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/g) || []; return ms.length ? ms[ms.length - 1] : ""; };
+  const wsPaper = p => String(p).replace(/^Paper\s*/i, "P").replace(/^Unit\s*/i, "U");
+  /* newest first, then paper, question and part */
+  const wsOrder = (a, b) => b.year - a.year || WS_MONTHS.indexOf(wsMonth(b.series)) - WS_MONTHS.indexOf(wsMonth(a.series))
+    || String(a.paper).localeCompare(String(b.paper), undefined, { numeric: true }) || a.q - b.q || (a.part || "").localeCompare(b.part || "");
+
+  async function qbWsBuild(btn, opts = { ms: true, title: "" }) {
+    const data = qbWs.data, items = qbWs.ids.map(id => data.items.find(i => i.id === id)).filter(Boolean).sort(wsOrder);
     if (!items.length) return;
     btn.disabled = true; btn.textContent = "Building…";
     try {
       await window.Viewer.loadPdfLib();
-      const { PDFDocument, StandardFonts, rgb, degrees } = window.PDFLib;
+      const { PDFDocument, StandardFonts, rgb, degrees, PDFName, PDFHexString, PDFNull, PDFNumber } = window.PDFLib;
       const out = await PDFDocument.create(), cache = {};
       const load = async src => cache[src] ||= PDFDocument.load(await (await fetch(src)).arrayBuffer(), { ignoreEncryption: true });
       const font = await out.embedFont(StandardFonts.Helvetica), bold = await out.embedFont(StandardFonts.HelveticaBold);
-      const ink = rgb(0.11, 0.12, 0.12), grey = rgb(0.4, 0.42, 0.42), white = rgb(1, 1, 1);
-      const { clean, whole, pick, ref, qMarks, bandsOf, numberBox, furniture } = qbSlicer(data, qbWs.parts);
+      const ink = rgb(0, 0, 0), grey = rgb(0.3, 0.3, 0.3), white = rgb(1, 1, 1), blue = rgb(0.05, 0.25, 0.6);
+      const { clean, whole, pick, numberBox, furniture, bandsOf } = qbSlicer(data, qbWs.parts);
+      const title = clean(opts.title || `${data.spec} worksheet`), AUTHOR = WS_FOOTER, subtitle = clean(qbLabel(qbWs.bank) || data.label || data.spec || "");
 
-      /* page layout */
-      const PW = 595.28, PH = 841.89, M = 42, TOP = PH - 46, BOTTOM = 58, COLW = PW - 2 * M;
-      let page = null, y = 0;
-      const body = [];   /* pages that get a page number */
-      const newPage = () => { page = out.addPage([PW, PH]); body.push(page); y = TOP; };
-      const room = () => page ? y - BOTTOM : 0;
-      const heading = (num, label, need) => {
-        if (!page || room() < 24 + Math.min(need, TOP - BOTTOM - 24)) newPage();
-        page.drawText(String(num), { x: M, y: y - 12, size: 12.5, font: bold, color: ink });
-        page.drawText(clean(label), { x: M + 34, y: y - 12, size: 12.5, font: bold, color: ink });
-        y -= 24;
+      /* text with symbols (Δ, θ, ≤, →, x², SO₄²⁻…): Helvetica where it has the character; otherwise the character's
+         outline from DejaVu Sans, drawn as a vector shape (the PDF's standard fonts can't show them) */
+      const GL = await (await fetch("/assets/ws-glyphs.json")).json();
+      const ALIAS = { "∆": "Δ", "⦵": "°", "⟂": "⊥" };
+      const can = (f, ch) => { try { f.widthOfTextAtSize(ch, 10); return true; } catch (e) { return false; } };
+      const runsOf = (s, f) => {
+        const runs = [], set = f === bold ? GL.b : GL.r;
+        for (let ch of String(s).normalize("NFC").replace(/[\u0300-\u036f]/g, "")) {
+          ch = ALIAS[ch] || ch;
+          if (set.g[ch] && (ch.charCodeAt(0) > 127 && !"–—‘’“”…•".includes(ch))) { const prev = runs[runs.length - 1];
+            /* a little room after the letter a super- or subscript follows (none between two of them) */
+            runs.push({ g: set.g[ch], upm: set.upm, ss: SS.test(ch) && !(prev && prev.g && prev.sup) ? ("¹²³".includes(ch) ? 0.13 : 0.06) : 0, sup: SS.test(ch) }); }
+          else if (can(f, ch)) { const last = runs[runs.length - 1]; if (last && last.f) last.t += ch; else runs.push({ f, t: ch }); }
+          else { const last = runs[runs.length - 1]; if (last && last.f) last.t += "?"; else runs.push({ f, t: "?" }); }
+        }
+        return runs;
       };
-      /* draw a band of a source page at the cursor, scaled to the column, starting a new page when it doesn't fit */
-      /* x0, x1, t, b are measured on the page as it is seen (some mark scheme pages are stored on their side, /Rotate) */
-      const drawBand = async (srcDoc, pn, x0, x1, t, b, covers) => {
-        const sp = srcDoc.getPage(pn - 1), mb = sp.getMediaBox(), rot = ((sp.getRotation().angle % 360) + 360) % 360;
+      const SS = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿʸ₀₁₂₃₄₅₆₇₈₉₊₋ₙ¹²³]/;
+      const runW = (r, size) => r.f ? r.f.widthOfTextAtSize(r.t, size) : r.g[0] * size / r.upm + (r.ss ? size * r.ss : 0);
+      const widthOf = (s, f, size) => runsOf(s, f).reduce((a, r) => a + runW(r, size), 0);
+      const say = (pg, s, x, yy, size, f = font, color = ink) => {
+        for (const r of runsOf(s, f)) {
+          if (r.f) pg.drawText(r.t, { x, y: yy, size, font: r.f, color });
+          else if (r.g[1]) pg.drawSvgPath(r.g[1], { x: x + (r.ss ? size * r.ss : 0), y: yy, scale: size / r.upm, color, borderWidth: 0 });
+          x += runW(r, size);
+        }
+        return x;
+      };
+      const wrap = (s, f, size, w) => widthOf(s, f, size) <= w ? [String(s)] : String(s).split(/\s+/).filter(Boolean).reduce((ls, word) => {
+        const t = ls.length ? ls[ls.length - 1] + " " + word : word;
+        if (ls.length && widthOf(t, f, size) <= w) ls[ls.length - 1] = t; else ls.push(word);
+        return ls;
+      }, []);
+
+      /* ---- page layout: A4, 36 pt margins, a 14 pt band above the bottom margin for the footer ---- */
+      const PW = 595.28, PH = 841.89, M = 36, TOP = PH - M, BOT = M + 14, COLW = PW - 2 * M;
+      const pages = []; let page = null, y = 0;
+      const newPage = () => { page = out.addPage([PW, PH]); pages.push(page); y = TOP; };
+      /* a section starts on an odd page */
+      const oddStart = () => { newPage(); if (pages.length % 2 === 0) newPage(); };
+      const line = (s, size = 10, f = bold, after = 3) => { for (const l of wrap(s, f, size, COLW)) { say(page, l, M, y - size, size, f); y -= size + 2; } y -= after - 2; };
+
+      /* ---- what's on a paper's page: its frame lines, the "Leave blank" column of older papers, and its text ---- */
+      const infoCache = {};
+      const pageInfo = (src, pn, m) => infoCache[src + "#" + pn] ||= window.Viewer.withDoc(src, async doc => {
+        const pg = await doc.getPage(pn), vp = pg.getViewport({ scale: 1 }), cx = (m && m.cx) || 0, cy = (m && m.cy) || 0;
+        const W = Math.ceil(vp.width), H = Math.ceil(vp.height), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        const g = cv.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+        await pg.render({ canvasContext: g, viewport: vp }).promise;
+        const px = g.getImageData(0, 0, W, H).data, grey = (x, yy) => { const i = (yy * W + x) * 4; return (px[i] + px[i + 1] + px[i + 2]) / 3; };
+        const colShare = (x, y0, y1, lim) => { let n = 0; for (let yy = y0; yy < y1; yy++) if (grey(x, yy) < lim) n++; return n / Math.max(1, y1 - y0); };
+        /* long vertical lines down the page (a frame round the questions, the edges of "DO NOT WRITE" strips) */
+        const lines = []; let run = null;
+        for (let x = 0; x < W; x++) {
+          const on = colShare(x, Math.floor(H * 0.15), Math.floor(H * 0.85), 160) > 0.6;
+          if (on) { if (run && x - run[1] <= 2) run[1] = x; else { run = [x, x]; lines.push(run); } }
+        }
+        /* the "Leave blank" column of older papers: a grey line down the right of the page */
+        let lbx = null;
+        for (let x = Math.floor(W * 0.8); x < Math.floor(W * 0.97); x++) if (colShare(x, Math.floor(H * 0.1), Math.floor(H * 0.9), 215) > 0.8) { lbx = x + cx; break; }
+        /* text, placed on the page as it is seen (pages stored on their side included) */
+        const L = await window.Viewer._k.pdfjs(), tc = await pg.getTextContent(), texts = [];
+        for (const t of tc.items) {
+          const s = (t.str || "").trim(); if (!s) continue;
+          const tr = L.Util.transform(vp.transform, t.transform), size = Math.hypot(tr[2], tr[3]) || t.height || 10, x = tr[4] + cx, base = tr[5] + cy, len = t.width || size * 0.5 * s.length;
+          /* text set sideways ("DO NOT WRITE IN THIS AREA" down a margin) runs up or down the page */
+          if (Math.abs(tr[1]) > Math.abs(tr[0])) { const up = tr[1] < 0; texts.push({ s, side: true, x0: x - size, x1: x + size * 0.4, y0: up ? base - len : base, y1: up ? base : base + len }); }
+          else texts.push({ s, x0: x, x1: x + len, y0: base - size * 0.9, y1: base + size * 0.3 });
+        }
+        /* which rows of the page carry ink (to trim a cut to what's printed in it) */
+        /* inked pixels in each row: a row with only table borders or a rule's ends crossing it counts as clear */
+        const rowsInk = (xa, xb) => { const r = new Uint16Array(H); for (let yy = 0; yy < H; yy++) { let n = 0; for (let x = Math.max(0, xa); x < Math.min(W, xb); x++) if (grey(x, yy) < 200) n++; r[yy] = n; } return r; };
+        const cnt = rowsInk(Math.floor(W * 0.015), Math.ceil(W * 0.985)), ink = cnt.map(n => n > 8 ? 1 : 0), dense = cnt.map(n => n > W * 0.5 ? 1 : 0);
+        /* the same within the paper's text column only (its side rules and margin strips left out) */
+        const colCnt = m && m.x0 ? rowsInk(Math.ceil(m.x0 - cx + 8), Math.floor(m.x1 - cx - 8)) : cnt, colInk = colCnt.map(n => n > 2 ? 1 : 0);
+        /* whether a column has ink between two rows (to reach a cut's side out to a clear margin) */
+        const colHas = (xpt, t, b) => { const x = Math.round(xpt - cx); if (x < 0 || x >= W) return false; for (let yy = Math.max(0, Math.round(t - cy)); yy < Math.min(H, Math.round(b - cy)); yy++) if (grey(x, yy) < 200) return true; return false; };
+        /* print running across a vertical line at x (ink on both sides of it on the same rows, three or more rows) */
+        const crossAt = (xpt, t, b) => { const x = Math.round(xpt - cx); if (x < 4 || x >= W - 4) return false; let n = 0;
+          for (let yy = Math.max(0, Math.round(t - cy)); yy < Math.min(H, Math.round(b - cy)); yy++) if (grey(x - 3, yy) < 200 && grey(x + 3, yy) < 200 && ++n >= 3) return true; return false; };
+        /* full-width rules (a frame's top and bottom) */
+        const rules = []; for (let yy = 0; yy < H; yy++) if (colCnt[yy] > (m && m.x0 ? (m.x1 - m.x0 - 16) : W) * 0.9) rules.push(yy + cy);
+        /* (only on papers that print "Leave blank" there; elsewhere a line there is a margin strip's edge) */
+        if (lbx && !texts.some(tx => /^(Leave\s*blank|blank|Leave)$/i.test(tx.s))) lbx = null;
+        return { lines: lines.map(([a, z]) => [a + cx, z + cx]), lbx, texts, ink, dense, colInk, colHas, crossAt, rules, cy, blank: texts.some(t => /BLANK PAGE/.test(t.s)) };
+      });
+      /* the paper's printed furniture, wherever it falls in a cut: page numbers, "Turn over", barcodes and page codes,
+         "DO NOT WRITE IN THIS AREA", "Leave blank", "Question 3 continued", copyright lines */
+      const FURN = /^(\*?\s*P\d{4,}[A-Z]*\d*\s*\*?|\*\s*\d{6,}\s*\*?|\[?\s*Turn over\s*\]?|DO NOT WRITE IN TH(IS|E) (AREA|MARGIN).*|Leave\s*blank|blank|BLANK PAGE|Question \d+ continued|\(Question \d+ continued\)|TOTAL FOR PAPER.*|END|©.*|Page \d+ of \d+|Q\d{1,2})$/i;
+      const textCovers = (inf, m, t, b, x0, x1) => inf.texts.filter(tx => tx.y1 > t && tx.y0 < b && (FURN.test(tx.s)
+        || (/^\d{1,2}$/.test(tx.s) && Math.abs((tx.x0 + tx.x1) / 2 - (m.W || PW) / 2) < (m.W || PW) * 0.12 && (tx.y1 < (m.cy || 0) + 48 || tx.y0 > (m.H || PH) - (m.cy || 0) - 48))))
+        .map(tx => ({ x0: Math.max(x0 - 1, tx.x0 - 1.5), x1: Math.min(x1 + 1, tx.x1 + 1.5), y0: tx.y0 - 1, y1: tx.y1 + 1 }));
+
+      /* a cut of a question paper's page, with everything that isn't the question covered */
+      const cutQ = async (it, pn, t, b, { last = false, num = null, findNum = false, open = {} } = {}) => {
+        const m = data.pdfs[it.src], inf = await pageInfo(it.src, pn, m);
+        let x0 = (m.x0 || m.W * 0.092) - 4, x1 = (m.x1 || m.W * 0.905) + 6;
+        /* the page's own frame just outside (or inside) the cut's sides: the cut reaches to it */
+        const lefts = inf.lines.filter(([a, z]) => z >= x0 - 40 && z <= x0 + 15).map(([, z]) => z), rights = inf.lines.filter(([a]) => a >= x1 - 15 && a <= x1 + 60).map(([a]) => a);
+        /* a frame line the question's print crosses (a wide table, a graph's labels) isn't its edge here */
+        const L2 = lefts.filter(z => !inf.crossAt(z, t + 2, b - 2)), R2 = rights.filter(a0 => !inf.crossAt(a0, t + 2, b - 2));
+        lefts.length = 0; lefts.push(...L2); rights.length = 0; rights.push(...R2);
+        if (lefts.length) x0 = Math.max(...lefts) + 1.5;
+        if (rights.length) x1 = Math.min(...rights) - 1.5;
+        if (inf.lbx && inf.lbx - 3 < x1) x1 = Math.max(x0 + 100, inf.lbx - 3);
+        /* no frame: where the question's print touches a side (a wide table, a graph's labels), the cut reaches out to
+           the first clear margin, at most 40 pt */
+        if (!lefts.length && !rights.length && !inf.lbx) {
+          const reach = (x, step) => { let clear = 0; for (let k = 0; k <= 40; k++) { const xp = x + step * k; if (!inf.colHas(xp, t, b)) { if (++clear >= 3) return xp - step * 1.5; } else clear = 0; } return x; };
+          if (inf.colHas(x1, t, b) || inf.colHas(x1 - 1, t, b)) x1 = Math.min((m.W || PW) - (m.cx || 0) - 4, reach(x1, 1));
+          if (inf.colHas(x0, t, b) || inf.colHas(x0 + 1, t, b)) x0 = Math.max((m.cx || 0) + 4, reach(x0, -1));
+        }
+        const covers = [...await furniture(it, m, pn, x0, x1, t, b, last, findNum, open), ...textCovers(inf, m, t, b, x0, x1)];
+        /* where the cut meets the page's frame: the frame line's edge */
+        if (lefts.length) covers.push({ x0: x0 - 1, x1: x0 + 1.5, y0: t - 1, y1: b + 1 });
+        if (rights.length) covers.push({ x0: x1 - 1.5, x1: x1 + 1, y0: t - 1, y1: b + 1 });
+        if (num) covers.push(num);
+        return { src: it.src, pn, x0, x1, t, b, covers, rows: inf.colInk, dense: inf.dense, cy: inf.cy };
+      };
+
+      /* ---- a written question's cuts, in units kept together on a page: the opening lines with the first part shown,
+         then each part shown on its own. A part reaches down to where the next part starts, so its writing space comes
+         with it; on papers that print one answer space after all the parts, that space follows the last part shown. */
+      const at = sg => [sg[0], sg[1]], endOf = sg => [sg[0], sg[2]];
+      const before = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+      /* where a page's question area starts and ends: below its header (page number, the frame's top rule) and above its
+         footer (page number, barcode, "Turn over", the frame's bottom rule); never through a line of text */
+      const limits = async (it, pn) => {
+        const m = data.pdfs[it.src], inf = await pageInfo(it.src, pn, m), cy = m.cy || 0, Hp = m.H || PH, ht = Hp - 2 * cy;
+        let top = cy + 30, bot = Hp - cy - 30;
+        const furn = inf.texts.filter(tx => FURN.test(tx.s) || (/^\d{1,2}$/.test(tx.s) && Math.abs((tx.x0 + tx.x1) / 2 - (m.W || PW) / 2) < (m.W || PW) * 0.12));
+        for (const tx of furn) { if (tx.y1 < cy + 0.15 * ht) top = Math.max(top, tx.y1 + 3); if (tx.y0 > Hp - cy - 0.15 * ht) bot = Math.min(bot, tx.y0 - 3); }
+        for (const r of inf.rules) { if (r < cy + 0.12 * ht) top = Math.max(top, r + 3); if (r > Hp - cy - 0.12 * ht) bot = Math.min(bot, r - 3); }
+        return { top, bot, inf };
+      };
+      const notThrough = (inf, yy, up) => { for (const tx of inf.texts) if (!FURN.test(tx.s) && tx.y0 < yy && tx.y1 > yy) yy = up ? tx.y0 - 2 : tx.y1 + 2; return yy; };
+      const region = async (it, from, to) => {
+        const bands = [];
+        for (let pn = from[0]; pn <= to[0]; pn++) {
+          const L = await limits(it, pn);
+          const t = pn === from[0] ? from[1] : notThrough(L.inf, L.top, true), b = pn === to[0] ? to[1] : notThrough(L.inf, L.bot, false);
+          if (b - t > 6) { const band = [pn, t, b]; band.pageTop = pn !== from[0]; band.pageBot = pn !== to[0]; bands.push(band); }
+        }
+        return bands;
+      };
+      const writtenUnits = async it => {
+        const w = whole(it) || it, segs = [...(w.segs || it.segs || [])].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        if (!segs.length) return [];
+        const qStart = at(segs[0]), qEnd = endOf(segs.reduce((a, s) => before(endOf(a), endOf(s)) ? s : a));
+        const ps = (w.parts || []).filter(p => (p.s || []).length).map(p => ({ l: p.l, s: [...p.s].sort((a, b) => a[0] - b[0] || a[1] - b[1]) }));
+        const pk = pick(it), show = pk ? pk.show : it.part ? [it.part] : ps.map(p => p.l);
+        let plan;   /* [[from, to, last?], ...] per unit */
+        if (!ps.length) plan = [[[qStart[0], qStart[1] - 3, qEnd[0], qEnd[1] + 3, true]]];
+        else {
+          plan = [];
+          const starts = ps.map(p => at(p.s[0])), stemTop = w.stem && w.stem.length ? at([...w.stem].sort((a, b) => a[0] - b[0] || a[1] - b[1])[0]) : starts[0];
+          let opening = before(stemTop, starts[0]) ? [[stemTop[0], stemTop[1] - 3, starts[0][0], starts[0][1] - 2, false]] : [];
+          ps.forEach((p, k) => {
+            if (!show.includes(p.l)) return;
+            const to = k + 1 < ps.length ? [starts[k + 1][0], starts[k + 1][1] - 2] : [qEnd[0], qEnd[1] + 3];
+            const piece = [starts[k][0], starts[k][1] - 4, to[0], to[1], k === ps.length - 1];
+            if (opening) { plan.push([...opening, piece]); opening = null; } else plan.push([piece]);
+          });
+          if (opening) plan.push(opening);
+          /* the last part not shown: the space after it (the question's shared answer space, its total) still comes */
+          const lastP = ps[ps.length - 1];
+          /* papers that print one answer space after all the parts (maths): the parts follow on closely */
+          const close = ps.every((p, k) => { if (!k) return true; const e = endOf(ps[k - 1].s.reduce((a, s) => before(endOf(a), endOf(s)) ? s : a)), s0 = at(p.s[0]); return s0[0] !== e[0] || s0[1] - e[1] < 60; });
+          if (!show.includes(lastP.l) && close) {
+            const textEnd = endOf(lastP.s.reduce((a, s) => before(endOf(a), endOf(s)) ? s : a));
+            if (before([textEnd[0], textEnd[1] + 40], qEnd)) {
+              /* that space is for the whole question: the parts shown get their share of it (by marks), at least 150 pt */
+              const tot = ps.reduce((s, p) => s + ((w.parts.find(x => x.l === p.l) || {}).m || 0), 0), mine = ps.filter(p => show.includes(p.l)).reduce((s, p) => s + ((w.parts.find(x => x.l === p.l) || {}).m || 0), 0);
+              let left, span = (await region(it, [textEnd[0], textEnd[1] + 2], [qEnd[0], qEnd[1] + 3])).reduce((s, [, t, b]) => s + b - t, 0);
+              left = Math.max(150, span * (tot ? mine / tot : 0.5));
+              let to = [qEnd[0], qEnd[1] + 3];
+              if (left < span) {
+                for (const [pn, t, b] of await region(it, [textEnd[0], textEnd[1] + 2], [qEnd[0], qEnd[1] + 3])) { if (b - t >= left) { to = [pn, t + left]; break; } left -= b - t; }
+                plan.push([[textEnd[0], textEnd[1] + 2, to[0], to[1], false]]);
+              } else plan.push([[textEnd[0], textEnd[1] + 2, qEnd[0], qEnd[1] + 3, true]]);
+            }
+          }
+        }
+        /* each piece, page by page, skipping blank pages in between; the paper's question number covered on the first */
+        const m = data.pdfs[it.src], units = [];
+        let first = true;
+        for (const unit of plan) {
+          const cuts = [];
+          for (const [pa, ta, pb, tb, isLast] of unit) {
+            const bands = await region(it, [pa, ta], [pb, tb]);
+            for (const [j, band] of bands.entries()) {
+              const [pn, t, b] = band;
+              const inf = await pageInfo(it.src, pn, m); if (inf.blank && bands.length > 1) continue;
+              /* a sliver at the top of a page before the next part starts: nothing of the question's in it */
+              if (!first && bands.length > 1 && j === bands.length - 1 && b - t < 30 && !(isLast && j === bands.length - 1)) continue;
+              let num = null, findNum = false;
+              if (first) { num = await numberBox(it, [pn, t + 3, b], m); findNum = !num; first = false; }
+              const cq = await cutQ(it, pn, t, b, { last: isLast && j === bands.length - 1, num, findNum, open: { noTop: band.pageTop, noBot: band.pageBot } });
+              if (isLast && j === bands.length - 1 && bands.length > 1) cq.orphanOk = true;
+              cuts.push(cq);
+            }
+          }
+          if (cuts.length) units.push(cuts);
+        }
+        return units;
+      };
+      /* a multiple-choice question: one unit, as the bank cuts it */
+      const mcqUnit = async it => {
+        const m = data.pdfs[it.src], bands = bandsOf(it), cuts = [];
+        for (const [j, band] of bands.entries()) {
+          const [pn, t0, b0] = band;
+          const num = j === 0 ? await numberBox(it, band, m) : null;
+          cuts.push(await cutQ(it, pn, t0 - 3, b0 + 6, { last: j === bands.length - 1, num, findNum: j === 0 && !num }));
+        }
+        return cuts;
+      };
+
+      /* ---- drawing a cut: the paper's page itself, clipped (vector), scaled to the column; covers in white ---- */
+      const drawCut = async (c, sc) => {
+        const doc = await load(c.src), sp = doc.getPage(c.pn - 1), mb = sp.getMediaBox(), rot = ((sp.getRotation().angle % 360) + 360) % 360;
+        const { x0, x1, t, b } = c;
         const box = rot === 90 ? { left: mb.x + t, right: mb.x + b, bottom: mb.y + x0, top: mb.y + x1 }
           : rot === 270 ? { left: mb.x + mb.width - b, right: mb.x + mb.width - t, bottom: mb.y + mb.height - x1, top: mb.y + mb.height - x0 }
           : rot === 180 ? { left: mb.x + mb.width - x1, right: mb.x + mb.width - x0, bottom: mb.y + t, top: mb.y + b }
           : { left: mb.x + x0, right: mb.x + x1, bottom: mb.y + mb.height - b, top: mb.y + mb.height - t };
-        const ep = await out.embedPage(sp, box);
-        let sc = Math.min(1, COLW / (x1 - x0)), h = (b - t) * sc;
-        if (h > TOP - BOTTOM) { sc *= (TOP - BOTTOM) / h; h = TOP - BOTTOM; }
-        /* a page-high band just under its heading: shrink it to fit there, rather than leave the heading alone on a page */
-        if (page && room() < h && y >= TOP - 30) { sc *= room() / h; h = room(); }
-        if (!page || room() < h) newPage();
-        const left = M, by = y - h, w = (x1 - x0) * sc;
-        const at = rot === 90 ? { x: left, y: by + h, rotate: degrees(-90) } : rot === 270 ? { x: left + w, y: by, rotate: degrees(90) }
-          : rot === 180 ? { x: left + w, y: by + h, rotate: degrees(180) } : { x: left, y: by };
-        page.drawPage(ep, { ...at, xScale: sc, yScale: sc });
-        for (const cv of covers || []) {
-          const cx0 = Math.max(x0 - 1, cv.x0), cx1 = Math.min(x1 + 1, cv.x1), cy0 = Math.max(t - 1, cv.y0), cy1 = Math.min(b + 1, cv.y1);   /* 1 pt past the edge: no hairline left at the seam */
-          if (cx1 > cx0 && cy1 > cy0) page.drawRectangle({ x: left + (cx0 - x0) * sc, y: by + (b - cy1) * sc, width: (cx1 - cx0) * sc, height: (cy1 - cy0) * sc, color: white });
+        const ep = await out.embedPage(sp, box), h = (b - t) * sc, w = (x1 - x0) * sc, by = y - h;
+        const atp = rot === 90 ? { x: M, y: by + h, rotate: degrees(-90) } : rot === 270 ? { x: M + w, y: by, rotate: degrees(90) }
+          : rot === 180 ? { x: M + w, y: by + h, rotate: degrees(180) } : { x: M, y: by };
+        page.drawPage(ep, { ...atp, xScale: sc, yScale: sc });
+        for (const cv of c.covers || []) {
+          const cx0 = Math.max(x0 - 1, cv.x0), cx1 = Math.min(x1 + 1, cv.x1), cy0 = Math.max(t - 1, cv.y0), cy1 = Math.min(b + 1, cv.y1);
+          if (cx1 > cx0 && cy1 > cy0) page.drawRectangle({ x: M + (cx0 - x0) * sc, y: by + (b - cy1) * sc, width: (cx1 - cx0) * sc, height: (cy1 - cy0) * sc, color: white });
         }
-        y = by - 6;
-      };
-
-      /* cover page */
-      if (opts.cover) {
-        const pg = out.addPage([PW, PH]), total = items.reduce((a, it) => a + qMarks(it), 0);
-        /* exam pace: about 1.2 minutes a mark for written questions, a multiple-choice question about 1.9 */
-        const mins = Math.max(5, Math.round(items.reduce((a, it) => a + (it.mcq ? 1.875 : 1.2 * qMarks(it)), 0) / 5) * 5);
-        /* the title, wrapped to the page (smaller if it needs more than two lines); everything below moves down to fit */
-        const wrap = (txt, f, sz, w) => txt.split(/\s+/).reduce((ls, word) => {
-          const tryL = ls.length ? ls[ls.length - 1] + " " + word : word;
-          if (ls.length && f.widthOfTextAtSize(tryL, sz) <= w) ls[ls.length - 1] = tryL; else ls.push(word);
-          return ls;
-        }, []);
-        const title = clean(opts.title || "Worksheet");
-        let tsz = 24, tl = wrap(title, bold, tsz, 483);
-        if (tl.length > 2) { tsz = 19; tl = wrap(title, bold, tsz, 483); }
-        tl.forEach((l, k) => pg.drawText(l, { x: 56, y: 760 - k * tsz * 1.2, size: tsz, font: bold, color: ink }));
-        const ty = 760 - (tl.length - 1) * tsz * 1.2, d = 760 - ty;
-        pg.drawText(clean(data.label || ""), { x: 56, y: ty - 24, size: 11, font, color: grey });
-        const line = (label, x, yy, w) => { pg.drawText(label, { x, y: yy, size: 11, font, color: ink }); const lx = x + font.widthOfTextAtSize(label, 11) + 6; pg.drawLine({ start: { x: lx, y: yy - 2 }, end: { x: x + w, y: yy - 2 }, thickness: 0.7, color: rgb(0.55, 0.57, 0.57) }); };
-        line("Name", 56, 690 - d, 300); line("Date", 376, 690 - d, 163);
-        const tile = (label, val, x) => {
-          pg.drawRectangle({ x, y: 600 - d, width: 150, height: 58, borderColor: rgb(0.8, 0.82, 0.82), borderWidth: 1 });
-          pg.drawText(label, { x: x + 12, y: 640 - d, size: 9, font, color: grey });
-          pg.drawText(val, { x: x + 12, y: 612 - d, size: 18, font: bold, color: ink });
-        };
-        tile("Total marks", String(total), 56); tile("Suggested time", `${mins} min`, 222); tile("Your mark", `       / ${total}`, 388);
-        pg.drawText("Questions", { x: 56, y: 560 - d, size: 13, font: bold, color: ink });
-        let yy = 536 - d; const fits = Math.floor((536 - d - 70) / 19);
-        items.slice(0, fits).forEach((it, k) => {
-          pg.drawText(clean(`${k + 1}.  ${ref(it)}`), { x: 56, y: yy, size: 11, font, color: ink });
-          const mk = qMarks(it), t = `${mk} mark${mk === 1 ? "" : "s"}`;
-          pg.drawText(t, { x: 539 - font.widthOfTextAtSize(t, 11), y: yy, size: 11, font, color: grey });
-          yy -= 19;
-        });
-        if (items.length > fits) pg.drawText(`… and ${items.length - fits} more`, { x: 56, y: 56, size: 10, font, color: grey });
-      }
-
-      /* students build from the question pictures (cut the same way; the papers aren't theirs to open); the teacher
-         from the papers themselves, which stay sharp at any zoom */
-      const usePics = !seesPapers();
-      const picBytes = async p => {
-        const r = await fetch(qbPicUrl(p.src, p.n, data)); if (!r.ok) throw new Error(r.status);
-        const bmp = await createImageBitmap(await r.blob()), c = document.createElement("canvas");
-        const y0 = p.crop ? Math.round(bmp.height * p.crop[0] / 1000) : 0, y1 = p.crop ? Math.round(bmp.height * p.crop[1] / 1000) : bmp.height;
-        c.width = bmp.width; c.height = Math.max(1, y1 - y0); const cx = c.getContext("2d"); cx.drawImage(bmp, 0, y0, bmp.width, y1 - y0, 0, 0, bmp.width, y1 - y0);
-        cx.fillStyle = "#fff";
-        for (const [x0, t, x1, b] of p.cov || []) cx.fillRect(bmp.width * x0 / 1000, bmp.height * t / 1000 - y0, bmp.width * (x1 - x0) / 1000, bmp.height * (b - t) / 1000);
-        bmp.close?.();
-        const png = await new Promise(ok => c.toBlob(ok, "image/png")); c.width = c.height = 0;
-        return new Uint8Array(await png.arrayBuffer());
-      };
-      const drawPic = async p => {
-        const img = await out.embedPng(await picBytes(p));
-        let w = COLW, h = COLW * p.h / 1000;
-        if (h > TOP - BOTTOM) { w *= (TOP - BOTTOM) / h; h = TOP - BOTTOM; }
-        if (page && room() < h && y >= TOP - 30) { w *= room() / h; h = room(); }
-        if (!page || room() < h) newPage();
-        page.drawImage(img, { x: M, y: y - h, width: w, height: h });
-        y -= h + 6;
-      };
-      /* a question's pictures for the worksheet: its opening lines and the parts kept, or the question (or part) as shown */
-      const wsPics = it => {
-        const pk = pick(it);
-        if (pk && pk.w.pp) return [...(pk.w.ps || []).map(r => qbPic(pk.w.src, r)),
-          ...pk.w.parts.filter(p => pk.show.includes(p.l)).flatMap(p => ((pk.w.pp[p.l] || {}).q || []).map(r => qbPic(pk.w.src, r)))];
-        return qbPics(it, data);
-      };
-
-      /* the questions */
-      for (const [k, it] of items.entries()) {
-        if (usePics) {
-          const pics = wsPics(it); if (!pics || !pics.length) continue;
-          heading(k + 1, ref(it), COLW * pics[0].h / 1000);
-          for (const p of pics) await drawPic(p);
-          y -= 18; continue;
+        for (const rl of c.relabel || []) {
+          page.drawRectangle({ x: M + (rl.x0 - x0) * sc, y: by + (b - rl.y1) * sc, width: (rl.x1 - rl.x0) * sc, height: (rl.y1 - rl.y0) * sc, color: white });
+          if (rl.text) page.drawText(rl.text, { x: M + (rl.x0 - x0) * sc, y: by + (b - rl.y1) * sc + 1.5 * sc, size: rl.size * sc, font: bold, color: ink });
         }
-        const m = data.pdfs[it.src], doc = await load(it.src), bands = bandsOf(it); if (!bands.length) continue;
-        const x0 = (m.x0 || m.W * 0.092) - 4, x1 = (m.x1 || m.W * 0.905) + 6;
-        const num = await numberBox(it, bands[0], m);
-        heading(k + 1, ref(it), (bands[0][2] - bands[0][1]) * Math.min(1, COLW / (x1 - x0)));
-        for (const [j, band] of bands.entries()) {
-          const [pn, t0, b0] = band, t = band.openAbove ? t0 + 2 : t0 - 3, b = band.openBelow ? b0 + 1 : b0 + 6;
-          const covers = await furniture(it, m, pn, x0, x1, t, b, j === bands.length - 1, j === 0 && !num, { top: band.openAbove, bot: band.openBelow });
-          if (j === 0 && num) covers.push(num);
-          await drawBand(doc, pn, x0, x1, t, b, covers);
-        }
-        y -= 18;
-      }
-
-      /* mark schemes: one answer table for multiple choice, then each written question's rows */
-      if (opts.ms) {
-        const mcq = items.map((it, k) => [k + 1, it]).filter(([, it]) => it.mcq);
-        const written = items.map((it, k) => [k + 1, it]).filter(([, it]) => !it.mcq && it.ms && it.msPage);
-        if (mcq.length || written.length) {
-          newPage();
-          page.drawText("Mark schemes", { x: M, y: y - 22, size: 22, font: bold, color: ink }); y -= 46;
-          if (mcq.length) {
-            page.drawText("Multiple-choice answers", { x: M, y: y - 12, size: 12.5, font: bold, color: ink }); y -= 28;
-            const cols = 5, cw = COLW / cols;
-            mcq.forEach(([n, it], k) => {
-              if (k % cols === 0 && k) y -= 20;
-              if (y < BOTTOM + 20) newPage();
-              const x = M + (k % cols) * cw;
-              page.drawText(`${n}.`, { x, y: y - 12, size: 11.5, font, color: grey });
-              page.drawText(it.ans || "–", { x: x + 30, y: y - 12, size: 11.5, font: bold, color: ink });
-            });
-            y -= 40;
-          }
-          for (const [n, it] of written) {
-            if (usePics) {
-              const pk = pick(it), pics = pk ? qbAnsPics(pk.w, data, pk.sel) : qbAnsPics(it, data);
-              if (!pics || !pics.length) continue;
-              heading(n, `${ref(it)} mark scheme`, COLW * pics[0].h / 1000);
-              for (const p of pics) await drawPic(p);
-              y -= 18; continue;
+        y = by - 2;
+      };
+      const scaleOf = (c, k = 1) => Math.min(1, COLW / (c.x1 - c.x0)) * k;
+      /* a unit stays on one page: when it doesn't fit in what's left but would on a fresh page, it starts one. A cut
+         taller than a whole page is shrunk to fit. */
+      const place = async (cuts, k = 1, label = null) => {
+        if (!cuts.length) return;
+        const hs = cuts.map(c => (c.b - c.t) * scaleOf(c, k)), need = hs.reduce((a, h) => a + h + 4, 0) + (label ? 14 : 0), tall = need > TOP - BOT;
+        if (!tall && need > y - BOT && y < TOP - 5) newPage();
+        if (label) { if (y - BOT < 80) newPage(); line(label, 10, bold, 4); }
+        /* a clear row of the paper (no print across the column) near y, to split a cut there */
+        /* a clear band of paper 8 pt deep, not just under a rule (a table's top, a graph's axis) */
+        const clearAt = (c, yy) => { if (!c.rows) return false; for (let d = -4; d <= 4; d++) if (c.rows[Math.round(yy - c.cy + d)]) return false;
+          if (c.dense) for (let d = 5; d <= 14; d++) if (c.dense[Math.round(yy - c.cy - d)]) return false; return true; };
+        for (const [n, c0] of cuts.entries()) {
+          if (n && cuts[n - 1].pn !== c0.pn) y -= 4;
+          /* the question's last few lines ("Total for Question 3 is 6 marks") alone at the top of a new page: left out */
+          if (n === cuts.length - 1 && n && (c0.b - c0.t) < 130 && (c0.b - c0.t) * scaleOf(c0, k) > y - BOT && c0.orphanOk) continue;
+          let c = c0;
+          for (let guard = 0; guard < 20; guard++) {
+            let sc = scaleOf(c, k); const h = (c.b - c.t) * sc;
+            if (h <= y - BOT) { await drawCut(c, sc); break; }
+            /* just too tall (by up to 12%): drawn a little smaller rather than spill a line or two onto the next page */
+            if (h * 0.88 <= y - BOT && (c.b - c.t) > 120) { await drawCut(c, sc * (y - BOT) / h); break; }
+            /* doesn't fit: a unit taller than a page (or a cut taller than a page) is split at a clear row;
+               anything else moves to the next page whole */
+            const room = (y - BOT) / sc;
+            if ((tall || h > TOP - BOT) && room > 40) {
+              let at = null;
+              for (let yy = Math.floor(c.t + room - 2); yy > c.t + 30; yy--) if (clearAt(c, yy)) { at = yy; break; }
+              if (at) { await drawCut({ ...c, b: at }, sc); newPage(); c = { ...c, t: at }; continue; }
             }
-            const msDoc = await load(it.ms), pc = msDoc.getPageCount();
-            /* the page as seen: a page stored on its side is seen the other way round */
-            const seen = pn => { const pg = msDoc.getPage(pn - 1), r = pg.getRotation().angle % 180 !== 0; return r ? [pg.getHeight(), pg.getWidth()] : [pg.getWidth(), pg.getHeight()]; };
-            /* the question's rows, as Show answer finds them */
-            const pk = pick(it), by = pk && pk.w.msPage && pk.w.parts.every(p => p.mp) ? pk.w : it;
-            const bands = qbAnsBands(by, data, seen, pc, pk && by === pk.w ? pk.sel : undefined).map(([pn, t, b]) => { const [pw] = seen(pn); return [pn, pw * 0.04, pw * 0.96, t, b]; });
-            if (!bands.length) continue;
-            /* the heading stays with the first rows */
-            const [, fx0, fx1, ft, fb] = bands[0];
-            heading(n, `${ref(it)} mark scheme`, (fb - ft) * Math.min(1, COLW / (fx1 - fx0)));
-            for (const [pn, bx0, bx1, t, b] of bands) await drawBand(msDoc, pn, bx0, bx1, t, b, null);
-            y -= 18;
+            if (y < TOP - 30) { newPage(); continue; }
+            await drawCut(c, sc * (y - BOT) / h); break;
+          }
+        }
+      };
+
+      /* ---- the sections ---- */
+      const mcqs = items.filter(it => it.mcq), written = items.filter(it => !it.mcq);
+      const paperLab = list => {
+        const ns = [...new Set(list.map(it => { const p = String(it.paper); const d = data.spec === "9701" && p.match(/^Paper\s*(\d)\d$/); return d ? "Paper " + d[1] : p; }))];
+        if (!ns.length) return "";
+        if (ns.length === 1) return ns[0];
+        const pre = ns.every(n => /^Paper /.test(n)) ? "Papers " : ns.every(n => /^Unit /.test(n)) ? "Units " : "";
+        return ns.length <= 4 ? pre + ns.map(n => pre ? n.replace(/^(Paper|Unit) /, "") : n).join(" & ") : "";
+      };
+      const mLab = paperLab(mcqs), wLab = paperLab(written);
+      const nQ = n => `${n} question${n === 1 ? "" : "s"}`;
+      const counts = [mcqs.length ? `${mLab ? mLab + " " : ""}multiple choice (${nQ(mcqs.length)})` : "", written.length ? `${wLab ? wLab + " " : ""}structured (${nQ(written.length)})` : "",
+        opts.ms ? "Mark schemes follow each section." : ""].filter(Boolean).join("  ·  ");
+      const SECS = [];
+      const qLabel = (n, it) => {
+        const pk = pick(it), w = pk ? pk.w : whole(it) || it, all = (w.parts || []).map(p => p.l);
+        const sel = it.part ? [it.part] : pk ? pk.sel : all;
+        const lab = sel.length && sel.length < all.length ? `Q${it.q}` + sel.map(l => `(${l})`).join(", ") : `Q${it.q}`;
+        return `${n}     ${it.year} ${wsMonth(it.series).toUpperCase()} ${wsPaper(it.paper)} ${lab}`;
+      };
+
+      newPage();   /* the cover, drawn once the page numbers are known */
+      newPage();   /* blank */
+
+      /* learning outcomes: the spec points ticked in the bank for each topic the questions come from (sub-outcomes
+         unticked left out); a topic with nothing ticked lists the points its questions test */
+      const st = qbState || {}, topicsUsed = [...new Set(items.map(it => it.topic))].map(id => data.topics.find(t => t.id === id)).filter(Boolean)
+        .sort((a, b) => (data.groups || []).findIndex(g => g[0] === a.group) - (data.groups || []).findIndex(g => g[0] === b.group) || (a.num || 0) - (b.num || 0));
+      const loRows = [];
+      for (const tp of topicsUsed) {
+        const pts = Object.entries((data.points || {})[tp.group] || {}).filter(([c]) => tp.num && c.split(".")[0] === String(tp.num))
+          .sort((a, b) => +a[0].split(".")[1] - +b[0].split(".")[1]);
+        if (!pts.length) continue;
+        const own = c => pts.some(([p]) => p === c);
+        let ticked = ((st.specs || {})[tp.id] || []).filter(own);
+        if (!ticked.length) ticked = [...new Set(items.filter(it => it.topic === tp.id).flatMap(it => (it.spec || []).filter(own)))];
+        if (!ticked.length) continue;
+        const subPre = (data.subPre || {})[tp.group] || "", excl = new Set((st.subx || {})[tp.id] || []);
+        loRows.push({ head: true, code: String(tp.num), text: tp.name });
+        for (const [c, name] of pts) {
+          if (!ticked.includes(c)) continue;
+          const subs = ((data.subs || {})[subPre + c] || []).filter(x => !excl.has(x[0]));
+          if (subs.length) subs.forEach(([sc, sn, stxt]) => loRows.push({ code: sc.replace(/^[A-Z]+(?=\d)/, "").replace(/^[a-z]+:/, ""), text: stxt || sn }));
+          else loRows.push({ code: c, text: name });
+        }
+      }
+      if (loRows.length) {
+        oddStart(); SECS.push(["Learning Outcomes", pages.length]);
+        const cw = [46, COLW - 46 - 3 * 50, 50, 50, 50], FS = 7.8, LD = 9.6, PAD = 3;
+        const header = () => {
+          const hy = y, hh = 16;
+          page.drawRectangle({ x: M, y: hy - hh, width: COLW, height: hh, color: rgb(0.9, 0.9, 0.9), borderColor: rgb(0.6, 0.6, 0.6), borderWidth: 0.5 });
+          [["LO", 0], ["I can…", 1], ["Not yet", 2], ["Nearly", 3], ["Confident", 4]].forEach(([s, k]) => {
+            const x = M + cw.slice(0, k).reduce((a, v) => a + v, 0), f = bold, size = 7.5;
+            const tx = k === 1 ? x + 4 : x + cw[k] / 2 - f.widthOfTextAtSize(s, size) / 2;
+            page.drawText(s, { x: tx, y: hy - hh + 5, size, font: f, color: ink });
+          });
+          y -= hh;
+        };
+        const heading = cont => {
+          if (!cont) {
+            say(page, `${title} – Learning Outcomes`, M, y - 16, 16, bold); y -= 22;
+            say(page, subtitle, M, y - 10, 10, font); y -= 20;
+            say(page, "Tick a box for each outcome before and after the worksheet.", M, y - 8, 8.5, font, grey); y -= 18;
+          } else { say(page, `${title} – Learning Outcomes (continued)`, M, y - 12, 12, bold); y -= 24; }
+          header();
+        };
+        heading(false);
+        for (const r of loRows) {
+          const ls = wrap(r.text, r.head ? bold : font, FS, cw[1] - 8), rh = Math.max(14, ls.length * LD + 2 * PAD);
+          if (y - rh < BOT) { newPage(); heading(true); }
+          const ry = y - rh;
+          if (r.head) page.drawRectangle({ x: M, y: ry, width: COLW, height: rh, color: rgb(0.955, 0.955, 0.955) });
+          let x = M;
+          cw.forEach((v, k) => { if (!(r.head && k > 1)) page.drawRectangle({ x, y: ry, width: r.head && k === 1 ? COLW - cw[0] : v, height: rh, borderColor: rgb(0.6, 0.6, 0.6), borderWidth: 0.5 }); x += v; });
+          say(page, r.code, M + 4, y - PAD - FS, FS, r.head ? bold : font);
+          ls.forEach((l, j) => say(page, l, M + cw[0] + 4, y - PAD - FS - j * LD, FS, r.head ? bold : font));
+          if (!r.head) for (let k = 2; k < 5; k++) {
+            const bx = M + cw.slice(0, k).reduce((a, v) => a + v, 0) + cw[k] / 2 - 4;
+            page.drawRectangle({ x: bx, y: ry + rh / 2 - 4, width: 8, height: 8, borderColor: rgb(0.2, 0.2, 0.2), borderWidth: 0.6 });
+          }
+          y = ry;
+        }
+      }
+
+      if (mcqs.length) {
+        const name = `Multiple Choice${mLab ? ` (${mLab})` : ""}`;
+        oddStart(); SECS.push([name, pages.length]); line(`${title} – ${name}`, 14, bold, 8);
+        for (const [k, it] of mcqs.entries()) { await place(await mcqUnit(it), 0.92, qLabel(k + 1, it)); y -= 10; }
+        if (opts.ms) {
+          oddStart(); SECS.push(["Mark Scheme – Multiple Choice", pages.length]); line("Mark Scheme – Multiple Choice", 14, bold, 8);
+          /* Question | Answer, in four columns side by side */
+          const rows = mcqs.map((it, k) => [String(k + 1), it.ans || "?"]), RH = 15, CW = 52;
+          const fit = Math.max(1, Math.floor((y - BOT - RH) / RH)), per = Math.min(fit, Math.ceil(rows.length / 4));
+          let x = M, top = y;
+          for (let i = 0; i < rows.length; i += per) {
+            if (x + 2 * CW > PW - M) { newPage(); x = M; top = y; }
+            const col = [["Question", "Answer"], ...rows.slice(i, i + per)];
+            col.forEach((r, j) => {
+              const ry = top - (j + 1) * RH;
+              r.forEach((s, c) => {
+                page.drawRectangle({ x: x + c * CW, y: ry, width: CW, height: RH, borderColor: rgb(0.6, 0.6, 0.6), borderWidth: 0.5, color: j ? undefined : rgb(0.9, 0.9, 0.9) });
+                const size = 7.5, f = bold; page.drawText(s, { x: x + c * CW + CW / 2 - f.widthOfTextAtSize(s, size) / 2, y: ry + 5, size, font: f, color: ink });
+              });
+            });
+            x += 2 * CW + 24;
           }
         }
       }
 
-      /* page numbers and the footer on every page after the cover */
-      body.forEach((pg, k) => {
-        const c = pg.getCropBox(), rot = pg.getRotation().angle % 360, size = 8.5;
-        if (rot) return;   /* a copied sideways page keeps its own markings */
-        const pnum = `Page ${k + 1} of ${body.length}`;
-        pg.drawText(pnum, { x: c.x + c.width / 2 - font.widthOfTextAtSize(pnum, size) / 2, y: c.y + 22, size, font, color: grey });
-        const t = clean(opts.footer), w = font.widthOfTextAtSize(t, size);
-        pg.drawText(t, { x: c.x + c.width - M - w, y: c.y + 22, size, font, color: grey });
+      if (written.length) {
+        const name = `Structured Questions${wLab ? ` (${wLab})` : ""}`;
+        oddStart(); SECS.push([name, pages.length]); line(`${title} – ${name}`, 14, bold, 8);
+        for (const [k, it] of written.entries()) {
+          if (k) newPage();
+          const units = await writtenUnits(it);
+          for (const [j, u] of units.entries()) await place(u, 1, j === 0 ? qLabel(k + 1, it) : null);
+          y -= 12;
+        }
+        if (opts.ms) {
+          oddStart(); SECS.push(["Mark Scheme – Structured Questions", pages.length]); line("Mark Scheme – Structured Questions", 14, bold, 8);
+          for (const [k, it] of written.entries()) {
+            if (!it.ms || !it.msPage) continue;
+            const msDoc = await load(it.ms), pc = msDoc.getPageCount();
+            const seen = pn => { const pg = msDoc.getPage(pn - 1), r = pg.getRotation().angle % 180 !== 0; return r ? [pg.getHeight(), pg.getWidth()] : [pg.getWidth(), pg.getHeight()]; };
+            const pk = pick(it), by = pk && pk.w.msPage && pk.w.parts.every(p => p.mp) ? pk.w : it;
+            const bands = qbAnsBands(by, data, seen, pc, pk && by === pk.w ? pk.sel : undefined);
+            const cuts = [];
+            for (const [j0, [pn, t, b]] of bands.entries()) {
+              const [pw] = seen(pn), inf = await pageInfo(it.ms, pn, null);
+              if (inf.texts.some(tx => /Registered company number|registered office/i.test(tx.s))) continue;
+              const dropFoot = c => {   /* a grey header bar or a lone rule left at the foot belongs to the next rows */
+                for (let g = 0; g < 3; g++) {
+                  let yb = Math.round(c.b); while (yb > c.t + 8 && !inf.ink[yb]) yb--;
+                  let k = yb; while (k > c.t + 8 && inf.dense[k]) k--;
+                  const thick = yb - k; if (!thick) break;
+                  let j = k; while (j > c.t + 8 && !inf.ink[j]) j--;
+                  /* a filled bar (a header) or a thin rule standing apart from the rows above it; a table's own bottom border stays */
+                  if ((thick >= 4 && thick <= 22) || (thick <= 3 && k - j >= 6)) c.b = j + 3; else break;
+                }
+              };
+              /* trimmed to what's printed: no white run down to the foot of the page under the last row */
+              let t2 = t, b2 = b;
+              /* an edge that falls through a line of print (a header bar, a line of text) moves out to clear paper */
+              /* the nearest table header just above (or at) the top: the cut starts at it; otherwise the top only moves out
+                 of a line it falls through */
+              const HDR = /^(Ques|Question|Number|Scheme|Answer|Acceptable|Mark)/;
+              const hdrs = inf.texts.filter(tx => HDR.test(tx.s) && tx.x0 < pw * 0.3 && tx.y1 > t - 30 && tx.y0 < t + 4);
+              if (hdrs.length) { const h = hdrs.reduce((p, x) => x.y0 > p.y0 ? x : p); t2 = h.y0 - 2; for (let k = 0; k < 10 && t2 > 2 && inf.ink[Math.round(t2)]; k++) t2--; }
+              else for (let k = 0; k < 7 && t2 > 2 && inf.ink[Math.round(t2)]; k++) t2--;
+              for (let k = 0; k < 16 && b2 < inf.ink.length - 2 && inf.ink[Math.round(b2)]; k++) b2++;
+              const T0 = t2, B0 = b2;
+              while (b2 > t2 + 8 && !inf.ink[Math.round(b2)]) b2--;
+              while (t2 < b2 - 8 && !inf.ink[Math.round(t2)]) t2++;
+              if (b2 - t2 < 8) continue;
+              const c = { src: it.ms, pn, x0: pw * 0.015, x1: pw * 0.985, t: Math.max(T0, t2 - 3), b: Math.min(B0, b2 + 4), covers: textCovers(inf, { W: pw, H: seen(pn)[1] }, T0, B0, 0, pw), relabel: [], rows: inf.ink, cy: 0 };
+              /* a table header at the foot of the cut is the next question's: left out */
+              /* a row's label: "4(b)(ii)", "4 (b)", "(b)", "b" */
+              const labOf = s => { const mm = s.match(new RegExp(`^(?:${it.q}\\s*)?\\(?([a-h])\\)`)); return mm ? mm[1] : null; };
+              const want = pk && by === pk.w ? pk.sel : it.part ? [it.part] : null;
+              const heads = inf.texts.filter(tx => /^(Ques|Question)/.test(tx.s) && tx.x0 < pw * 0.3 && tx.y0 > c.t + 15 && tx.y0 < c.b);
+              if (heads.length) {
+                const h = heads.reduce((p, x) => x.y0 > p.y0 ? x : p);
+                const under = inf.texts.filter(tx => tx.y0 > h.y1 && tx.y0 < c.b && tx.x0 < pw * 0.22);
+                const mine = under.some(tx => new RegExp(`^${it.q}(\\s*[.(]|\\s*$)`).test(tx.s) || (want && want.includes(labOf(tx.s))));
+                const others = want && under.some(tx => labOf(tx.s) && !want.includes(labOf(tx.s)));
+                /* a header in the last 40 pt, one with none of this question's rows under it, or one heading a part not
+                   asked for, heads other rows */
+                if (!mine || others || c.b - h.y0 < 40) { c.b = h.y0 - 3; for (let k = 0; k < 20 && inf.ink[Math.round(c.b)]; k++) c.b--; }
+              }
+              /* rows of a part not asked for, above the first row asked for: the cut starts at that row (or its header) */
+              if (want && j0 === 0) {
+                const labs = inf.texts.filter(tx => tx.x0 < pw * 0.22 && tx.y0 >= c.t - 2 && tx.y0 < c.t + 60 && labOf(tx.s));
+                const first = labs.filter(tx => want.includes(labOf(tx.s))).sort((p, q) => p.y0 - q.y0)[0];
+                if (first && labs.some(tx => tx.y0 < first.y0 && !want.includes(labOf(tx.s))) || first && first.y0 - c.t > 12 && !inf.texts.some(tx => HDR.test(tx.s) && tx.y0 < first.y0 && tx.y0 > first.y0 - 30)) {
+                  const hd = inf.texts.filter(tx => HDR.test(tx.s) && tx.x0 < pw * 0.3 && tx.y0 < first.y0 && tx.y0 > first.y0 - 30);
+                  c.t = hd.length ? Math.min(...hd.map(x => x.y0)) - 3 : first.y0 - 5;
+                }
+              }
+              dropFoot(c);
+              /* nothing but a table header left (the next question's rows start just under it): no cut */
+              const HW = /^(Ques|tion|Question|Number|number|Answer|Acceptable|Additional|Guidance|Scheme|Marks?|AOs?|Notes?)$/;
+              if (!inf.texts.some(tx => tx.y0 >= c.t - 1 && tx.y1 <= c.b + 1 && !tx.s.split(/\s+/).every(w => HW.test(w)))) continue;
+              /* the rows' labels lose the paper's question number ("3(b)(ii)" reads "(b)(ii)" under this question's number) */
+              {
+                for (const tx of inf.texts) {
+                  if (tx.x0 > pw * 0.22 || tx.y1 < t || tx.y0 > b) continue;
+                  const mt = tx.s.match(new RegExp(`^(${it.q})(\\s*\\.)?(?=\\s*\\(|\\s*$)`));
+                  if (!mt) continue;
+                  const rest = tx.s.slice(mt[0].length).trim();
+                  c.relabel.push({ x0: tx.x0 - 0.5, x1: tx.x1 + 0.5, y0: tx.y0 + 0.5, y1: tx.y1 - 0.5, text: rest, size: Math.max(7, (tx.y1 - tx.y0) * 0.8) });
+                }
+              }
+              cuts.push(c);
+            }
+            if (!cuts.length) continue;
+            /* the number heads the first rows; rows keep together on a page where they fit */
+            const [first, ...rest] = cuts;
+            await place([first], 1, `${k + 1})`);
+            for (const c of rest) await place([c], 1);
+            y -= 8;
+          }
+        }
+      }
+
+      /* ---- the cover, now the page numbers are known ---- */
+      {
+        const pg = pages[0]; let yy = PH - M - 20;
+        const tsz = widthOf(title, bold, 26) > COLW ? 20 : 26;
+        wrap(title, bold, tsz, COLW).forEach(l => { say(pg, l, M, yy, tsz, bold); yy -= tsz * 1.1; });
+        yy -= 4; say(pg, subtitle, M, yy, 12, font); yy -= 20;
+        wrap(counts, font, 10, COLW).forEach(l => { say(pg, l, M, yy, 10, font, grey); yy -= 13; });
+        yy -= 40; say(pg, "Contents", M, yy, 14, bold); yy -= 8;
+        const annots = [];
+        for (const [name, pno] of SECS) {
+          yy -= 17;
+          say(pg, name, M + 6, yy, 10.5, font, blue);
+          const ps = `page ${pno}`, pw = font.widthOfTextAtSize(ps, 10.5);
+          pg.drawText(ps, { x: PW - M - 6 - pw, y: yy, size: 10.5, font, color: ink });
+          const lx0 = M + 12 + widthOf(name, font, 10.5), lx1 = PW - M - 12 - pw;
+          if (lx1 > lx0) pg.drawLine({ start: { x: lx0, y: yy + 2 }, end: { x: lx1, y: yy + 2 }, thickness: 0.6, color: rgb(0.6, 0.6, 0.6), dashArray: [1, 2] });
+          annots.push(out.context.register(out.context.obj({ Type: "Annot", Subtype: "Link", Rect: [M, yy - 4, PW - M, yy + 12], Border: [0, 0, 0],
+            Dest: [pages[pno - 1].ref, PDFName.of("XYZ"), PDFNull, PDFNull, PDFNull] })));
+        }
+        if (annots.length) pg.node.set(PDFName.of("Annots"), out.context.obj(annots));
+      }
+      /* ---- every page: number centred at the top, footers ---- */
+      pages.forEach((pg, k) => {
+        const n = String(k + 1), size = 8.5;
+        pg.drawText(n, { x: PW / 2 - bold.widthOfTextAtSize(n, size) / 2, y: PH - 24, size, font: bold, color: ink });
+        say(pg, title, M, 18, size, bold);
+        pg.drawText(AUTHOR, { x: PW - M - bold.widthOfTextAtSize(AUTHOR, size), y: 18, size, font: bold, color: ink });
       });
+      /* ---- bookmarks, one per section, with the bookmarks pane open ---- */
+      if (SECS.length) {
+        const ctx = out.context, outRef = ctx.nextRef(), refs = SECS.map(() => ctx.nextRef());
+        SECS.forEach(([name, pno], i) => {
+          const d = { Title: PDFHexString.fromText(name), Parent: outRef, Dest: [pages[pno - 1].ref, PDFName.of("XYZ"), PDFNull, PDFNull, PDFNull] };
+          if (i) d.Prev = refs[i - 1];
+          if (i < refs.length - 1) d.Next = refs[i + 1];
+          ctx.assign(refs[i], ctx.obj(d));
+        });
+        ctx.assign(outRef, ctx.obj({ Type: "Outlines", First: refs[0], Last: refs[refs.length - 1], Count: PDFNumber.of(refs.length) }));
+        out.catalog.set(PDFName.of("Outlines"), outRef);
+        out.catalog.set(PDFName.of("PageMode"), PDFName.of("UseOutlines"));
+      }
+      out.setTitle(title); out.setAuthor(AUTHOR);
+
       const blob = new Blob([await out.save()], { type: "application/pdf" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `${(opts.title || `${data.label || data.spec} worksheet`).replace(/[^\w\s.-]+/g, " ").replace(/\s+/g, " ").trim()} (${items.length} question${items.length === 1 ? "" : "s"}).pdf`;
+      a.download = `${(opts.title || `${data.label || data.spec} worksheet`).replace(/[^\w\s.&-]+/g, " ").replace(/\s+/g, " ").trim()}.pdf`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       btn.textContent = "Build PDF";
@@ -1804,7 +2168,9 @@
     const next = later || data.items.filter(x => x.ms === it.ms && !x.part && x.q > it.q && x.msPage).sort((a, b) => a.q - b.q)[0];
     const H = pn => size(pn)[1];
     const start = [it.msPage, (it.msY || 0) * H(it.msPage)];
-    let end = next ? [next.msPage, next.msY * H(next.msPage)] : [it.part ? it.msPage : Math.min(pages, it.msPage + 2), H(it.msPage) * 0.92];
+    /* the paper's last question: to the page after its last part's rows (when the bank knows where they start) */
+    const lastMp = Math.max(0, ...(it.parts || []).filter(p => p.mp).map(p => p.mp[0] + 1));
+    let end = next ? [next.msPage, next.msY * H(next.msPage)] : [it.part ? it.msPage : Math.min(pages, Math.max(it.msPage + 2, lastMp)), H(it.msPage) * 0.92];
     if (it.part && !later && next && next.msPage > it.msPage) end = [it.msPage, H(it.msPage) * 0.92];
     /* the next question (or part) usually opens with its own heading row: stop above it */
     if (next && end[0] === next.msPage) end[1] -= data.spec === "9701" ? 24 : 16;
