@@ -42,7 +42,7 @@ def main(code):
         d["points"].get(g, {}).pop(pt, None)
     order = {t["id"]: k for k, t in enumerate(d["topics"])}
     topic_of = {(t["group"], t["num"]): t["id"] for t in d["topics"]}
-    if code in ("8fm0", "9fm0"):   # cp:2.7, fs1:2.4: section id, then the point (spec_fm8.py, spec_fm.py)
+    if code in ("8fm0", "9fm0", "yma01"):   # cp:2.7, p3:4.2: section or unit id, then the point
         return main_fm8(d, tags, path, code)
     ig = code == "4ma1"
     sub = {k: t["sub"] for k, t in tags.items() if t.get("sub")}
@@ -127,12 +127,14 @@ def main(code):
 
 
 def main_fm8(d, tags, path, code="8fm0"):
-    """8FM0 and 9FM0: every section is its own group; codes are "<group>:<point>". Same placement as main().
-    9FM0 parts that only use A level Maths have codes "A:S4.1"; they sit in their paper's own section."""
+    """8FM0, 9FM0 and YMA01: every section (unit) is its own group; codes are "<group>:<point>". Same placement as
+    main(). 9FM0 parts that only use A level Maths have codes "A:S4.1"; they sit in their paper's own section.
+    YMA01 (spec_ial.py): the groups are the units p1-p4, m1, s1; a paper's own unit comes from its code (wma13 -> p3)."""
     # papers with no published mark scheme yet (June 2024 Papers 21 to 28) stay out of the bank for now;
     # their tags are kept in parts_8fm0.json, so rebuilding brings them back once the mark schemes are out
     d["items"] = [it for it in d["items"] if it.get("ms")]
-    S = __import__("spec_fm8" if code == "8fm0" else "spec_fm")
+    S = __import__({"8fm0": "spec_fm8", "9fm0": "spec_fm", "yma01": "spec_ial"}[code])
+    IAL = {"wma11": "p1", "wma12": "p2", "wma12r": "p2", "wma13": "p3", "wma14": "p4", "wme01": "m1", "wst01": "s1"}
     order = {t["id"]: k for k, t in enumerate(d["topics"])}
     topic_of = {(t["group"], t["num"]): t["id"] for t in d["topics"]}
     grp = lambda c: c.split(":")[0]
@@ -144,7 +146,7 @@ def main_fm8(d, tags, path, code="8fm0"):
         if any(k not in tags for k in keys):
             missing.append(w["id"]); items.append(w); continue
         main = [tags[k]["spec"][0] for k in keys]
-        g = w["ptype"]   # the paper's own section (spec_fm8.PAPER_GROUP)
+        g = IAL[w["ptype"]] if code == "yma01" else w["ptype"]   # the paper's own section (spec_fm8.PAPER_GROUP)
         own = lambda c: grp(c) == g
         show = lambda c: c.split(":")[1] if own(c) else c
         allc = []
@@ -184,6 +186,10 @@ def main_fm8(d, tags, path, code="8fm0"):
                 pi.update(msPage=mp[0], msY=mp[1])
             if t.get("sub"):
                 pi["sub"] = [t["sub"]]
+            # answer pictures until tools/qimg/cut.py next cuts the bank: its own part of the whole question's answer
+            pa = ((w.get("pp") or {}).get(l) or {}).get("a") or w.get("pa")
+            if pa:
+                pi["pa"] = pa
             items.append(pi)
     d["items"] = items
     put_subs(d, items, json.load(open(os.path.join(HERE, f"subs_{code}.json"))), {g: g + ":" for g, _ in S.GROUPS})
