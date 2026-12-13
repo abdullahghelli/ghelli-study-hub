@@ -133,6 +133,16 @@ def main_fm8(d, tags, path, code="8fm0"):
     # papers with no published mark scheme yet (June 2024 Papers 21 to 28) stay out of the bank for now;
     # their tags are kept in parts_8fm0.json, so rebuilding brings them back once the mark schemes are out
     d["items"] = [it for it in d["items"] if it.get("ms")]
+    # questions the build reads as one block though the paper splits them into (i)/(ii) or (a)/(b):
+    # splits_<code>.json gives their opening lines and parts, found from the paper's part labels and mark scheme rows
+    sp = os.path.join(HERE, f"splits_{code}.json")
+    splits = json.load(open(sp)) if os.path.exists(sp) else {}
+    for w in d["items"]:
+        cut = splits.get(w["id"]) if not w.get("part") else None
+        if cut and w.get("parts") and not cut.get("replace"):   # the build has found its parts since
+            cut = None
+        if cut:
+            w["stem"], w["parts"] = cut["stem"], cut["parts"]
     S = __import__({"8fm0": "spec_fm8", "9fm0": "spec_fm", "yma01": "spec_ial"}[code])
     IAL = {"wma11": "p1", "wma12": "p2", "wma12r": "p2", "wma13": "p3", "wma14": "p4", "wme01": "m1", "wst01": "s1"}
     order = {t["id"]: k for k, t in enumerate(d["topics"])}
