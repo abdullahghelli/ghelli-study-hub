@@ -126,6 +126,13 @@
   let lib = null;
   async function pdfjs() {
     if (lib) return lib;
+    /* Safari can't loop over a ReadableStream with "for await" yet; pdf.js reads a page's text that way */
+    if (window.ReadableStream && !ReadableStream.prototype[Symbol.asyncIterator]) {
+      ReadableStream.prototype[Symbol.asyncIterator] = async function* () {
+        const r = this.getReader();
+        try { for (;;) { const { done, value } = await r.read(); if (done) return; yield value; } } finally { r.releaseLock(); }
+      };
+    }
     await import(COMPAT);
     lib = await import(PDFJS);
     lib.GlobalWorkerOptions.workerSrc = WORKER;
