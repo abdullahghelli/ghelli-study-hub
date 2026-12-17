@@ -1346,6 +1346,28 @@
           }
         }
         cv.width = cv.height = 0;
+        /* Cambridge papers from 2025: a barcode across the top of the page, a QR code and corner marks at its foot */
+        {
+          const bars = [];   /* rows of many thin bars, the same bars 2 pt lower: a barcode (text rows change row to row) */
+          for (let y = 0; y + 2 * S < H; y++) {
+            let tr = 0, same = 0, ink = 0;
+            for (let x = 1; x < W; x++) { const a = inked(x, y), z = inked(x, y + 2 * S); if (a !== inked(x - 1, y)) tr++; if (a || z) { ink++; if (a === z) same++; } }
+            const on = tr >= 80 && ink && same / ink > 0.9;
+            if (on && (!bars.length || bars[bars.length - 1][1] < y - 1)) bars.push([y, y]); else if (on) bars[bars.length - 1][1] = y;
+          }
+          for (const [ya, yb] of bars) if (yb - ya >= 4 * S) rects.push({ x0: x0 - 1, x1: x1 + 1, y0: t + pt(ya) - 1.5, y1: t + pt(yb + 2 * S) + 1.5 });
+          const tc = await page.getTextContent(), top = page.view[3] + cy;
+          let newer = false;
+          for (const tx of tc.items) {
+            const str = tx.str || "", size = Math.hypot(tx.transform[2], tx.transform[3]) || 8, base = top - tx.transform[5], xa = tx.transform[4] + cx;
+            if (/^\d{4}\/\d{2}\/[A-Z]{1,2}\/[A-Z]\/\d{2}$/.test(str.trim())) newer = true;
+            /* a QR code set in a code font (its text a run of odd letters); the footer's code, copyright line and "Turn over" */
+            if (([...str].filter(ch => ch.charCodeAt(0) > 0x100).length >= 5 || /^(\d{4}\/\d{2}\/[A-Z]{1,2}\/[A-Z]\/\d{2}|© UCLES \d{4}|\[Turn over)$/.test(str.trim())) && base > t && base - size < b)
+              rects.push({ x0: xa - 1.5, x1: xa + (tx.width || size * 2) + 1.5, y0: base - size + 0.2, y1: base + 1 });   /* its top just clear of the answer line above */
+          }
+          /* the corner marks stand just outside the text column */
+          if (newer && m.x0 && m.x1) { if (x1 > m.x1 + 1.5) rects.push({ x0: m.x1 + 1.5, x1: x1 + 1, y0: t - 1, y1: b + 1 }); if (x0 < m.x0 - 1.5) rects.push({ x0: x0 - 1, x1: m.x0 - 1.5, y0: t - 1, y1: b + 1 }); }
+        }
         return rects;
       });
     } catch (e) { return []; }
@@ -1497,6 +1519,15 @@
           const on = colShare(x, Math.floor(H * 0.15), Math.floor(H * 0.85), 160) > 0.6;
           if (on) { if (run && x - run[1] <= 2) run[1] = x; else { run = [x, x]; lines.push(run); } }
         }
+        /* a barcode printed across the top or foot of the page (Cambridge papers from 2025): rows of many thin bars,
+           the same bars row after row for 5 rows or more; text rows change from one row to the next */
+        const bars = [];
+        { const on = yy => { const r = new Uint8Array(W); for (let x = 0; x < W; x++) r[x] = grey(x, yy) < 160 ? 1 : 0; return r; };
+          const look = yy => { const r = on(yy), r2 = on(Math.min(H - 1, yy + 2)); let tr = 0, same = 0, inked = 0;
+            for (let x = 1; x < W; x++) { if (r[x] !== r[x - 1]) tr++; if (r[x] || r2[x]) { inked++; if (r[x] === r2[x]) same++; } }
+            return tr >= 40 && inked && same / inked > 0.9; };
+          for (const [a, z] of [[0, Math.floor(H * 0.15)], [Math.floor(H * 0.85), H - 2]]) {
+            let n = 0; for (let yy = a; yy < z; yy++) { if (look(yy)) { if (++n === 5) bars.push([yy - 4 + cy, yy + cy]); else if (n > 5) bars[bars.length - 1][1] = yy + 2 + cy; } else n = 0; } } }
         /* the "Leave blank" column of older papers: a grey line down the right of the page */
         let lbx = null;
         for (let x = Math.floor(W * 0.8); x < Math.floor(W * 0.97); x++) if (colShare(x, Math.floor(H * 0.1), Math.floor(H * 0.9), 215) > 0.8) { lbx = x + cx; break; }
@@ -1524,11 +1555,11 @@
         const rules = []; for (let yy = 0; yy < H; yy++) if (colCnt[yy] > (m && m.x0 ? (m.x1 - m.x0 - 16) : W) * 0.9) rules.push(yy + cy);
         /* (only on papers that print "Leave blank" there; elsewhere a line there is a margin strip's edge) */
         if (lbx && !texts.some(tx => /^(Leave\s*blank|blank|Leave)$/i.test(tx.s))) lbx = null;
-        return { lines: lines.map(([a, z]) => [a + cx, z + cx]), lbx, texts, ink, dense, colInk, colCnt, colHas, crossAt, rules, cy, blank: texts.some(t => /BLANK PAGE/.test(t.s)) };
+        return { lines: lines.map(([a, z]) => [a + cx, z + cx]), lbx, bars, texts, ink, dense, colInk, colCnt, colHas, crossAt, rules, cy, blank: texts.some(t => /BLANK PAGE/.test(t.s)) };
       });
       /* the paper's printed furniture, wherever it falls in a cut: page numbers, "Turn over", barcodes and page codes,
          "DO NOT WRITE IN THIS AREA", "Leave blank", "Question 3 continued", copyright lines */
-      const FURN = /^(\*?\s*P\d{4,}[A-Z]*\d*\s*\*?|\*\s*\d{6,}\s*\*?|\[?\s*Turn over\s*\]?|DO NOT WRITE IN TH(IS|E) (AREA|MARGIN).*|Leave\s*blank|blank|BLANK PAGE|Question \d+ continued|\(Question \d+ continued\)|TOTAL FOR PAPER.*|END|©.*|Page \d+ of \d+|Q\d{1,2})$/i;
+      const FURN = /^(\d{4}\/\d{2}\/[A-Z]{1,2}\/[A-Z]\/\d{2}|\*?\s*P\d{4,}[A-Z]*\d*\s*\*?|\*\s*\d{6,}\s*\*?|\[?\s*Turn over\s*\]?|DO NOT WRITE IN TH(IS|E) (AREA|MARGIN).*|Leave\s*blank|blank|BLANK PAGE|Question \d+ continued|\(Question \d+ continued\)|TOTAL FOR PAPER.*|END|©.*|Page \d+ of \d+|Q\d{1,2})$/i;
       /* a page number: one or two digits near the page's centre line, full size and alone on its line, so a power such
          as the 3 in (2a³)³ near the top of a page is never taken for one */
       const pageNum = (inf, m, tx) => /^\d{1,2}$/.test(tx.s) && Math.abs((tx.x0 + tx.x1) / 2 - (m.W || PW) / 2) < (m.W || PW) * 0.12
@@ -1556,7 +1587,14 @@
           if (inf.colHas(x1, t, b) || inf.colHas(x1 - 1, t, b)) x1 = Math.min((m.W || PW) - (m.cx || 0) - 4, reach(x1, 1));
           if (inf.colHas(x0, t, b) || inf.colHas(x0 + 1, t, b)) x0 = Math.max((m.cx || 0) + 4, reach(x0, -1));
         }
-        const covers = [...await furniture(it, m, pn, x0, x1, t, b, last, findNum, open), ...textCovers(inf, m, t, b, x0, x1)];
+        const covers = [...await furniture(it, m, pn, x0, x1, t, b, last, findNum, open), ...textCovers(inf, m, t, b, x0, x1),
+          ...(inf.bars || []).filter(([a, z]) => z > t && a < b).map(([a, z]) => ({ x0: x0 - 1, x1: x1 + 1, y0: a - 1.5, y1: z + 1.5 }))];
+        /* pages with a barcode (Cambridge from 2025) print corner marks just outside the text column: cover the strips
+           beyond it, where no question print goes */
+        if ((inf.bars || []).length && m.x0 && m.x1) {
+          if (x1 > m.x1 + 1.5) covers.push({ x0: m.x1 + 1.5, x1: x1 + 1, y0: t - 1, y1: b + 1 });
+          if (x0 < m.x0 - 1.5) covers.push({ x0: x0 - 1, x1: m.x0 - 1.5, y0: t - 1, y1: b + 1 });
+        }
         /* where the cut meets the page's frame: the frame line's edge */
         if (lefts.length) covers.push({ x0: x0 - 1, x1: x0 + 1.5, y0: t - 1, y1: b + 1 });
         if (rights.length) covers.push({ x0: x1 - 1.5, x1: x1 + 1, y0: t - 1, y1: b + 1 });
@@ -1576,6 +1614,10 @@
         let top = cy + 30, bot = Hp - cy - 30;
         const furn = inf.texts.filter(tx => FURN.test(tx.s) || pageNum(inf, m, tx));
         for (const tx of furn) { if (tx.y1 < cy + 0.15 * ht) top = Math.max(top, tx.y1 + 3); if (tx.y0 > Hp - cy - 0.15 * ht) bot = Math.min(bot, tx.y0 - 3); }
+        /* a QR code set in a code font (its text a run of odd letters, such as ĬÕĊ¾Ġ´íÈ): Cambridge papers from 2025 print
+           it in the footer, right under the last answer line, so the cut stops just above it */
+        for (const tx of inf.texts) if (tx.y0 > Hp - cy - 0.15 * ht && [...tx.s].filter(c => c.charCodeAt(0) > 0x100).length >= 5) bot = Math.min(bot, tx.y0 - 0.5);
+        for (const [a, z] of inf.bars || []) { if (z < cy + 0.15 * ht) top = Math.max(top, z + 1.5); else bot = Math.min(bot, a - 1.5); }
         for (const r of inf.rules) { if (r < cy + 0.12 * ht) top = Math.max(top, r + 3); if (r > Hp - cy - 0.12 * ht) bot = Math.min(bot, r - 3); }
         return { top, bot, inf };
       };
@@ -1594,7 +1636,10 @@
         const bands = [];
         for (let pn = from[0]; pn <= to[0]; pn++) {
           const L = await limits(it, pn);
-          const t = pn === from[0] ? riseOver(L.inf, from[1], L.top) : notThrough(L.inf, L.top, true), b = pn === to[0] ? to[1] : notThrough(L.inf, L.bot, false);
+          /* a question's own ends never reach into the page's header or footer (a barcode, a QR code, corner marks) */
+          /* (a line's text box can run into the header or footer though its print doesn't: at most 3 pt past them) */
+          const t = pn === from[0] ? Math.max(L.top, riseOver(L.inf, from[1], L.top)) : Math.max(L.top - 3, notThrough(L.inf, L.top, true)),
+            b = pn === to[0] ? Math.min(to[1], L.bot) : Math.min(L.bot + 3, notThrough(L.inf, L.bot, false));
           if (b - t > 6) { const band = [pn, t, b]; band.pageTop = pn !== from[0]; band.pageBot = pn !== to[0]; bands.push(band); }
         }
         return bands;
