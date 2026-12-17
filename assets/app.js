@@ -1524,13 +1524,17 @@
         const rules = []; for (let yy = 0; yy < H; yy++) if (colCnt[yy] > (m && m.x0 ? (m.x1 - m.x0 - 16) : W) * 0.9) rules.push(yy + cy);
         /* (only on papers that print "Leave blank" there; elsewhere a line there is a margin strip's edge) */
         if (lbx && !texts.some(tx => /^(Leave\s*blank|blank|Leave)$/i.test(tx.s))) lbx = null;
-        return { lines: lines.map(([a, z]) => [a + cx, z + cx]), lbx, texts, ink, dense, colInk, colHas, crossAt, rules, cy, blank: texts.some(t => /BLANK PAGE/.test(t.s)) };
+        return { lines: lines.map(([a, z]) => [a + cx, z + cx]), lbx, texts, ink, dense, colInk, colCnt, colHas, crossAt, rules, cy, blank: texts.some(t => /BLANK PAGE/.test(t.s)) };
       });
       /* the paper's printed furniture, wherever it falls in a cut: page numbers, "Turn over", barcodes and page codes,
          "DO NOT WRITE IN THIS AREA", "Leave blank", "Question 3 continued", copyright lines */
       const FURN = /^(\*?\s*P\d{4,}[A-Z]*\d*\s*\*?|\*\s*\d{6,}\s*\*?|\[?\s*Turn over\s*\]?|DO NOT WRITE IN TH(IS|E) (AREA|MARGIN).*|Leave\s*blank|blank|BLANK PAGE|Question \d+ continued|\(Question \d+ continued\)|TOTAL FOR PAPER.*|END|©.*|Page \d+ of \d+|Q\d{1,2})$/i;
+      /* a page number: one or two digits near the page's centre line, full size and alone on its line, so a power such
+         as the 3 in (2a³)³ near the top of a page is never taken for one */
+      const pageNum = (inf, m, tx) => /^\d{1,2}$/.test(tx.s) && Math.abs((tx.x0 + tx.x1) / 2 - (m.W || PW) / 2) < (m.W || PW) * 0.12
+        && tx.y1 - tx.y0 >= 7 && !inf.texts.some(o => o !== tx && o.y1 > tx.y0 - 2 && o.y0 < tx.y1 + 2 && o.x1 > tx.x0 - 40 && o.x0 < tx.x1 + 40);
       const textCovers = (inf, m, t, b, x0, x1) => inf.texts.filter(tx => tx.y1 > t && tx.y0 < b && (FURN.test(tx.s)
-        || (/^\d{1,2}$/.test(tx.s) && Math.abs((tx.x0 + tx.x1) / 2 - (m.W || PW) / 2) < (m.W || PW) * 0.12 && (tx.y1 < (m.cy || 0) + 48 || tx.y0 > (m.H || PH) - (m.cy || 0) - 48))))
+        || (pageNum(inf, m, tx) && (tx.y1 < (m.cy || 0) + 48 || tx.y0 > (m.H || PH) - (m.cy || 0) - 48))))
         .map(tx => ({ x0: Math.max(x0 - 1, tx.x0 - 1.5), x1: Math.min(x1 + 1, tx.x1 + 1.5), y0: tx.y0 - 1, y1: tx.y1 + 1 }));
 
       /* a cut of a question paper's page, with everything that isn't the question covered */
@@ -1570,17 +1574,27 @@
       const limits = async (it, pn) => {
         const m = data.pdfs[it.src], inf = await pageInfo(it.src, pn, m), cy = m.cy || 0, Hp = m.H || PH, ht = Hp - 2 * cy;
         let top = cy + 30, bot = Hp - cy - 30;
-        const furn = inf.texts.filter(tx => FURN.test(tx.s) || (/^\d{1,2}$/.test(tx.s) && Math.abs((tx.x0 + tx.x1) / 2 - (m.W || PW) / 2) < (m.W || PW) * 0.12));
+        const furn = inf.texts.filter(tx => FURN.test(tx.s) || pageNum(inf, m, tx));
         for (const tx of furn) { if (tx.y1 < cy + 0.15 * ht) top = Math.max(top, tx.y1 + 3); if (tx.y0 > Hp - cy - 0.15 * ht) bot = Math.min(bot, tx.y0 - 3); }
         for (const r of inf.rules) { if (r < cy + 0.12 * ht) top = Math.max(top, r + 3); if (r > Hp - cy - 0.12 * ht) bot = Math.min(bot, r - 3); }
         return { top, bot, inf };
       };
       const notThrough = (inf, yy, up) => { for (const tx of inf.texts) if (!FURN.test(tx.s) && tx.y0 < yy && tx.y1 > yy) yy = up ? tx.y0 - 2 : tx.y1 + 2; return yy; };
+      /* a cut's top that starts inside print: up over it to the first clear rows, at most 16 pt, never above the page's
+         header. A line's powers (the 3 in 2a³ and the −3 outside its bracket) stand above the line's text box */
+      const riseOver = (inf, t, top) => {
+        const rows = inf.colCnt, cy = inf.cy || 0;   /* any inked pixel counts: a small figure's top is a pixel or two */
+        let y = Math.round(t - cy);
+        if (!rows[y] && !rows[y - 1]) return t;
+        /* two clear rows in a row end it (a small figure's thin top row can read as clear) */
+        for (let k = 0; k < 16 && y - 2 >= 0 && y - 2 + cy > top; k++) { if (!rows[y - 1] && !rows[y - 2]) return y - 1.5 + cy; y--; }
+        return t;
+      };
       const region = async (it, from, to) => {
         const bands = [];
         for (let pn = from[0]; pn <= to[0]; pn++) {
           const L = await limits(it, pn);
-          const t = pn === from[0] ? from[1] : notThrough(L.inf, L.top, true), b = pn === to[0] ? to[1] : notThrough(L.inf, L.bot, false);
+          const t = pn === from[0] ? riseOver(L.inf, from[1], L.top) : notThrough(L.inf, L.top, true), b = pn === to[0] ? to[1] : notThrough(L.inf, L.bot, false);
           if (b - t > 6) { const band = [pn, t, b]; band.pageTop = pn !== from[0]; band.pageBot = pn !== to[0]; bands.push(band); }
         }
         return bands;
