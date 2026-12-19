@@ -1,0 +1,1994 @@
+{
+"23.1.1a": [
+"Enthalpy of atomisation definition",
+"define and use the terms: enthalpy change of atomisation, ΔHat"
+],
+"23.1.1b": [
+"Lattice energy definition",
+"define and use the terms: lattice energy, ΔHlatt (the change from gas phase ions to solid lattice)"
+],
+"23.1.2a": [
+"First electron affinity definition",
+"define and use the term first electron affinity, EA"
+],
+"23.1.2b": [
+"Factors affecting electron affinity",
+"explain the factors affecting the electron affinities of elements"
+],
+"23.1.2c": [
+"Electron affinity trends: Groups 16–17",
+"describe and explain the trends in the electron affinities of the Group 16 and Group 17 elements"
+],
+"23.1.3": [
+"Constructing Born–Haber cycles",
+"construct and use Born–Haber cycles for ionic solids (limited to +1 and +2 cations, –1 and –2 anions)"
+],
+"23.1.4": [
+"Born–Haber cycle calculations",
+"carry out calculations involving Born–Haber cycles"
+],
+"23.1.5": [
+"Lattice energy: charge and radius",
+"explain, in qualitative terms, the effect of ionic charge and of ionic radius on the numerical magnitude of a lattice energy"
+],
+"23.2.1": [
+"ΔHhyd and ΔHsol definitions",
+"define and use the term enthalpy change with reference to hydration, ΔHhyd, and solution, ΔHsol"
+],
+"23.2.2": [
+"Solution–hydration energy cycles",
+"construct and use an energy cycle involving enthalpy change of solution, lattice energy and enthalpy change of hydration"
+],
+"23.2.3": [
+"Solution–hydration cycle calculations",
+"carry out calculations involving the energy cycles in 23.2.2"
+],
+"23.2.4": [
+"ΔHhyd: charge and radius",
+"explain, in qualitative terms, the effect of ionic charge and of ionic radius on the numerical magnitude of an enthalpy change of hydration"
+],
+"23.3.1": [
+"Entropy definition",
+"define the term entropy, S, as the number of possible arrangements of the particles and their energy in a given system"
+],
+"23.3.2a": [
+"Entropy sign: change of state",
+"predict and explain the sign of the entropy changes that occur: during a change in state, e.g. melting, boiling and dissolving (and their reverse)"
+],
+"23.3.2b": [
+"Entropy sign: temperature change",
+"predict and explain the sign of the entropy changes that occur: during a temperature change"
+],
+"23.3.2c": [
+"Entropy sign: gas moles change",
+"predict and explain the sign of the entropy changes that occur: during a reaction in which there is a change in the number of gaseous molecules"
+],
+"23.3.3": [
+"Calculating ΔS from S values",
+"calculate the entropy change for a reaction, ΔS⦵, given the standard entropies, S⦵, of the reactants and products, ΔS⦵ = ΣS⦵(products) – ΣS⦵(reactants) (use of ΔS⦵ = ΔS⦵surr + ΔS⦵sys is not required)"
+],
+"23.4.1": [
+"Gibbs equation: ΔG=ΔH–TΔS",
+"state and use the Gibbs equation ΔG⦵ = ΔH⦵ – TΔS⦵"
+],
+"23.4.2": [
+"Gibbs equation calculations",
+"perform calculations using the equation ΔG⦵ = ΔH⦵ – TΔS⦵"
+],
+"23.4.3": [
+"Feasibility from sign of ΔG",
+"state whether a reaction or process will be feasible by using the sign of ΔG"
+],
+"23.4.4": [
+"Temperature effect on feasibility",
+"predict the effect of temperature change on the feasibility of a reaction, given standard enthalpy and entropy changes"
+],
+"24.1.1": [
+"Predicting electrolysis products",
+"predict the identities of substances liberated during electrolysis from the state of electrolyte (molten or aqueous), position in the redox series (electrode potential) and concentration"
+],
+"24.1.2": [
+"F = Le relationship",
+"state and apply the relationship F = Le between the Faraday constant, F, the Avogadro constant, L, and the charge on the electron, e"
+],
+"24.1.3a": [
+"Charge passed: Q = It",
+"calculate: the quantity of charge passed during electrolysis, using Q = It"
+],
+"24.1.3b": [
+"Mass/volume liberated in electrolysis",
+"calculate: the mass and/or volume of substance liberated during electrolysis"
+],
+"24.1.4": [
+"Avogadro constant by electrolysis",
+"describe the determination of a value of the Avogadro constant by an electrolytic method"
+],
+"24.2.1a": [
+"Standard electrode potential definition",
+"define the terms: standard electrode (reduction) potential"
+],
+"24.2.1b": [
+"Standard cell potential definition",
+"define the terms: standard cell potential"
+],
+"24.2.2": [
+"Standard hydrogen electrode",
+"describe the standard hydrogen electrode"
+],
+"24.2.3a": [
+"Measuring E⦵: metal/ion, non-metal/ion",
+"describe methods used to measure the standard electrode potentials of: metals or non-metals in contact with their ions in aqueous solution"
+],
+"24.2.3b": [
+"Measuring E⦵: ions, different oxidation states",
+"describe methods used to measure the standard electrode potentials of: ions of the same element in different oxidation states"
+],
+"24.2.4": [
+"Calculating E⦵cell",
+"calculate a standard cell potential by combining two standard electrode potentials"
+],
+"24.2.5a": [
+"E⦵cell: polarity and electron flow",
+"use standard cell potentials to: deduce the polarity of each electrode and hence explain/deduce the direction of electron flow in the external circuit of a simple cell"
+],
+"24.2.5b": [
+"E⦵cell: reaction feasibility",
+"use standard cell potentials to: predict the feasibility of a reaction"
+],
+"24.2.6": [
+"Oxidising/reducing strength from E⦵",
+"deduce from E⦵ values the relative reactivity of elements, compounds and ions as oxidising agents or as reducing agents"
+],
+"24.2.7": [
+"Redox equations from half-equations",
+"construct redox equations using the relevant half-equations"
+],
+"24.2.8": [
+"Concentration effect on E",
+"predict qualitatively how the value of an electrode potential, E, varies with the concentrations of the aqueous ions"
+],
+"24.2.9": [
+"Nernst equation",
+"use the Nernst equation, e.g. E = E⦵ + (0.059/z) log [oxidised species]/[reduced species], to predict quantitatively how the value of an electrode potential varies with the concentrations of the aqueous ions; examples include Cu2+(aq) + 2e– ⇌ Cu(s), Fe3+(aq) + e– ⇌ Fe2+(aq)"
+],
+"24.2.10": [
+"ΔG = –nE⦵cell F",
+"understand and use the equation ΔG⦵ = –nE⦵cell F"
+],
+"25.1.1": [
+"Conjugate acid and base",
+"understand and use the terms conjugate acid and conjugate base"
+],
+"25.1.2": [
+"Identifying conjugate acid–base pairs",
+"define conjugate acid–base pairs, identifying such pairs in reactions"
+],
+"25.1.3": [
+"pH, Ka, pKa, Kw definitions",
+"define mathematically the terms pH, Ka, pKa and Kw and use them in calculations (Kb and the equation Kw = Ka × Kb will not be tested)"
+],
+"25.1.4a": [
+"pH of strong acids",
+"calculate [H+(aq)] and pH values for: strong acids"
+],
+"25.1.4b": [
+"pH of strong alkalis",
+"calculate [H+(aq)] and pH values for: strong alkalis"
+],
+"25.1.4c": [
+"pH of weak acids",
+"calculate [H+(aq)] and pH values for: weak acids"
+],
+"25.1.5a": [
+"Buffer solution definition",
+"define a buffer solution"
+],
+"25.1.5b": [
+"How buffers are made",
+"explain how a buffer solution can be made"
+],
+"25.1.5c": [
+"How buffers control pH",
+"explain how buffer solutions control pH; use chemical equations in these explanations"
+],
+"25.1.5d": [
+"Buffer uses; HCO3– in blood",
+"describe and explain the uses of buffer solutions, including the role of HCO3– in controlling pH in blood"
+],
+"25.1.6": [
+"Buffer pH calculations",
+"calculate the pH of buffer solutions, given appropriate data"
+],
+"25.1.7": [
+"Solubility product Ksp",
+"understand and use the term solubility product, Ksp"
+],
+"25.1.8": [
+"Ksp expressions",
+"write an expression for Ksp"
+],
+"25.1.9": [
+"Ksp calculations",
+"calculate Ksp from concentrations and vice versa"
+],
+"25.1.10a": [
+"Common ion effect explained",
+"understand and use the common ion effect to explain the different solubility of a compound in a solution containing a common ion"
+],
+"25.1.10b": [
+"Common ion effect calculations",
+"perform calculations using Ksp values and concentration of a common ion"
+],
+"25.2.1": [
+"Partition coefficient Kpc definition",
+"state what is meant by the term partition coefficient, Kpc"
+],
+"25.2.2": [
+"Partition coefficient calculations",
+"calculate and use a partition coefficient for a system in which the solute is in the same physical state in the two solvents"
+],
+"25.2.3": [
+"Kpc and solute/solvent polarity",
+"understand the factors affecting the numerical value of a partition coefficient in terms of the polarities of the solute and the solvents used"
+],
+"26.1.1": [
+"Rate equation key terms",
+"explain and use the terms rate equation, order of reaction, overall order of reaction, rate constant, half-life, rate-determining step and intermediate"
+],
+"26.1.2a": [
+"Using rate = k[A]m[B]n",
+"understand and use rate equations of the form rate = k[A]m[B]n (for which m and n are 0, 1 or 2)"
+],
+"26.1.2b": [
+"Deducing order from data",
+"deduce the order of a reaction from concentration–time graphs or from experimental data relating to the initial rates method and half-life method"
+],
+"26.1.2c": [
+"Interpreting rate and concentration graphs",
+"interpret experimental data in graphical form, including concentration–time and rate–concentration graphs"
+],
+"26.1.2d": [
+"Calculating initial rates",
+"calculate an initial rate using concentration data"
+],
+"26.1.2e": [
+"Constructing a rate equation",
+"construct a rate equation"
+],
+"26.1.3a": [
+"First-order half-life is constant",
+"show understanding that the half-life of a first-order reaction is independent of concentration"
+],
+"26.1.3b": [
+"Half-life calculations",
+"use the half-life of a first-order reaction in calculations"
+],
+"26.1.4a": [
+"k from initial rates",
+"calculate the numerical value of a rate constant, for example by: using the initial rates and the rate equation"
+],
+"26.1.4b": [
+"k from half-life",
+"calculate the numerical value of a rate constant, for example by: using the half-life, t½, and the equation k = 0.693 / t½"
+],
+"26.1.5a": [
+"Mechanism consistent with rate equation",
+"for a multi-step reaction: suggest a reaction mechanism that is consistent with the rate equation and the equation for the overall reaction"
+],
+"26.1.5b": [
+"Order from mechanism and RDS",
+"for a multi-step reaction: predict the order that would result from a given reaction mechanism and rate-determining step"
+],
+"26.1.5c": [
+"Rate equation from mechanism",
+"for a multi-step reaction: deduce a rate equation using a given reaction mechanism and rate-determining step for a given reaction"
+],
+"26.1.5d": [
+"Identifying intermediates and catalysts",
+"for a multi-step reaction: identify an intermediate or catalyst from a given reaction mechanism"
+],
+"26.1.5e": [
+"Identifying the rate-determining step",
+"for a multi-step reaction: identify the rate determining step from a rate equation and a given reaction mechanism"
+],
+"26.1.6": [
+"Temperature effect on k",
+"describe qualitatively the effect of temperature change on the rate constant and hence the rate of a reaction"
+],
+"26.2.1": [
+"Homogeneous vs heterogeneous catalysts",
+"explain that catalysts can be homogeneous or heterogeneous"
+],
+"26.2.2a": [
+"Heterogeneous catalysis: Fe in Haber",
+"describe the mode of action of a heterogeneous catalyst to include adsorption of reactants, bond weakening and desorption of products, for example: iron in the Haber process"
+],
+"26.2.2b": [
+"Heterogeneous catalysis: catalytic converters",
+"describe the mode of action of a heterogeneous catalyst to include adsorption of reactants, bond weakening and desorption of products, for example: palladium, platinum and rhodium in the catalytic removal of oxides of nitrogen from the exhaust gases of car engines"
+],
+"26.2.3a": [
+"Homogeneous catalysis: NOx and SO2",
+"describe the mode of action of a homogeneous catalyst by being used in one step and reformed in a later step, for example: atmospheric oxides of nitrogen in the oxidation of atmospheric sulfur dioxide"
+],
+"26.2.3b": [
+"Homogeneous catalysis: Fe2+/Fe3+, I–/S2O8 2–",
+"describe the mode of action of a homogeneous catalyst by being used in one step and reformed in a later step, for example: Fe2+ or Fe3+ in the I–/S2O82– reaction"
+],
+"27.1.1": [
+"Group 2 nitrate/carbonate thermal stability",
+"describe and explain qualitatively the trend in the thermal stability of the nitrates and carbonates including the effect of ionic radius on the polarisation of the large anion"
+],
+"27.1.2": [
+"Group 2 hydroxide/sulfate solubility energetics",
+"describe and explain qualitatively the variation in solubility and of enthalpy change of solution, ΔHsol, of the hydroxides and sulfates in terms of relative magnitudes of the enthalpy change of hydration and the lattice energy"
+],
+"28.1.1": [
+"Transition element definition",
+"define a transition element as a d-block element which forms one or more stable ions with incomplete d orbitals"
+],
+"28.1.2": [
+"Shapes of 3d orbitals",
+"sketch the shape of a 3dxy orbital and 3dz² orbital"
+],
+"28.1.3a": [
+"Transition properties: variable oxidation states",
+"understand that transition elements have the following properties: they have variable oxidation states"
+],
+"28.1.3b": [
+"Transition properties: catalysts",
+"understand that transition elements have the following properties: they behave as catalysts"
+],
+"28.1.3c": [
+"Transition properties: complex ions",
+"understand that transition elements have the following properties: they form complex ions"
+],
+"28.1.3d": [
+"Transition properties: coloured compounds",
+"understand that transition elements have the following properties: they form coloured compounds"
+],
+"28.1.4": [
+"Why variable oxidation states",
+"explain why transition elements have variable oxidation states in terms of the similarity in energy of the 3d and the 4s sub-shells"
+],
+"28.1.5": [
+"Why transition metals catalyse",
+"explain why transition elements behave as catalysts in terms of having more than one stable oxidation state, and vacant d orbitals that are energetically accessible and can form dative bonds with ligands"
+],
+"28.1.6": [
+"Why transition metals form complexes",
+"explain why transition elements form complex ions in terms of vacant d orbitals that are energetically accessible"
+],
+"28.2.1": [
+"Transition metals with ligands",
+"describe and explain the reactions of transition elements with ligands to form complexes, including the complexes of copper(II) and cobalt(II) ions with water and ammonia molecules and hydroxide and chloride ions"
+],
+"28.2.2": [
+"Ligand definition",
+"define the term ligand as a species that contains a lone pair of electrons that forms a dative covalent bond to a central metal atom / ion"
+],
+"28.2.3a": [
+"Monodentate ligands",
+"understand and use the terms: monodentate ligand including as examples H2O, NH3, Cl – and CN –"
+],
+"28.2.3b": [
+"Bidentate ligands",
+"understand and use the terms: bidentate ligand including as examples 1,2-diaminoethane, en, H2NCH2CH2NH2 and the ethanedioate ion, C2O42–"
+],
+"28.2.3c": [
+"Polydentate ligands: EDTA4–",
+"understand and use the terms: polydentate ligand including as an example EDTA4–"
+],
+"28.2.4": [
+"Complex definition",
+"define the term complex as a molecule or ion formed by a central metal atom / ion surrounded by one or more ligands"
+],
+"28.2.5": [
+"Geometry of complexes",
+"describe the geometry (shape and bond angles) of transition element complexes which are linear, square planar, tetrahedral or octahedral"
+],
+"28.2.6a": [
+"Coordination number",
+"state what is meant by coordination number"
+],
+"28.2.6b": [
+"Formula and charge of complexes",
+"predict the formula and charge of a complex ion, given the metal ion, its charge or oxidation state, the ligand and its coordination number or geometry"
+],
+"28.2.7": [
+"Ligand exchange in complexes",
+"explain qualitatively that ligand exchange can occur, including the complexes of copper(II) ions and cobalt(II) ions with water and ammonia molecules and hydroxide and chloride ions"
+],
+"28.2.8": [
+"Transition metal redox feasibility from E⦵",
+"predict, using E⦵ values, the feasibility of redox reactions involving transition elements and their ions"
+],
+"28.2.9a": [
+"Redox titration: MnO4– / C2O4 2–",
+"describe the reactions of, and perform calculations involving: MnO4– / C2O42– in acid solution given suitable data"
+],
+"28.2.9b": [
+"Redox titration: MnO4– / Fe2+",
+"describe the reactions of, and perform calculations involving: MnO4– / Fe2+ in acid solution given suitable data"
+],
+"28.2.9c": [
+"Redox titration: Cu2+ / I–",
+"describe the reactions of, and perform calculations involving: Cu2+ / I– given suitable data"
+],
+"28.2.10": [
+"Calculations for other redox systems",
+"perform calculations involving other redox systems given suitable data"
+],
+"28.3.1": [
+"Degenerate and non-degenerate d orbitals",
+"define and use the terms degenerate and non-degenerate d orbitals"
+],
+"28.3.2a": [
+"d-orbital splitting: octahedral",
+"describe the splitting of degenerate d orbitals into two non-degenerate sets of d orbitals of higher energy, and use of ΔE in: octahedral complexes, two higher and three lower d orbitals"
+],
+"28.3.2b": [
+"d-orbital splitting: tetrahedral",
+"describe the splitting of degenerate d orbitals into two non-degenerate sets of d orbitals of higher energy, and use of ΔE in: tetrahedral complexes, three higher and two lower d orbitals"
+],
+"28.3.3": [
+"Why complexes are coloured",
+"explain why transition elements form coloured compounds in terms of the frequency of light absorbed as an electron is promoted between two non-degenerate d orbitals"
+],
+"28.3.4": [
+"Ligand effect on ΔE and colour",
+"describe, in qualitative terms, the effects of different ligands on ΔE, frequency of light absorbed, and hence the complementary colour that is observed"
+],
+"28.3.5": [
+"Ligand exchange colour changes: Cu, Co",
+"use the complexes of copper(II) ions and cobalt(II) ions with water and ammonia molecules and hydroxide and chloride ions as examples of ligand exchange affecting the colour observed"
+],
+"28.4.1a": [
+"Complex isomerism: cis/trans",
+"describe the types of stereoisomerism shown by complexes, including those associated with bidentate ligands: geometrical (cis/trans) isomerism, e.g. square planar such as [Pt(NH₃)₂Cl₂] and octahedral such as [Co(NH3)4(H2O)2]2+ and [Ni(H2NCH2CH2NH2)2(H2O)2]2+"
+],
+"28.4.1b": [
+"Complex isomerism: optical",
+"describe the types of stereoisomerism shown by complexes, including those associated with bidentate ligands: optical isomerism, e.g. [Ni(H2NCH2CH2NH2)3]2+ and [Ni(H2NCH2CH2NH2)2(H2O)2]2+"
+],
+"28.4.2": [
+"Polarity of complex isomers",
+"deduce the overall polarity of complexes such as those described in 28.4.1(a) and 28.4.1(b)"
+],
+"28.5.1": [
+"Stability constant Kstab definition",
+"define the stability constant, Kstab, of a complex as the equilibrium constant for the formation of the complex ion in a solvent (from its constituent ions or molecules)"
+],
+"28.5.2": [
+"Kstab expressions",
+"write an expression for a Kstab of a complex ([H₂O] should not be included)"
+],
+"28.5.3": [
+"Kstab calculations",
+"use Kstab expressions to perform calculations"
+],
+"28.5.4": [
+"Ligand exchange and Kstab",
+"describe and explain ligand exchanges in terms of Kstab values and understand that a large Kstab is due to the formation of a stable complex ion"
+],
+"29.1.1": [
+"Functional groups (A2 table)",
+"understand that the compounds in the table on page 47 contain a functional group which dictates their physical and chemical properties"
+],
+"29.1.2": [
+"Formula types (A2 compounds)",
+"interpret and use the general, structural, displayed and skeletal formulas of the classes of compound stated in the table on page 47"
+],
+"29.1.3": [
+"Naming aliphatic compounds (A2)",
+"understand and use systematic nomenclature of simple aliphatic organic molecules (including cyclic compounds containing a single ring of up to six carbon atoms) with functional groups detailed in the table on page 47, up to six carbon atoms (six plus six for esters and amides, straight chains only for esters and nitriles)"
+],
+"29.1.4": [
+"Naming aromatic compounds",
+"understand and use systematic nomenclature of simple aromatic molecules with one benzene ring and one or more simple substituents, for example 3-nitrobenzoic acid or 2,4,6-tribromophenol"
+],
+"29.2.1a": [
+"Term: electrophilic substitution",
+"understand and use the following terminology associated with types of organic mechanisms: electrophilic substitution"
+],
+"29.2.1b": [
+"Term: addition–elimination",
+"understand and use the following terminology associated with types of organic mechanisms: addition–elimination"
+],
+"29.3.1": [
+"Benzene shape and bonding",
+"describe and explain the shape of benzene and other aromatic molecules, including sp² hybridisation, in terms of σ bonds and a delocalised π system"
+],
+"29.4.1": [
+"Properties of enantiomers",
+"understand that enantiomers have identical physical and chemical properties apart from their ability to rotate plane polarised light and their potential biological activity"
+],
+"29.4.2": [
+"Optically active, racemic mixture",
+"understand and use the terms optically active and racemic mixture"
+],
+"29.4.3": [
+"Optical isomers and polarised light",
+"describe the effect on plane polarised light of the two optical isomers of a single substance"
+],
+"29.4.4a": [
+"Chiral drugs: different activity",
+"explain the relevance of chirality to the synthetic preparation of drug molecules including: the potential different biological activity of the two enantiomers"
+],
+"29.4.4b": [
+"Chiral drugs: separating racemates",
+"explain the relevance of chirality to the synthetic preparation of drug molecules including: the need to separate a racemic mixture into two pure enantiomers"
+],
+"29.4.4c": [
+"Chiral drugs: chiral catalysts",
+"explain the relevance of chirality to the synthetic preparation of drug molecules including: the use of chiral catalysts to produce a single pure optical isomer (Candidates should appreciate that compounds can contain more than one chiral centre, but knowledge of meso compounds and nomenclature such as diastereoisomers is not required.)"
+],
+"30.1.1a": [
+"Arene halogenation with catalyst",
+"describe the chemistry of arenes as exemplified by the following reactions of benzene and methylbenzene: substitution reactions with Cl₂ and with Br₂ in the presence of a catalyst, AlCl₃ or AlBr₃, to form halogenoarenes (aryl halides)"
+],
+"30.1.1b": [
+"Arene nitration",
+"describe the chemistry of arenes as exemplified by the following reactions of benzene and methylbenzene: nitration with a mixture of concentrated HNO₃ and concentrated H₂SO₄ at a temperature between 25 °C and 60 °C"
+],
+"30.1.1c": [
+"Friedel–Crafts alkylation",
+"describe the chemistry of arenes as exemplified by the following reactions of benzene and methylbenzene: Friedel–Crafts alkylation by CH₃Cl and AlCl₃ and heat"
+],
+"30.1.1d": [
+"Friedel–Crafts acylation",
+"describe the chemistry of arenes as exemplified by the following reactions of benzene and methylbenzene: Friedel–Crafts acylation by CH₃COCl and AlCl₃ and heat"
+],
+"30.1.1e": [
+"Side-chain oxidation by KMnO4",
+"describe the chemistry of arenes as exemplified by the following reactions of benzene and methylbenzene: complete oxidation of the side-chain using hot alkaline KMnO₄ and then dilute acid to give a benzoic acid"
+],
+"30.1.1f": [
+"Hydrogenation of benzene ring",
+"describe the chemistry of arenes as exemplified by the following reactions of benzene and methylbenzene: hydrogenation of the benzene ring using H₂ and Pt/Ni catalyst and heat to form a cyclohexane ring"
+],
+"30.1.2a": [
+"Electrophilic substitution mechanism",
+"describe the mechanism of electrophilic substitution in arenes: as exemplified by the formation of nitrobenzene and bromobenzene"
+],
+"30.1.2b": [
+"Substitution over addition: delocalisation",
+"describe the mechanism of electrophilic substitution in arenes: with regards to the effect of delocalisation (aromatic stabilisation) of electrons in arenes to explain the predomination of substitution over addition"
+],
+"30.1.3": [
+"Side-chain vs ring halogenation",
+"predict whether halogenation will occur in the side-chain or in the aromatic ring in arenes depending on reaction conditions"
+],
+"30.1.4": [
+"Directing effects of substituents",
+"describe that in the electrophilic substitution of arenes, different substituents direct to different ring positions (limited to the directing effects of –NH₂, –OH, –R, –NO₂, –COOH and –COR)"
+],
+"31.1.1": [
+"Making halogenoarenes",
+"recall the reactions by which halogenoarenes can be produced: substitution of an arene with Cl₂ or Br₂ in the presence of a catalyst, AlCl₃ or AlBr₃ to form a halogenoarene, exemplified by benzene to form chlorobenzene and methylbenzene to form 2-chloromethylbenzene and 4-chloromethylbenzene"
+],
+"31.1.2": [
+"Halogenoalkane vs halogenoarene reactivity",
+"explain the difference in reactivity between a halogenoalkane and a halogenoarene as exemplified by chloroethane and chlorobenzene"
+],
+"32.1.1": [
+"Alcohols + acyl chlorides: esters",
+"describe the reaction with acyl chlorides to form esters using ethyl ethanoate"
+],
+"32.2.1a": [
+"Making phenol from diazonium salts",
+"recall the reactions (reagents and conditions) by which phenol can be produced: reaction of phenylamine with HNO₂ or NaNO₂ and dilute acid below 10 °C to produce the diazonium salt; further warming of the diazonium salt with H₂O to give phenol"
+],
+"32.2.2a": [
+"Phenol + NaOH",
+"recall the chemistry of phenol, as exemplified by the following reactions: with bases, for example NaOH(aq) to produce sodium phenoxide"
+],
+"32.2.2b": [
+"Phenol + sodium",
+"recall the chemistry of phenol, as exemplified by the following reactions: with Na(s) to produce sodium phenoxide and H2(g)"
+],
+"32.2.2c": [
+"Phenol + diazonium: azo compounds",
+"recall the chemistry of phenol, as exemplified by the following reactions: in NaOH(aq) with diazonium salts, to give azo compounds"
+],
+"32.2.2d": [
+"Nitration of phenol",
+"recall the chemistry of phenol, as exemplified by the following reactions: nitration of the aromatic ring with dilute HNO₃(aq) at room temperature to give a mixture of 2-nitrophenol and 4-nitrophenol"
+],
+"32.2.2e": [
+"Bromination of phenol",
+"recall the chemistry of phenol, as exemplified by the following reactions: bromination of the aromatic ring with Br₂(aq) to form 2,4,6-tribromophenol"
+],
+"32.2.3": [
+"Acidity of phenol",
+"explain the acidity of phenol"
+],
+"32.2.4": [
+"Acidity: water, phenol, ethanol",
+"describe and explain the relative acidities of water, phenol and ethanol"
+],
+"32.2.5": [
+"Phenol vs benzene substitution conditions",
+"explain why the reagents and conditions for the nitration and bromination of phenol are different from those for benzene"
+],
+"32.2.6": [
+"OH directs to 2,4,6",
+"recall that the hydroxyl group of a phenol directs to the 2-, 4- and 6-positions"
+],
+"32.2.7": [
+"Other phenolic compounds, e.g. naphthol",
+"apply knowledge of the reactions of phenol to those of other phenolic compounds, e.g. naphthol"
+],
+"33.1.1a": [
+"Making benzoic acid",
+"recall the reaction by which benzoic acid can be produced: reaction of an alkylbenzene with hot alkaline KMnO₄ and then dilute acid, exemplified by methylbenzene"
+],
+"33.1.2": [
+"Carboxylic acids to acyl chlorides",
+"describe the reaction of carboxylic acids with PCl₃ and heat, PCl₅ or SOCl₂ to form acyl chlorides"
+],
+"33.1.3a": [
+"Oxidation of methanoic acid",
+"recognise that some carboxylic acids can be further oxidised: the oxidation of methanoic acid, HCOOH, with Fehling’s reagent or Tollens’ reagent or acidified KMnO₄ or acidified K₂Cr₂O₇ to carbon dioxide and water"
+],
+"33.1.3b": [
+"Oxidation of ethanedioic acid",
+"recognise that some carboxylic acids can be further oxidised: the oxidation of ethanedioic acid, HOOCCOOH, with warm acidified KMnO₄ to carbon dioxide"
+],
+"33.1.4": [
+"Acidity: carboxylic acids, phenols, alcohols",
+"describe and explain the relative acidities of carboxylic acids, phenols and alcohols"
+],
+"33.1.5": [
+"Acidity of chloro-substituted acids",
+"describe and explain the relative acidities of chlorine-substituted carboxylic acids"
+],
+"33.2.1a": [
+"Esters from acyl chlorides",
+"recall the reaction by which esters can be produced: reaction of alcohols with acyl chlorides using the formation of ethyl ethanoate and phenyl benzoate as examples"
+],
+"33.3.1a": [
+"Making acyl chlorides",
+"recall the reactions (reagents and conditions) by which acyl chlorides can be produced: reaction of carboxylic acids with PCl₃ and heat, PCl₅ or SOCl₂"
+],
+"33.3.2a": [
+"Acyl chlorides: hydrolysis",
+"describe the following reactions of acyl chlorides: hydrolysis on addition of water at room temperature to give the carboxylic acid and HCl"
+],
+"33.3.2b": [
+"Acyl chlorides + alcohols",
+"describe the following reactions of acyl chlorides: reaction with an alcohol at room temperature to produce an ester and HCl"
+],
+"33.3.2c": [
+"Acyl chlorides + phenol",
+"describe the following reactions of acyl chlorides: reaction with phenol at room temperature to produce an ester and HCl"
+],
+"33.3.2d": [
+"Acyl chlorides + ammonia",
+"describe the following reactions of acyl chlorides: reaction with ammonia at room temperature to produce an amide and HCl"
+],
+"33.3.2e": [
+"Acyl chlorides + amines",
+"describe the following reactions of acyl chlorides: reaction with a primary or secondary amine at room temperature to produce an amide and HCl"
+],
+"33.3.3": [
+"Addition–elimination mechanism",
+"describe the addition–elimination mechanism of acyl chlorides in reactions in 33.3.2(a)–(e)"
+],
+"33.3.4": [
+"Ease of hydrolysis of chlorides",
+"explain the relative ease of hydrolysis of acyl chlorides, alkyl chlorides and halogenoarenes (aryl chlorides)"
+],
+"34.1.1a": [
+"Making amines: halogenoalkane + NH3",
+"recall the reactions (reagents and conditions) by which primary and secondary amines are produced: reaction of halogenoalkanes with NH₃ in ethanol heated under pressure"
+],
+"34.1.1b": [
+"Making amines: halogenoalkane + amine",
+"recall the reactions (reagents and conditions) by which primary and secondary amines are produced: reaction of halogenoalkanes with primary amines in ethanol, heated in a sealed tube / under pressure"
+],
+"34.1.1c": [
+"Making amines: reducing amides",
+"recall the reactions (reagents and conditions) by which primary and secondary amines are produced: the reduction of amides with LiAlH₄"
+],
+"34.1.1d": [
+"Making amines: reducing nitriles",
+"recall the reactions (reagents and conditions) by which primary and secondary amines are produced: the reduction of nitriles with LiAlH₄ or H₂ / Ni"
+],
+"34.1.2": [
+"Amine + acyl chloride: amides",
+"describe the condensation reaction of ammonia or an amine with an acyl chloride at room temperature to give an amide"
+],
+"34.1.3": [
+"Basicity of amines",
+"describe and explain the basicity of aqueous solutions of amines"
+],
+"34.2.1": [
+"Preparing phenylamine",
+"describe the preparation of phenylamine via the nitration of benzene to form nitrobenzene followed by reduction with hot Sn/concentrated HCl followed by NaOH(aq)"
+],
+"34.2.2a": [
+"Phenylamine + Br2(aq)",
+"describe: the reaction of phenylamine with Br₂(aq) at room temperature"
+],
+"34.2.2b": [
+"Phenylamine to diazonium salt",
+"describe: the reaction of phenylamine with HNO₂ or NaNO₂ and dilute acid below 10 °C to produce the diazonium salt; further warming of the diazonium salt with H₂O to give phenol"
+],
+"34.2.3": [
+"Basicity: NH3, ethylamine, phenylamine",
+"describe and explain the relative basicities of aqueous ammonia, ethylamine and phenylamine"
+],
+"34.2.4a": [
+"Azo coupling with phenol",
+"recall the following about azo compounds: describe the coupling of benzenediazonium chloride with phenol in NaOH(aq) to form an azo compound"
+],
+"34.2.4b": [
+"Identifying the azo group",
+"recall the following about azo compounds: identify the azo group"
+],
+"34.2.4c": [
+"Azo compounds as dyes",
+"recall the following about azo compounds: state that azo compounds are often used as dyes"
+],
+"34.2.4d": [
+"Other azo dye routes",
+"recall the following about azo compounds: that other azo dyes can be formed via a similar route"
+],
+"34.3.1a": [
+"Making amides: ammonia",
+"recall the reactions (reagents and conditions) by which amides are produced: the reaction between ammonia and an acyl chloride at room temperature"
+],
+"34.3.1b": [
+"Making amides: primary amine",
+"recall the reactions (reagents and conditions) by which amides are produced: the reaction between a primary amine and an acyl chloride at room temperature"
+],
+"34.3.2a": [
+"Amide hydrolysis",
+"describe the reactions of amides: hydrolysis with aqueous alkali or aqueous acid"
+],
+"34.3.2b": [
+"Amide reduction by LiAlH4",
+"describe the reactions of amides: the reduction of the CO group in amides with LiAlH₄ to form an amine"
+],
+"34.3.3": [
+"Amides as weak bases",
+"state and explain why amides are much weaker bases than amines"
+],
+"34.4.1": [
+"Amino acids, zwitterions, isoelectric point",
+"describe the acid / base properties of amino acids and the formation of zwitterions, to include the isoelectric point"
+],
+"34.4.2": [
+"Peptide bond formation",
+"describe the formation of amide (peptide) bonds between amino acids to give di- and tripeptides"
+],
+"34.4.3": [
+"Electrophoresis of amino acids",
+"interpret and predict the results of electrophoresis on mixtures of amino acids and dipeptides at varying pHs (the assembling of the apparatus will not be tested)"
+],
+"35.1.1a": [
+"Polyesters: diol + diacid",
+"describe the formation of polyesters: the reaction between a diol and a dicarboxylic acid or dioyl chloride"
+],
+"35.1.1b": [
+"Polyesters: hydroxycarboxylic acid",
+"describe the formation of polyesters: the reaction of a hydroxycarboxylic acid"
+],
+"35.1.2a": [
+"Polyamides: diamine + diacid",
+"describe the formation of polyamides: the reaction between a diamine and a dicarboxylic acid or dioyl chloride"
+],
+"35.1.2b": [
+"Polyamides: aminocarboxylic acid",
+"describe the formation of polyamides: the reaction of an aminocarboxylic acid"
+],
+"35.1.2c": [
+"Polyamides: amino acids",
+"describe the formation of polyamides: the reaction between amino acids"
+],
+"35.1.3": [
+"Condensation polymer repeat unit",
+"deduce the repeat unit of a condensation polymer obtained from a given monomer or pair of monomers"
+],
+"35.1.4": [
+"Monomers from condensation polymer",
+"identify the monomer(s) present in a given section of a condensation polymer molecule"
+],
+"35.2.1": [
+"Polymerisation type from monomers",
+"predict the type of polymerisation reaction for a given monomer or pair of monomers"
+],
+"35.2.2": [
+"Polymerisation type from polymer",
+"deduce the type of polymerisation reaction which produces a given section of a polymer molecule"
+],
+"35.3.1": [
+"Poly(alkenes) are non-biodegradable",
+"recognise that poly(alkenes) are chemically inert and can therefore be difficult to biodegrade"
+],
+"35.3.2": [
+"Photodegradable polymers",
+"recognise that some polymers can be degraded by the action of light"
+],
+"35.3.3": [
+"Hydrolysis of polyesters and polyamides",
+"recognise that polyesters and polyamides are biodegradable by acidic and alkaline hydrolysis"
+],
+"36.1.1a": [
+"Identifying functional groups (A2)",
+"for an organic molecule containing several functional groups: identify organic functional groups using the reactions in the syllabus"
+],
+"36.1.1b": [
+"Predicting properties and reactions (A2)",
+"for an organic molecule containing several functional groups: predict properties and reactions"
+],
+"36.1.2": [
+"Devising synthetic routes (A2)",
+"devise multi-step synthetic routes for preparing organic molecules using the reactions in the syllabus"
+],
+"36.1.3": [
+"Analysing synthetic routes (A2)",
+"analyse a given synthetic route in terms of type of reaction and reagents used for each step of it, and possible by-products"
+],
+"37.1.1a": [
+"TLC: stationary phase",
+"describe and understand the terms stationary phase, for example aluminium oxide (on a solid support)"
+],
+"37.1.1b": [
+"TLC: mobile phase",
+"describe and understand the terms mobile phase; a polar or non-polar solvent"
+],
+"37.1.1c": [
+"TLC: Rf value",
+"describe and understand the terms Rf value"
+],
+"37.1.1d": [
+"TLC: solvent front, baseline",
+"describe and understand the terms solvent front and baseline"
+],
+"37.1.2": [
+"Interpreting Rf values",
+"interpret Rf values"
+],
+"37.1.3": [
+"Explaining Rf differences",
+"explain the differences in Rf values in terms of interaction with the stationary phase and of relative solubility in the mobile phase"
+],
+"37.2.1a": [
+"GLC: stationary phase",
+"describe and understand the terms stationary phase; a high boiling point non-polar liquid (on a solid support)"
+],
+"37.2.1b": [
+"GLC: mobile phase",
+"describe and understand the terms mobile phase; an unreactive gas"
+],
+"37.2.1c": [
+"GLC: retention time",
+"describe and understand the terms retention time"
+],
+"37.2.2": [
+"GLC percentage composition",
+"interpret gas / liquid chromatograms in terms of the percentage composition of a mixture"
+],
+"37.2.3": [
+"Explaining retention times",
+"explain retention times in terms of interaction with the stationary phase"
+],
+"37.3.1a": [
+"C-13 NMR: carbon environments",
+"analyse and interpret a carbon-13 NMR spectrum of a simple molecule to deduce: the different environments of the carbon atoms present"
+],
+"37.3.1b": [
+"C-13 NMR: possible structures",
+"analyse and interpret a carbon-13 NMR spectrum of a simple molecule to deduce: the possible structures for the molecule"
+],
+"37.3.2": [
+"Number of C-13 NMR peaks",
+"predict or explain the number of peaks in a carbon-13 NMR spectrum for a given molecule"
+],
+"37.4.1a": [
+"Proton NMR: chemical shift environments",
+"analyse and interpret a proton (1H) NMR spectrum of a simple molecule to deduce: the different environments of proton present using chemical shift values"
+],
+"37.4.1b": [
+"Proton NMR: relative peak areas",
+"analyse and interpret a proton (1H) NMR spectrum of a simple molecule to deduce: the relative numbers of each type of proton present from relative peak areas"
+],
+"37.4.1c": [
+"Proton NMR: splitting (n+1 rule)",
+"analyse and interpret a proton (1H) NMR spectrum of a simple molecule to deduce: the number of equivalent protons on the carbon atom adjacent to the one to which the given proton is attached from the splitting pattern, using the n + 1 rule (limited to singlet, doublet, triplet, quartet and multiplet)"
+],
+"37.4.1d": [
+"Proton NMR: possible structures",
+"analyse and interpret a proton (1H) NMR spectrum of a simple molecule to deduce: the possible structures for the molecule"
+],
+"37.4.2": [
+"Predicting shifts and splitting",
+"predict the chemical shifts and splitting patterns of the protons in a given molecule"
+],
+"37.4.3": [
+"TMS as NMR standard",
+"describe the use of tetramethylsilane, TMS, as the standard for chemical shift measurements"
+],
+"37.4.4": [
+"Deuterated solvents in NMR",
+"state the need for deuterated solvents, e.g. CDCl₃, when obtaining a proton NMR spectrum"
+],
+"37.4.5": [
+"D2O exchange for OH/NH",
+"describe the identification of O–H and N–H protons by proton exchange using D₂O"
+],
+"1.1.1": [
+"Nuclear model of the atom",
+"understand that atoms are mostly empty space surrounding a very small, dense nucleus that contains protons and neutrons; electrons are found in shells in the empty space around the nucleus"
+],
+"1.1.2": [
+"Protons, neutrons, electrons properties",
+"identify and describe protons, neutrons and electrons in terms of their relative charges and relative masses"
+],
+"1.1.3": [
+"Atomic and mass number",
+"understand the terms atomic and proton number; mass and nucleon number"
+],
+"1.1.4": [
+"Mass and charge distribution",
+"describe the distribution of mass and charge within an atom"
+],
+"1.1.5": [
+"Particle beams in electric fields",
+"describe the behaviour of beams of protons, neutrons and electrons moving at the same velocity in an electric field"
+],
+"1.1.6": [
+"Counting subatomic particles",
+"determine the numbers of protons, neutrons and electrons present in both atoms and ions given atomic or proton number, mass or nucleon number and charge"
+],
+"1.1.7": [
+"Atomic and ionic radius trends",
+"state and explain qualitatively the variations in atomic radius and ionic radius across a period and down a group"
+],
+"1.2.1": [
+"Isotope definition",
+"define the term isotope in terms of numbers of protons and neutrons"
+],
+"1.2.2": [
+"Isotope notation",
+"understand the notation xy A for isotopes, where x is the mass or nucleon number and y is the atomic or proton number"
+],
+"1.2.3": [
+"Isotopes: same chemical properties",
+"state that and explain why isotopes of the same element have the same chemical properties"
+],
+"1.2.4": [
+"Isotopes: different physical properties",
+"state that and explain why isotopes of the same element have different physical properties, limited to mass and density"
+],
+"1.3.1": [
+"Shells, sub-shells and orbitals",
+"understand the terms: • shells, sub-shells and orbitals • principal quantum number (n) • ground state, limited to electronic configuration"
+],
+"1.3.2": [
+"Orbitals in s, p, d sub-shells",
+"describe the number of orbitals making up s, p and d sub-shells, and the number of electrons that can fill s, p and d sub-shells"
+],
+"1.3.3": [
+"Sub-shell energy order",
+"describe the order of increasing energy of the sub-shells within the first three shells and the 4s and 4p sub-shells"
+],
+"1.3.4": [
+"Describing electronic configurations",
+"describe the electronic configurations to include the number of electrons in each shell, sub-shell and orbital"
+],
+"1.3.5": [
+"Configurations: energy and repulsion",
+"explain the electronic configurations in terms of energy of the electrons and inter-electron repulsion"
+],
+"1.3.6": [
+"Writing configurations of atoms/ions",
+"determine the electronic configuration of atoms and ions given the atomic or proton number and charge, using either of the following conventions: e.g. for Fe: 1s22s22p63s23p63d64s2 (full electronic configuration) or [Ar] 3d64s2 (shorthand electronic configuration)"
+],
+"1.3.7": [
+"Electrons-in-boxes notation",
+"understand and use the electrons in boxes notation e.g. for Fe: [Ar]"
+],
+"1.3.8": [
+"Shapes of s and p orbitals",
+"describe and sketch the shapes of s and p orbitals"
+],
+"1.3.9": [
+"Free radical definition",
+"describe a free radical as a species with one or more unpaired electrons"
+],
+"1.4.1": [
+"First ionisation energy definition",
+"define and use the term first ionisation energy, IE"
+],
+"1.4.2": [
+"Ionisation energy equations",
+"construct equations to represent first, second and subsequent ionisation energies"
+],
+"1.4.3": [
+"Ionisation energy trends",
+"identify and explain the trends in ionisation energies across a period and down a group of the Periodic Table"
+],
+"1.4.4": [
+"Successive ionisation energies",
+"identify and explain the variation in successive ionisation energies of an element"
+],
+"1.4.5": [
+"Ionisation energy and nuclear attraction",
+"understand that ionisation energies are due to the attraction between the nucleus and the outer electron"
+],
+"1.4.6": [
+"Factors affecting ionisation energy",
+"explain the factors influencing the ionisation energies of elements in terms of nuclear charge, atomic/ionic radius, shielding by inner shells and sub-shells and spin-pair repulsion"
+],
+"1.4.7": [
+"Configuration from successive IEs",
+"deduce the electronic configurations of elements using successive ionisation energy data"
+],
+"1.4.8": [
+"Periodic Table position from IEs",
+"deduce the position of an element in the Periodic Table using successive ionisation energy data"
+],
+"2.1.1": [
+"Unified atomic mass unit",
+"define the unified atomic mass unit as one twelfth of the mass of a carbon-12 atom"
+],
+"2.1.2": [
+"Ar, Mr and relative masses",
+"define relative atomic mass, Ar, relative isotopic mass, relative molecular mass, Mr, and relative formula mass in terms of the unified atomic mass unit"
+],
+"2.2.1": [
+"Mole and Avogadro constant",
+"define and use the term mole in terms of the Avogadro constant"
+],
+"2.3.1a": [
+"Ionic formulas: predicting charges",
+"write formulas of ionic compounds from ionic charges and oxidation numbers (shown by a Roman numeral), including: the prediction of ionic charge from the position of an element in the Periodic Table"
+],
+"2.3.1b": [
+"Ionic formulas: common ions recall",
+"write formulas of ionic compounds from ionic charges and oxidation numbers (shown by a Roman numeral), including: recall of the names and formulas for the following ions: NO3 –, CO32–, SO42–, OH –, NH4+, Zn2+, Ag+, HCO3 –, PO43–"
+],
+"2.3.2a": [
+"Balanced and ionic equations",
+"write and construct equations (which should be balanced), including ionic equations (which should not include spectator ions)"
+],
+"2.3.2b": [
+"State symbols",
+"use appropriate state symbols in equations"
+],
+"2.3.3": [
+"Empirical and molecular formula definitions",
+"define and use the terms empirical and molecular formula"
+],
+"2.3.4": [
+"Anhydrous, hydrated, water of crystallisation",
+"understand and use the terms anhydrous, hydrated and water of crystallisation"
+],
+"2.3.5": [
+"Calculating empirical/molecular formulas",
+"calculate empirical and molecular formulas, using given data"
+],
+"2.4.1a": [
+"Moles: reacting masses, yield",
+"perform calculations including use of the mole concept, involving: reacting masses (from formulas and equations) including percentage yield calculations"
+],
+"2.4.1b": [
+"Moles: gas volumes",
+"perform calculations including use of the mole concept, involving: volumes of gases (e.g. in the burning of hydrocarbons)"
+],
+"2.4.1c": [
+"Moles: solution concentrations",
+"perform calculations including use of the mole concept, involving: volumes and concentrations of solutions"
+],
+"2.4.1d": [
+"Moles: limiting and excess reagents",
+"perform calculations including use of the mole concept, involving: limiting reagent and excess reagent (When performing calculations, candidates’ answers should reflect the number of significant figures given or asked for in the question. When rounding up or down, candidates should ensure that significant figures are neither lost unnecessarily nor used beyond what is justified (see also Mathematical requirements section).)"
+],
+"2.4.1e": [
+"Moles: deducing stoichiometry",
+"perform calculations including use of the mole concept, involving: deduce stoichiometric relationships from calculations such as those in 2.4.1(a)–(d)"
+],
+"3.1.1": [
+"Electronegativity definition",
+"define electronegativity as the power of an atom to attract electrons to itself"
+],
+"3.1.2": [
+"Factors affecting electronegativity",
+"explain the factors influencing the electronegativities of the elements in terms of nuclear charge, atomic radius and shielding by inner shells and sub-shells"
+],
+"3.1.3": [
+"Electronegativity trends",
+"state and explain the trends in electronegativity across a period and down a group of the Periodic Table"
+],
+"3.1.4": [
+"Bond type from electronegativity",
+"use the differences in Pauling electronegativity values to predict the formation of ionic and covalent bonds (the presence of covalent character in some ionic compounds will not be assessed) (Pauling electronegativity values will be given where necessary)"
+],
+"3.2.1": [
+"Ionic bonding definition",
+"define ionic bonding as the electrostatic attraction between oppositely charged ions (positively charged cations and negatively charged anions)"
+],
+"3.2.2": [
+"Ionic bonding examples",
+"describe ionic bonding including the examples of sodium chloride, magnesium oxide and calcium fluoride"
+],
+"3.3.1": [
+"Metallic bonding definition",
+"define metallic bonding as the electrostatic attraction between positive metal ions and delocalised electrons"
+],
+"3.4.1a": [
+"Covalent bonding in molecules",
+"define covalent bonding (electrostatic attraction between two nuclei and a shared pair of electrons); describe covalent bonding in molecules including: • hydrogen, H2 • oxygen, O2 • nitrogen, N2 • chlorine, Cl 2 • hydrogen chloride, HCl • carbon dioxide, CO2 • ammonia, NH3 • methane, CH4 • ethane, C2H6 • ethene, C2H4"
+],
+"3.4.1b": [
+"Period 3 expanded octets",
+"define covalent bonding (electrostatic attraction between two nuclei and a shared pair of electrons); understand that elements in period 3 can expand their octet including in the compounds sulfur dioxide, SO2, phosphorus pentachloride, PCl 5 , and sulfur hexafluoride, SF6"
+],
+"3.4.1c": [
+"Coordinate (dative) bonding",
+"define covalent bonding (electrostatic attraction between two nuclei and a shared pair of electrons); describe coordinate (dative covalent) bonding, including in the reaction between ammonia and hydrogen chloride gases to form the ammonium ion, NH4+ , and in the Al 2Cl 6 molecule"
+],
+"3.4.2a": [
+"σ and π orbital overlap",
+"describe covalent bonds in terms of orbital overlap giving σ and π bonds (σ by direct overlap; π by sideways overlap of adjacent p orbitals)"
+],
+"3.4.2b": [
+"σ and π bonds in molecules",
+"describe how the σ and π bonds form in molecules including H₂, C₂H₆, C₂H₄, HCN and N₂"
+],
+"3.4.2c": [
+"sp, sp2, sp3 hybridisation",
+"use the concept of hybridisation to describe sp, sp² and sp³ orbitals"
+],
+"3.4.3a": [
+"Bond energy and length definitions",
+"define the terms bond energy (energy required to break one mole of a particular covalent bond in the gaseous state) and bond length (internuclear distance of two covalently bonded atoms)"
+],
+"3.4.3b": [
+"Bond energy and reactivity",
+"use bond energy values and the concept of bond length to compare the reactivity of covalent molecules"
+],
+"3.5.1": [
+"VSEPR shapes and bond angles",
+"state and explain the shapes of, and bond angles in, molecules by using VSEPR theory, including as simple examples: • BF3 (trigonal planar, 120°) • CO2 (linear, 180°) • CH4 (tetrahedral, 109.5°) • NH3 (pyramidal, 107°) • H2O (non-linear, 104.5°) • SF6 (octahedral, 90°) • PF5 (trigonal bipyramidal, 120° and 90°)"
+],
+"3.5.2": [
+"Predicting shapes of analogues",
+"predict the shapes of, and bond angles in, molecules and ions analogous to those specified in 3.5.1"
+],
+"3.6.1a": [
+"Hydrogen bonding: NH3, H2O",
+"describe hydrogen bonding, limited to molecules containing N–H and O–H groups, including ammonia and water as simple examples"
+],
+"3.6.1b": [
+"Anomalous properties of water",
+"use the concept of hydrogen bonding to explain the anomalous properties of H₂O (ice and water): high melting and boiling points, high surface tension, density of ice compared with water"
+],
+"3.6.2": [
+"Bond polarity and dipole moments",
+"use the concept of electronegativity to explain bond polarity and dipole moments of molecules"
+],
+"3.6.3a": [
+"Van der Waals' forces definition",
+"describe van der Waals’ forces as the intermolecular forces between molecular entities other than those due to bond formation, and use the term as a generic term for all intermolecular forces"
+],
+"3.6.3b": [
+"Types of van der Waals' forces",
+"describe the types of van der Waals’ forces: instantaneous dipole–induced dipole (id-id) forces; permanent dipole–permanent dipole (pd-pd) forces, including hydrogen bonding"
+],
+"3.6.3c": [
+"Hydrogen bonding as pd-pd",
+"describe hydrogen bonding and understand that hydrogen bonding is a special case of permanent dipole–permanent dipole forces where hydrogen is bonded to a highly electronegative atom"
+],
+"3.6.4": [
+"Bonding vs intermolecular force strength",
+"state that, in general, ionic, covalent and metallic bonding are stronger than intermolecular forces"
+],
+"3.7.1": [
+"Dot-and-cross diagrams",
+"use dot-and-cross diagrams to illustrate ionic, covalent and coordinate bonding including the representation of any compounds stated in 3.4 and 3.5 (dot-and-cross diagrams may include species with atoms which have an expanded octet or species with an odd number of electrons)"
+],
+"4.1.1": [
+"Origin of gas pressure",
+"explain the origin of pressure in a gas in terms of collisions between gas molecules and the wall of the container"
+],
+"4.1.2": [
+"Ideal gas assumptions",
+"understand that ideal gases have zero particle volume and no intermolecular forces of attraction"
+],
+"4.1.3": [
+"Ideal gas equation pV = nRT",
+"state and use the ideal gas equation pV = nRT in calculations, including in the determination of Mr"
+],
+"4.2.1a": [
+"Lattice: giant ionic",
+"describe, in simple terms, the lattice structure of a crystalline solid which is: giant ionic, including sodium chloride and magnesium oxide"
+],
+"4.2.1b": [
+"Lattice: simple molecular",
+"describe, in simple terms, the lattice structure of a crystalline solid which is: simple molecular, including iodine, buckminsterfullerene C60 and ice"
+],
+"4.2.1c": [
+"Lattice: giant molecular",
+"describe, in simple terms, the lattice structure of a crystalline solid which is: giant molecular, including silicon(IV ) oxide, graphite and diamond"
+],
+"4.2.1d": [
+"Lattice: giant metallic",
+"describe, in simple terms, the lattice structure of a crystalline solid which is: giant metallic, including copper"
+],
+"4.2.2": [
+"Structure and physical properties",
+"describe, interpret and predict the effect of different types of structure and bonding on the physical properties of substances, including melting point, boiling point, electrical conductivity and solubility"
+],
+"4.2.3": [
+"Deducing structure and bonding",
+"deduce the type of structure and bonding present in a substance from given information"
+],
+"5.1.1": [
+"Exothermic and endothermic changes",
+"understand that chemical reactions are accompanied by enthalpy changes and these changes can be exothermic (ΔH is negative) or endothermic (ΔH is positive)"
+],
+"5.1.2": [
+"Reaction pathway diagrams",
+"construct and interpret a reaction pathway diagram, in terms of the enthalpy change of the reaction and of the activation energy"
+],
+"5.1.3a": [
+"Standard conditions definition",
+"define and use the terms: standard conditions (this syllabus assumes that these are 298 K and 101 kPa) shown by ⦵"
+],
+"5.1.3b": [
+"Standard enthalpy change definitions",
+"define and use the terms: enthalpy change with particular reference to: reaction, ΔHr , formation, ΔHf , combustion, ΔHc , neutralisation, ΔHneut"
+],
+"5.1.4": [
+"Bond breaking and making",
+"understand that energy transfers occur during chemical reactions because of the breaking and making of chemical bonds"
+],
+"5.1.5": [
+"ΔHr from bond energies",
+"use bond energies (ΔH positive, i.e. bond breaking) to calculate enthalpy change of reaction, ΔHr"
+],
+"5.1.6": [
+"Exact vs average bond energies",
+"understand that some bond energies are exact and some bond energies are averages"
+],
+"5.1.7": [
+"Calorimetry: q = mcΔT",
+"calculate enthalpy changes from appropriate experimental results, including the use of the relationships q = mcΔT and ΔH = –mcΔT/n"
+],
+"5.2.1": [
+"Hess's law energy cycles",
+"apply Hess’s law to construct simple energy cycles"
+],
+"5.2.2a": [
+"Hess cycles: indirect enthalpy changes",
+"carry out calculations using cycles and relevant energy terms, including: determining enthalpy changes that cannot be found by direct experiment"
+],
+"5.2.2b": [
+"Hess cycles: bond energy data",
+"carry out calculations using cycles and relevant energy terms, including: use of bond energy data"
+],
+"6.1.1": [
+"Calculating oxidation numbers",
+"calculate oxidation numbers of elements in compounds and ions"
+],
+"6.1.2": [
+"Balancing with oxidation numbers",
+"use changes in oxidation numbers to help balance chemical equations"
+],
+"6.1.3": [
+"Redox and disproportionation terms",
+"explain and use the terms redox, oxidation, reduction and disproportionation in terms of electron transfer and changes in oxidation number"
+],
+"6.1.4": [
+"Oxidising and reducing agents",
+"explain and use the terms oxidising agent and reducing agent"
+],
+"6.1.5": [
+"Roman numeral oxidation numbers",
+"use a Roman numeral to indicate the magnitude of the oxidation number of an element"
+],
+"7.1.1a": [
+"Reversible reactions",
+"understand what is meant by a reversible reaction"
+],
+"7.1.1b": [
+"Dynamic equilibrium",
+"understand what is meant by dynamic equilibrium in terms of the rate of forward and reverse reactions being equal and the concentration of reactants and products remaining constant"
+],
+"7.1.1c": [
+"Closed system for equilibrium",
+"understand the need for a closed system in order to establish dynamic equilibrium"
+],
+"7.1.2": [
+"Le Chatelier's principle definition",
+"define Le Chatelier’s principle as: if a change is made to a system at dynamic equilibrium, the position of equilibrium moves to minimise this change"
+],
+"7.1.3": [
+"Applying Le Chatelier's principle",
+"use Le Chatelier’s principle to deduce qualitatively (from appropriate information) the effects of changes in temperature, concentration, pressure or presence of a catalyst on a system at equilibrium"
+],
+"7.1.4": [
+"Kc expressions",
+"deduce expressions for equilibrium constants in terms of concentrations, Kc"
+],
+"7.1.5": [
+"Mole fraction and partial pressure",
+"use the terms mole fraction and partial pressure"
+],
+"7.1.6": [
+"Kp expressions",
+"deduce expressions for equilibrium constants in terms of partial pressures, Kp (use of the relationship between Kp and Kc is not required)"
+],
+"7.1.7": [
+"Kc and Kp calculations",
+"use the Kc and Kp expressions to carry out calculations (such calculations will not require the solving of quadratic equations)"
+],
+"7.1.8": [
+"Equilibrium quantities calculations",
+"calculate the quantities present at equilibrium, given appropriate data"
+],
+"7.1.9": [
+"Factors affecting K value",
+"state whether changes in temperature, concentration or pressure or the presence of a catalyst affect the value of the equilibrium constant for a reaction"
+],
+"7.1.10": [
+"Haber and Contact processes",
+"describe and explain the conditions used in the Haber process and the Contact process, as examples of the importance of an understanding of dynamic equilibrium in the chemical industry and the application of Le Chatelier’s principle"
+],
+"7.2.1": [
+"Common acids: names, formulas",
+"state the names and formulas of the common acids, limited to hydrochloric acid, HCl, sulfuric acid, H2SO4, nitric acid, HNO3, ethanoic acid, CH3COOH"
+],
+"7.2.2": [
+"Common alkalis: names, formulas",
+"state the names and formulas of the common alkalis, limited to sodium hydroxide, NaOH, potassium hydroxide, KOH, ammonia, NH3"
+],
+"7.2.3": [
+"Brønsted–Lowry theory",
+"describe the Brønsted–Lowry theory of acids and bases"
+],
+"7.2.4": [
+"Strong vs weak dissociation",
+"describe strong acids and strong bases as fully dissociated in aqueous solution and weak acids and weak bases as partially dissociated in aqueous solution"
+],
+"7.2.5": [
+"pH scale basics",
+"appreciate that water has pH of 7, acid solutions pH of below 7 and alkaline solutions pH of above 7"
+],
+"7.2.6": [
+"Strong vs weak acid behaviour",
+"explain qualitatively the differences in behaviour between strong and weak acids including the reaction with a reactive metal and difference in pH values by use of a pH meter, universal indicator or conductivity"
+],
+"7.2.7": [
+"Neutralisation: H+ + OH–",
+"understand that neutralisation reactions occur when H+(aq) and OH – (aq) form H2O(l)"
+],
+"7.2.8": [
+"Salts from neutralisation",
+"understand that salts are formed in neutralisation reactions"
+],
+"7.2.9": [
+"pH titration curves",
+"sketch the pH titration curves of titrations using combinations of strong and weak acids with strong and weak alkalis"
+],
+"7.2.10": [
+"Choosing titration indicators",
+"select suitable indicators for acid-alkali titrations, given appropriate data (pKa values will not be used)"
+],
+"8.1.1": [
+"Rate and collision terms",
+"explain and use the term rate of reaction, frequency of collisions, effective collisions and non-effective collisions"
+],
+"8.1.2": [
+"Concentration and pressure effects on rate",
+"explain qualitatively, in terms of frequency of effective collisions, the effect of concentration and pressure changes on the rate of a reaction"
+],
+"8.1.3": [
+"Calculating rate from data",
+"use experimental data to calculate the rate of a reaction"
+],
+"8.2.1": [
+"Activation energy definition",
+"define activation energy, EA, as the minimum energy required for a collision to be effective"
+],
+"8.2.2": [
+"Boltzmann distribution and Ea",
+"sketch and use the Boltzmann distribution to explain the significance of activation energy"
+],
+"8.2.3": [
+"Temperature effect on rate",
+"explain qualitatively, in terms both of the Boltzmann distribution and of frequency of effective collisions, the effect of temperature change on the rate of a reaction"
+],
+"8.3.1a": [
+"Catalysis: lower Ea pathway",
+"explain and use the terms catalyst and catalysis: explain that, in the presence of a catalyst, a reaction has a different mechanism, i.e. one of lower activation energy"
+],
+"8.3.1b": [
+"Catalysis: Boltzmann distribution",
+"explain and use the terms catalyst and catalysis: explain this catalytic effect in terms of the Boltzmann distribution"
+],
+"8.3.1c": [
+"Catalysis: reaction pathway diagram",
+"explain and use the terms catalyst and catalysis: construct and interpret a reaction pathway diagram, for a reaction in the presence and absence of an effective catalyst"
+],
+"9.1.1": [
+"Period 3 physical property trends",
+"describe qualitatively (and indicate the periodicity in) the variations in atomic radius, ionic radius, melting point and electrical conductivity of the elements"
+],
+"9.1.2": [
+"Period 3 melting point, conductivity",
+"explain the variation in melting point and electrical conductivity in terms of the structure and bonding of the elements"
+],
+"9.2.1": [
+"Period 3 elements: O2, Cl2, water",
+"describe, and write equations for, the reactions of the elements with oxygen (to give Na2O, MgO, Al 2O3, P4O10, SO2), chlorine (to give NaCl, MgCl 2, Al Cl 3, SiCl 4, PCl 5) and water (Na and Mg only)"
+],
+"9.2.2": [
+"Period 3 oxide/chloride oxidation numbers",
+"state and explain the variation in the oxidation number of the oxides (Na2O, MgO, Al 2O3, P4O10, SO2 and SO3 only) and chlorides (NaCl, MgCl 2, Al Cl 3, SiCl 4, PCl 5 only) in terms of their outer shell (valence shell) electrons"
+],
+"9.2.3": [
+"Period 3 oxides + water",
+"describe, and write equations for, the reactions, if any, of the oxides Na2O, MgO, Al 2O3, SiO2, P4O10, SO2 and SO3 with water including the likely pHs of the solutions obtained"
+],
+"9.2.4": [
+"Period 3 oxides: acid/base behaviour",
+"describe, explain, and write equations for, the acid / base behaviour of the oxides Na2O, MgO, Al 2O3, P4O10, SO2 and SO3 and the hydroxides NaOH, Mg(OH)2 and Al (OH)3 including, where relevant, amphoteric behaviour in reactions with acids and bases (sodium hydroxide only)"
+],
+"9.2.5": [
+"Period 3 chlorides + water",
+"describe, explain, and write equations for, the reactions of the chlorides NaCl, MgCl 2, Al Cl 3, SiCl 4, PCl 5 with water including the likely pHs of the solutions obtained"
+],
+"9.2.6": [
+"Period 3 trends: bonding, electronegativity",
+"explain the variations and trends in 9.2.2, 9.2.3, 9.2.4 and 9.2.5 in terms of bonding and electronegativity"
+],
+"9.2.7": [
+"Bonding in oxides/chlorides from properties",
+"suggest the types of chemical bonding present in the chlorides and oxides from observations of their chemical and physical properties"
+],
+"9.3.1": [
+"Predicting properties from periodicity",
+"predict the characteristic properties of an element in a given group by using knowledge of chemical periodicity"
+],
+"9.3.2": [
+"Identifying unknown elements",
+"deduce the nature, possible position in the Periodic Table and identity of unknown elements from given information about physical and chemical properties"
+],
+"10.1.1": [
+"Group 2 elements: O2, water, acids",
+"describe, and write equations for, the reactions of the elements with oxygen, water and dilute hydrochloric and sulfuric acids"
+],
+"10.1.2": [
+"Group 2 oxides, hydroxides, carbonates reactions",
+"describe, and write equations for, the reactions of the oxides, hydroxides and carbonates with water and dilute hydrochloric and sulfuric acids"
+],
+"10.1.3": [
+"Group 2 thermal decomposition",
+"describe, and write equations for, the thermal decomposition of the nitrates and carbonates, to include the trend in thermal stabilities"
+],
+"10.1.4": [
+"Group 2 property trends",
+"describe, and make predictions from, the trends in physical and chemical properties of the elements involved in the reactions in 10.1.1 and the compounds involved in 10.1.2, 10.1.3 and 10.1.5"
+],
+"10.1.5": [
+"Group 2 hydroxide/sulfate solubility",
+"state the variation in the solubilities of the hydroxides and sulfates"
+],
+"11.1.1": [
+"Halogen colours and volatility",
+"describe the colours and the trend in volatility of chlorine, bromine and iodine"
+],
+"11.1.2": [
+"Halogen bond strength trend",
+"describe and explain the trend in the bond strength of the halogen molecules"
+],
+"11.1.3": [
+"Halogen volatility and id-id forces",
+"interpret the volatility of the elements in terms of instantaneous dipole–induced dipole forces"
+],
+"11.2.1": [
+"Halogens as oxidising agents",
+"describe the relative reactivity of the elements as oxidising agents"
+],
+"11.2.2": [
+"Halogens + hydrogen",
+"describe the reactions of the elements with hydrogen and explain their relative reactivity in these reactions"
+],
+"11.2.3": [
+"Hydrogen halide thermal stability",
+"describe the relative thermal stabilities of the hydrogen halides and explain these in terms of bond strengths"
+],
+"11.3.1": [
+"Halide ions as reducing agents",
+"describe the relative reactivity of halide ions as reducing agents"
+],
+"11.3.2a": [
+"Halides + Ag+ then NH3",
+"describe and explain the reactions of halide ions with: aqueous silver ions followed by aqueous ammonia (the formation and formula of the [Ag(NH3)2]+ complex is not required)"
+],
+"11.3.2b": [
+"Halides + concentrated H2SO4",
+"describe and explain the reactions of halide ions with: concentrated sulfuric acid, to include balanced chemical equations"
+],
+"11.4.1": [
+"Chlorine + cold/hot NaOH",
+"describe and interpret, in terms of changes in oxidation number, the reaction of chlorine with cold and with hot aqueous sodium hydroxide and recognise these as disproportionation reactions"
+],
+"11.4.2": [
+"Chlorine in water purification",
+"explain, including by use of an equation, the use of chlorine in water purification to include the production of the active species HOCl and ClO– which kill bacteria"
+],
+"12.1.1": [
+"Unreactivity of nitrogen",
+"explain the lack of reactivity of nitrogen, with reference to triple bond strength and lack of polarity"
+],
+"12.1.2a": [
+"Basicity of ammonia",
+"describe and explain: the basicity of ammonia, using the Brønsted–Lowry theory"
+],
+"12.1.2b": [
+"Ammonium ion structure, formation",
+"describe and explain: the structure of the ammonium ion and its formation by an acid–base reaction"
+],
+"12.1.2c": [
+"Displacing ammonia from ammonium salts",
+"describe and explain: the displacement of ammonia from ammonium salts by an acid–base reaction"
+],
+"12.1.3": [
+"NOx sources and catalytic removal",
+"state and explain the natural and man-made occurrences of oxides of nitrogen and their catalytic removal from the exhaust gases of internal combustion engines"
+],
+"12.1.4": [
+"NOx, hydrocarbons and PAN",
+"understand that atmospheric oxides of nitrogen (NO and NO2) can react with unburned hydrocarbons to form peroxyacetyl nitrate, PAN, which is a component of photochemical smog"
+],
+"12.1.5": [
+"NOx and acid rain",
+"describe the role of NO and NO2 in the formation of acid rain both directly and in their catalytic role in the oxidation of atmospheric sulfur dioxide"
+],
+"13.1.1": [
+"Hydrocarbon definition",
+"define the term hydrocarbon as a compound made up of C and H atoms only"
+],
+"13.1.2": [
+"Alkanes have no functional group",
+"understand that alkanes are simple hydrocarbons with no functional group"
+],
+"13.1.3": [
+"Functional groups (AS table)",
+"understand that the compounds in the table on pages 29 and 30 contain a functional group which dictates their physical and chemical properties"
+],
+"13.1.4": [
+"General, structural, displayed, skeletal formulas",
+"interpret and use the general, structural, displayed and skeletal formulas of the classes of compound stated in the table on pages 29 and 30"
+],
+"13.1.5": [
+"Naming aliphatic compounds (AS)",
+"understand and use systematic nomenclature of simple aliphatic organic molecules with functional groups detailed in the table on pages 29 and 30, up to six carbon atoms (six plus six for esters, straight chains only for esters and nitriles)"
+],
+"13.1.6": [
+"Molecular/empirical formula from structure",
+"deduce the molecular and/or empirical formula of a compound, given its structural, displayed or skeletal formula"
+],
+"13.2.1a": [
+"Term: homologous series",
+"interpret and use the following terminology associated with types of organic compounds and reactions: homologous series"
+],
+"13.2.1b": [
+"Term: saturated and unsaturated",
+"interpret and use the following terminology associated with types of organic compounds and reactions: saturated and unsaturated"
+],
+"13.2.1c": [
+"Term: homolytic and heterolytic fission",
+"interpret and use the following terminology associated with types of organic compounds and reactions: homolytic and heterolytic fission"
+],
+"13.2.1d": [
+"Term: free radical steps",
+"interpret and use the following terminology associated with types of organic compounds and reactions: free radical, initiation, propagation, termination"
+],
+"13.2.1e": [
+"Term: nucleophile and electrophile",
+"interpret and use the following terminology associated with types of organic compounds and reactions: nucleophile, electrophile, nucleophilic, electrophilic"
+],
+"13.2.1f": [
+"Term: addition, substitution, elimination",
+"interpret and use the following terminology associated with types of organic compounds and reactions: addition, substitution, elimination, hydrolysis, condensation"
+],
+"13.2.1g": [
+"Term: organic oxidation and reduction",
+"interpret and use the following terminology associated with types of organic compounds and reactions: oxidation and reduction (in equations for organic redox reactions, the symbol [O] can be used to represent one atom of oxygen from an oxidising agent and the symbol [H] to represent one atom of hydrogen from a reducing agent)"
+],
+"13.2.2a": [
+"Mechanism term: free-radical substitution",
+"understand and use the following terminology associated with types of organic mechanisms: free-radical substitution"
+],
+"13.2.2b": [
+"Mechanism term: electrophilic addition",
+"understand and use the following terminology associated with types of organic mechanisms: electrophilic addition"
+],
+"13.2.2c": [
+"Mechanism term: nucleophilic substitution",
+"understand and use the following terminology associated with types of organic mechanisms: nucleophilic substitution"
+],
+"13.2.2d": [
+"Mechanism term: nucleophilic addition",
+"understand and use the following terminology associated with types of organic mechanisms: nucleophilic addition (in organic reaction mechanisms, the use of curly arrows to represent movement of electron pairs is expected; the arrow should begin at a bond or a lone pair of electrons)"
+],
+"13.3.1": [
+"Straight, branched, cyclic chains",
+"describe organic molecules as either straight-chained, branched or cyclic"
+],
+"13.3.2": [
+"Shapes of sp, sp2, sp3 atoms",
+"describe and explain the shape of, and bond angles in, molecules containing sp, sp2 and sp3 hybridised atoms"
+],
+"13.3.3": [
+"σ and π bonds in organics",
+"describe the arrangement of σ and π bonds in molecules containing sp, sp2 and sp3 hybridised atoms"
+],
+"13.3.4": [
+"Planar organic molecules",
+"understand and use the term planar when describing the arrangement of atoms in organic molecules, for example ethene"
+],
+"13.4.1": [
+"Structural isomerism",
+"describe structural isomerism and its division into chain, positional and functional group isomerism"
+],
+"13.4.2": [
+"Stereoisomerism types",
+"describe stereoisomerism and its division into geometrical (cis/trans) and optical isomerism (use of E/Z nomenclature is acceptable but is not required)"
+],
+"13.4.3": [
+"Cis/trans isomerism in alkenes",
+"describe geometrical (cis/trans) isomerism in alkenes, and explain its origin in terms of restricted rotation due to the presence of π bonds"
+],
+"13.4.4": [
+"Chiral centres and enantiomers",
+"explain what is meant by a chiral centre and that such a centre gives rise to two optical isomers (enantiomers) (Candidates should appreciate that compounds can contain more than one chiral centre, but knowledge of meso compounds, or nomenclature such as diastereoisomers is not required.)"
+],
+"13.4.5": [
+"Identifying chiral centres, cis/trans",
+"identify chiral centres and geometrical (cis/trans) isomerism in a molecule of given structural formula including cyclic compounds"
+],
+"13.4.6": [
+"Deducing possible isomers",
+"deduce the possible isomers for an organic molecule of known molecular formula"
+],
+"14.1.1a": [
+"Making alkanes: hydrogenation",
+"recall the reactions (reagents and conditions) by which alkanes can be produced: addition of hydrogen to an alkene in a hydrogenation reaction, H2(g) and Pt/Ni catalyst and heat"
+],
+"14.1.1b": [
+"Making alkanes: cracking",
+"recall the reactions (reagents and conditions) by which alkanes can be produced: cracking of a longer chain alkane, heat with Al2O3"
+],
+"14.1.2a": [
+"Alkane combustion",
+"describe: the complete and incomplete combustion of alkanes"
+],
+"14.1.2b": [
+"Alkane free-radical substitution",
+"describe: the free-radical substitution of alkanes by Cl2 or Br2 in the presence of ultraviolet light, as exemplified by the reactions of ethane"
+],
+"14.1.3": [
+"Free-radical substitution mechanism",
+"describe the mechanism of free-radical substitution with reference to the initiation, propagation and termination steps"
+],
+"14.1.4": [
+"Uses of cracking",
+"suggest how cracking can be used to obtain more useful alkanes and alkenes of lower Mr from heavier crude oil fractions"
+],
+"14.1.5": [
+"Unreactivity of alkanes",
+"understand the general unreactivity of alkanes, including towards polar reagents in terms of the strength of the C–H bonds and their relative lack of polarity"
+],
+"14.1.6": [
+"Pollutants from alkane combustion",
+"recognise the environmental consequences of carbon monoxide, oxides of nitrogen and unburnt hydrocarbons arising from the combustion of alkanes in the internal combustion engine and of their catalytic removal"
+],
+"14.2.1a": [
+"Making alkenes: HX elimination",
+"recall the reactions (including reagents and conditions) by which alkenes can be produced: elimination of HX from a halogenoalkane by ethanolic NaOH and heat"
+],
+"14.2.1b": [
+"Making alkenes: alcohol dehydration",
+"recall the reactions (including reagents and conditions) by which alkenes can be produced: dehydration of an alcohol, by using a heated catalyst (e.g. Al2O3) or a concentrated acid (e.g. concentrated H2SO4)"
+],
+"14.2.1c": [
+"Making alkenes: cracking",
+"recall the reactions (including reagents and conditions) by which alkenes can be produced: cracking of a longer chain alkane"
+],
+"14.2.2a": [
+"Alkene electrophilic addition reactions",
+"describe the following reactions of alkenes: the electrophilic addition of (i) hydrogen in a hydrogenation reaction, H2(g) and Pt/Ni catalyst and heat (ii) steam, H2O(g) and H3PO4 catalyst (iii) a hydrogen halide, HX(g), at room temperature (iv) a halogen, X2"
+],
+"14.2.2b": [
+"Alkenes + cold dilute KMnO4",
+"describe the following reactions of alkenes: the oxidation by cold dilute acidified KMnO4 to form the diol"
+],
+"14.2.2c": [
+"Alkenes + hot concentrated KMnO4",
+"describe the following reactions of alkenes: the oxidation by hot concentrated acidified KMnO4 leading to the rupture of the carbon–carbon double bond and the identities of the subsequent products to determine the position of alkene linkages in larger molecules"
+],
+"14.2.2d": [
+"Addition polymerisation of alkenes",
+"describe the following reactions of alkenes: addition polymerisation exemplified by the reactions of ethene and propene"
+],
+"14.2.3": [
+"Bromine water test for C=C",
+"describe the use of aqueous bromine to show the presence of a C=C bond"
+],
+"14.2.4": [
+"Electrophilic addition mechanism",
+"describe the mechanism of electrophilic addition in alkenes, using bromine/ethene and hydrogen bromide/propene as examples"
+],
+"14.2.5": [
+"Carbocation stability, inductive effects",
+"describe and explain the inductive effects of alkyl groups on the stability of primary, secondary and tertiary cations formed during electrophilic addition (this should be used to explain Markovnikov addition)"
+],
+"15.1.1a": [
+"Making halogenoalkanes: free radicals",
+"recall the reactions (reagents and conditions) by which halogenoalkanes can be produced: the free-radical substitution of alkanes by Cl2 or Br2 in the presence of ultraviolet light, as exemplified by the reactions of ethane"
+],
+"15.1.1b": [
+"Making halogenoalkanes: electrophilic addition",
+"recall the reactions (reagents and conditions) by which halogenoalkanes can be produced: electrophilic addition of an alkene with a halogen, X2, or hydrogen halide, HX(g), at room temperature"
+],
+"15.1.1c": [
+"Making halogenoalkanes: from alcohols",
+"recall the reactions (reagents and conditions) by which halogenoalkanes can be produced: substitution of an alcohol, e.g. by reaction with HX(g); or with KCl and concentrated H2SO4 or concentrated H3PO4; or with PCl3 and heat; or with PCl5; or with SOCl2"
+],
+"15.1.2": [
+"Classifying halogenoalkanes",
+"classify halogenoalkanes into primary, secondary and tertiary"
+],
+"15.1.3a": [
+"Halogenoalkane + NaOH(aq): alcohol",
+"describe the following nucleophilic substitution reactions: the reaction with NaOH(aq) and heat to produce an alcohol"
+],
+"15.1.3b": [
+"Halogenoalkane + KCN: nitrile",
+"describe the following nucleophilic substitution reactions: the reaction with KCN in ethanol and heat to produce a nitrile"
+],
+"15.1.3c": [
+"Halogenoalkane + NH3: amine",
+"describe the following nucleophilic substitution reactions: the reaction with NH3 in ethanol heated under pressure to produce an amine"
+],
+"15.1.3d": [
+"Halogenoalkane + AgNO3: halogen test",
+"describe the following nucleophilic substitution reactions: the reaction with aqueous silver nitrate in ethanol as a method of identifying the halogen present as exemplified by bromoethane"
+],
+"15.1.4": [
+"Halogenoalkane elimination to alkene",
+"describe the elimination reaction with NaOH in ethanol and heat to produce an alkene as exemplified by bromoethane"
+],
+"15.1.5": [
+"SN1 and SN2 mechanisms",
+"describe the SN1 and SN2 mechanisms of nucleophilic substitution in halogenoalkanes including the inductive effects of alkyl groups"
+],
+"15.1.6": [
+"SN1 vs SN2 by class",
+"recall that primary halogenoalkanes tend to react via the SN2 mechanism; tertiary halogenoalkanes via the SN1 mechanism; and secondary halogenoalkanes by a mixture of the two, depending on structure"
+],
+"15.1.7": [
+"Halogenoalkane reactivity: C–X strength",
+"describe and explain the different reactivities of halogenoalkanes (with particular reference to the relative strengths of the C–X bonds as exemplified by the reactions of halogenoalkanes with aqueous silver nitrates)"
+],
+"16.1.1a": [
+"Making alcohols: steam hydration",
+"recall the reactions (reagents and conditions) by which alcohols can be produced: electrophilic addition of steam to an alkene, H2O(g) and H3PO4 catalyst"
+],
+"16.1.1b": [
+"Making alcohols: cold KMnO4",
+"recall the reactions (reagents and conditions) by which alcohols can be produced: reaction of alkenes with cold dilute acidified potassium manganate(VII) to form a diol"
+],
+"16.1.1c": [
+"Making alcohols: halogenoalkane hydrolysis",
+"recall the reactions (reagents and conditions) by which alcohols can be produced: substitution of a halogenoalkane using NaOH(aq) and heat"
+],
+"16.1.1d": [
+"Making alcohols: reducing carbonyls",
+"recall the reactions (reagents and conditions) by which alcohols can be produced: reduction of an aldehyde or ketone using NaBH4 or LiAlH4"
+],
+"16.1.1e": [
+"Making alcohols: reducing carboxylic acids",
+"recall the reactions (reagents and conditions) by which alcohols can be produced: reduction of a carboxylic acid using LiAlH4"
+],
+"16.1.1f": [
+"Making alcohols: ester hydrolysis",
+"recall the reactions (reagents and conditions) by which alcohols can be produced: hydrolysis of an ester using dilute acid or dilute alkali and heat"
+],
+"16.1.2a": [
+"Alcohol combustion",
+"describe: the reaction with oxygen (combustion)"
+],
+"16.1.2b": [
+"Alcohols to halogenoalkanes",
+"describe: substitution to form halogenoalkanes, e.g. by reaction with HX(g); or with KCl and concentrated H2SO4 or concentrated H3PO4; or with PCl3 and heat; or with PCl5; or with SOCl2"
+],
+"16.1.2c": [
+"Alcohols + sodium",
+"describe: the reaction with Na(s)"
+],
+"16.1.2d": [
+"Oxidation of alcohols",
+"describe: oxidation with acidified K2Cr2O7 or acidified KMnO4 to: (i) carbonyl compounds by distillation (ii) carboxylic acids by refluxing (primary alcohols give aldehydes which can be further oxidised to carboxylic acids, secondary alcohols give ketones, tertiary alcohols cannot be oxidised)"
+],
+"16.1.2e": [
+"Dehydration of alcohols",
+"describe: dehydration to an alkene, by using a heated catalyst, e.g. Al2O3 or a concentrated acid"
+],
+"16.1.2f": [
+"Esterification of alcohols",
+"describe: formation of esters by reaction with carboxylic acids and concentrated H2SO4 as catalyst as exemplified by ethanol"
+],
+"16.1.3a": [
+"Classifying alcohols",
+"classify alcohols as primary, secondary and tertiary alcohols, to include examples with more than one alcohol group"
+],
+"16.1.3b": [
+"Distinguishing alcohols by oxidation",
+"state characteristic distinguishing reactions, e.g. mild oxidation with acidified K2Cr2O7, colour change from orange to green"
+],
+"16.1.4": [
+"Iodoform test: CH3CH(OH)–",
+"deduce the presence of a CH3CH(OH)– group in an alcohol, CH3CH(OH)–R, from its reaction with alkaline I2(aq) to form a yellow precipitate of tri-iodomethane and an ion, RCO2–"
+],
+"16.1.5": [
+"Acidity of alcohols vs water",
+"explain the acidity of alcohols compared with water"
+],
+"17.1.1a": [
+"Making aldehydes: primary alcohols",
+"recall the reactions (reagents and conditions) by which aldehydes and ketones can be produced: the oxidation of primary alcohols using acidified K2Cr2O7 or acidified KMnO4 and distillation to produce aldehydes"
+],
+"17.1.1b": [
+"Making ketones: secondary alcohols",
+"recall the reactions (reagents and conditions) by which aldehydes and ketones can be produced: the oxidation of secondary alcohols using acidified K2Cr2O7 or acidified KMnO4 and distillation to produce ketones"
+],
+"17.1.2a": [
+"Reducing aldehydes and ketones",
+"describe: the reduction of aldehydes and ketones using NaBH4 or LiAlH4 to produce alcohols"
+],
+"17.1.2b": [
+"Carbonyls + HCN: hydroxynitriles",
+"describe: the reaction of aldehydes and ketones with HCN, KCN as catalyst, and heat to produce hydroxynitriles as exemplified by ethanal and propanone"
+],
+"17.1.3": [
+"Nucleophilic addition mechanism (HCN)",
+"describe the mechanism of the nucleophilic addition reactions of hydrogen cyanide with aldehydes and ketones in 17.1.2(b)"
+],
+"17.1.4": [
+"2,4-DNPH test",
+"describe the use of 2,4-dinitrophenylhydrazine (2,4-DNPH reagent) to detect the presence of carbonyl compounds"
+],
+"17.1.5": [
+"Aldehyde vs ketone tests",
+"deduce the nature (aldehyde or ketone) of an unknown carbonyl compound from the results of simple tests (Fehling’s and Tollens’ reagents; ease of oxidation)"
+],
+"17.1.6": [
+"Iodoform test: CH3CO–",
+"deduce the presence of a CH3CO– group in an aldehyde or ketone, CH3CO–R, from its reaction with alkaline I2(aq) to form a yellow precipitate of tri-iodomethane and an ion, RCO2–"
+],
+"18.1.1a": [
+"Making carboxylic acids: oxidation",
+"recall the reactions by which carboxylic acids can be produced: oxidation of primary alcohols and aldehydes with acidified K2Cr2O7 or acidified KMnO4 and refluxing"
+],
+"18.1.1b": [
+"Making carboxylic acids: nitrile hydrolysis",
+"recall the reactions by which carboxylic acids can be produced: hydrolysis of nitriles with dilute acid or dilute alkali followed by acidification"
+],
+"18.1.1c": [
+"Making carboxylic acids: ester hydrolysis",
+"recall the reactions by which carboxylic acids can be produced: hydrolysis of esters with dilute acid or dilute alkali and heat followed by acidification"
+],
+"18.1.2a": [
+"Carboxylic acids + reactive metals",
+"describe: the redox reaction with reactive metals to produce a salt and H2(g)"
+],
+"18.1.2b": [
+"Carboxylic acids + alkalis",
+"describe: the neutralisation reaction with alkalis to produce a salt and H2O(l)"
+],
+"18.1.2c": [
+"Carboxylic acids + carbonates",
+"describe: the acid–base reaction with carbonates to produce a salt and H2O(l) and CO2(g)"
+],
+"18.1.2d": [
+"Esterification of carboxylic acids",
+"describe: esterification with alcohols with concentrated H2SO4 as catalyst"
+],
+"18.1.2e": [
+"Reducing carboxylic acids with LiAlH4",
+"describe: reduction by LiAlH4 to form a primary alcohol"
+],
+"18.2.1": [
+"Making esters: acid + alcohol",
+"recall the reaction (reagents and conditions) by which esters can be produced: the condensation reaction between an alcohol and a carboxylic acid with concentrated H2SO4 as catalyst"
+],
+"18.2.2": [
+"Ester hydrolysis",
+"describe the hydrolysis of esters by dilute acid and by dilute alkali and heat"
+],
+"19.1.1": [
+"Making amines from halogenoalkanes",
+"recall the reactions by which amines can be produced: reaction of a halogenoalkane with NH3 in ethanol heated under pressure"
+],
+"19.2.1": [
+"Making nitriles from halogenoalkanes",
+"recall the reactions by which nitriles can be produced: reaction of a halogenoalkane with KCN in ethanol and heat"
+],
+"19.2.2": [
+"Making hydroxynitriles from carbonyls",
+"recall the reactions by which hydroxynitriles can be produced: the reaction of aldehydes and ketones with HCN, KCN as catalyst, and heat"
+],
+"19.2.3": [
+"Nitrile hydrolysis to acids",
+"describe the hydrolysis of nitriles with dilute acid or dilute alkali followed by acidification to produce a carboxylic acid"
+],
+"20.1.1": [
+"Addition polymerisation: poly(ethene), PVC",
+"describe addition polymerisation as exemplified by poly(ethene) and poly(chloroethene), PVC"
+],
+"20.1.2": [
+"Addition polymer repeat unit",
+"deduce the repeat unit of an addition polymer obtained from a given monomer"
+],
+"20.1.3": [
+"Monomers from addition polymer",
+"identify the monomer(s) present in a given section of an addition polymer molecule"
+],
+"20.1.4": [
+"Disposal of poly(alkene)s",
+"recognise the difficulty of the disposal of poly(alkene)s, i.e. non-biodegradability and harmful combustion products"
+],
+"21.1.1a": [
+"Identifying functional groups (AS)",
+"for an organic molecule containing several functional groups: identify organic functional groups using the reactions in the syllabus"
+],
+"21.1.1b": [
+"Predicting properties and reactions (AS)",
+"for an organic molecule containing several functional groups: predict properties and reactions"
+],
+"21.1.2": [
+"Devising synthetic routes (AS)",
+"devise multi-step synthetic routes for preparing organic molecules using the reactions in the syllabus"
+],
+"21.1.3": [
+"Analysing synthetic routes (AS)",
+"analyse a given synthetic route in terms of type of reaction and reagents used for each step of it, and possible by-products"
+],
+"22.1.1": [
+"Infrared spectra analysis",
+"analyse an infrared spectrum of a simple molecule to identify functional groups (see the Data section for the functional groups required)"
+],
+"22.2.1": [
+"Mass spectra: m/e, abundances",
+"analyse mass spectra in terms of m/e values and isotopic abundances (knowledge of the working of the mass spectrometer is not required)"
+],
+"22.2.2": [
+"Ar from mass spectrum",
+"calculate the relative atomic mass of an element given the relative abundances of its isotopes, or its mass spectrum"
+],
+"22.2.3": [
+"Molecular ion peak",
+"deduce the molecular mass of an organic molecule from the molecular ion peak in a mass spectrum"
+],
+"22.2.4": [
+"Mass spectrum fragmentation",
+"suggest the identity of molecules formed by simple fragmentation in a given mass spectrum"
+],
+"22.2.5": [
+"[M+1] peak: carbon count",
+"deduce the number of carbon atoms, n, in a compound using the [M + 1]+ peak and the formula n = (100 × abundance of [M + 1]+ ion) / (1.1 × abundance of M+ ion)"
+],
+"22.2.6": [
+"[M+2] peak: Br and Cl",
+"deduce the presence of bromine and chlorine atoms in a compound using the [M + 2]+ peak"
+]
+}
