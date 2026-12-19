@@ -1023,9 +1023,9 @@
     const it = qbWs.data.items.find(i => i.id === id) || {}, sel = qbWs.parts[id];
     return sel && it.parts ? it.parts.filter(p => sel.includes(p.l)).reduce((b, p) => b + (p.m || 0), 0) : it.marks || 0;
   }
-  function qbToast(msg) {
+  function qbToast(msg, ms = 2600) {
     let t = $("#qb-toast"); if (!t) { t = document.createElement("div"); t.id = "qb-toast"; t.className = "qb-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2600);
+    t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), ms);
   }
   /* before building: title, a cover page and whether to include the mark schemes.
      The choices are remembered on this device. */
@@ -1167,7 +1167,11 @@
       const b = e.target.closest("[data-sh]");
       if (e.target === dlg || e.target.closest("[data-x]") || b) dlg.remove();
       if (!b) return;
-      if (b.dataset.sh === "replace") qbSetWs(d.ids, d.parts);
+      if (b.dataset.sh === "replace") {
+        qbSetWs(d.ids, d.parts);
+        /* the link's title becomes the worksheet's title in the Build dialog */
+        if (title) store.set("ws-opts", { ...store.get("ws-opts", { ms: true }), title: title.slice(0, 80), titleFor: qbWs.data.spec });
+      }
       else { const parts = { ...qbWs.parts }; d.ids.forEach(id => { if (!qbWs.ids.includes(id) && d.parts[id]) parts[id] = d.parts[id]; }); qbSetWs([...qbWs.ids, ...d.ids.filter(id => !qbWs.ids.includes(id))], parts); }
       qbToast(`Worksheet now has ${qbWs.ids.length} questions · Build PDF when ready`);
       after && after();
@@ -2032,7 +2036,11 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       btn.textContent = "Build PDF";
     } catch (e) {
-      console.error(e); btn.textContent = "Couldn't build, try again";
+      /* say why, so a problem in one browser can be reported from the page itself */
+      console.error(e);
+      const why = String((e && e.message) || e || "unknown error").replace(/\s+/g, " ").slice(0, 120);
+      btn.textContent = "Couldn't build, try again"; btn.title = why;
+      qbToast(`Couldn't build the PDF: ${why}`, 12000);
     }
     btn.disabled = false;
   }
@@ -2233,6 +2241,11 @@
     const lastMp = Math.max(0, ...(it.parts || []).filter(p => p.mp).map(p => p.mp[0] + 1));
     let end = next ? [next.msPage, next.msY * H(next.msPage)] : [it.part ? it.msPage : Math.min(pages, Math.max(it.msPage + 2, lastMp)), H(it.msPage) * 0.92];
     if (it.part && !later && next && next.msPage > it.msPage) end = [it.msPage, H(it.msPage) * 0.92];
+    /* a long last question: the bank knows where its "Total for Question" line is (msEnd) */
+    if (!next) {
+      const w0 = it.part ? data.items.find(x => x.ms === it.ms && x.q === it.q && !x.part) : it;
+      if (w0 && w0.msEnd) { end = [w0.msEnd[0], w0.msEnd[1] * H(w0.msEnd[0])]; end.free = true; }
+    }
     /* the next question (or part) usually opens with its own heading row: stop above it */
     if (next && end[0] === next.msPage) end[1] -= data.spec === "9701" ? 24 : 16;
     if (next && next.msY < 0.12) end = [next.msPage - 1, H(Math.max(1, next.msPage - 1)) * 0.92];
@@ -2249,7 +2262,7 @@
     const between = (start, end) => {
       const out = [];
       for (let pn = start[0]; pn <= Math.max(start[0], end[0]) && pn <= pages; pn++) {
-        const t = pn === start[0] ? start[1] : H(pn) * 0.09, b = pn === end[0] ? Math.min(end[1], H(pn) * 0.92) : H(pn) * 0.92;
+        const t = pn === start[0] ? start[1] : H(pn) * 0.09, b = pn === end[0] ? (end.free ? end[1] : Math.min(end[1], H(pn) * 0.92)) : H(pn) * 0.92;
         if (b - t > 8) out.push([pn, t, b]);
       }
       return out;

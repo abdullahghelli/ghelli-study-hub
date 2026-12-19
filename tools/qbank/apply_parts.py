@@ -38,8 +38,8 @@ def main(code):
     path = os.path.join(ROOT, "assets", "qbank", code + ".json")
     d = json.load(open(path))
     tags = json.load(open(os.path.join(HERE, f"parts_{code}.json")))
-    if code == "9701":
-        return main_9701(d, tags, path)
+    if code in ("9701", "9ch0", "8ch0"):   # topics numbered 1, 2, …; spec points "5.1"
+        return main_9701(d, tags, path, code)
     for g, pt in (("stats", "2.5"), ("mech", "6.2")):
         d["points"].get(g, {}).pop(pt, None)
     order = {t["id"]: k for k, t in enumerate(d["topics"])}
@@ -219,12 +219,14 @@ def main_fm8(d, tags, path, code="8fm0"):
           f" {sum(1 for it in items if it.get('ctx'))} with earlier parts shown; untagged: {missing}")
 
 
-def main_9701(d, tags, path):
+def main_9701(d, tags, path, code="9701"):
     """CAIE 9701 Chemistry, from the part-by-part mapping in the 9701 LO Mapping sheet (parts_9701.json, made from its
     "AS P1 & P2 Parts" and "P4 Parts" tabs). Spec points are the syllabus subtopics ("5.1"); each part's sub-outcome is
     its main learning outcome ("5.1.3a"), named from lo_names_9701.json. A question goes under the latest topic among its
-    parts' main points; a part whose main point is in an earlier topic also gets its own card there."""
-    sp = os.path.join(HERE, "splits_9701.json")
+    parts' main points; a part whose main point is in an earlier topic also gets its own card there.
+    Edexcel Chemistry (9CH0, 8CH0) goes the same way from parts_<code>.json, without sub-outcomes: its spec points are
+    already single learning outcomes ("13.15 Total entropy change")."""
+    sp = os.path.join(HERE, f"splits_{code}.json")
     splits = json.load(open(sp)) if os.path.exists(sp) else {}
     for w in d["items"]:
         cut = splits.get(w["id"]) if not w.get("part") and not w.get("parts") else None
@@ -243,15 +245,18 @@ def main_9701(d, tags, path):
         allc = list(dict.fromkeys(c for k in keys for c in tags[k]["spec"]))
         # a Paper 4 question stays with the A Level topics (the sheet files every Paper 4 part in an A Level folder),
         # even where a part only uses AS content
-        a2 = lambda c: w["ptype"] != "p4" or int(c.split(".")[0]) >= 23
+        a2 = lambda c: code != "9701" or w["ptype"] != "p4" or int(c.split(".")[0]) >= 23
         top = max((tid(c) for c in main if tid(c) and a2(c)), key=order.get, default=None) or \
             max((tid(c) for c in allc if tid(c) and a2(c)), key=order.get, default=None) or w["topic"]
         for k in ("partSpec", "partTopics", "checked", "sub", "partSub"):
             w.pop(k, None)
-        w.update(topic=top, spec=allc, checked=True, sub=list(dict.fromkeys(tags[k]["sub"] for k in keys)))
+        w.update(topic=top, spec=allc, checked=True)
+        if all(tags[k].get("sub") for k in keys):
+            w["sub"] = list(dict.fromkeys(tags[k]["sub"] for k in keys))
         if labs:
             w["partSpec"] = {l: tags[w["id"] + l]["spec"] for l in labs}
-            w["partSub"] = {l: tags[w["id"] + l]["sub"] for l in labs}
+            if all(tags[w["id"] + l].get("sub") for l in labs):
+                w["partSub"] = {l: tags[w["id"] + l]["sub"] for l in labs}
         items.append(w)
         segs = {p["l"]: p for p in w.get("parts") or []}
         for l in labs:
@@ -261,8 +266,10 @@ def main_9701(d, tags, path):
                 continue
             p = segs[l]
             pi = {k: w[k] for k in ("series", "year", "paper", "ptype", "q", "src", "ms") if k in w}
-            pi.update(id=w["id"] + l, part=l, topic=m, spec=t["spec"], marks=p.get("m"), sub=[t["sub"]],
+            pi.update(id=w["id"] + l, part=l, topic=m, spec=t["spec"], marks=p.get("m"),
                       segs=(w.get("stem") or []) + p["s"], text=(w.get("text") or "")[:400], checked=True)
+            if t.get("sub"):
+                pi["sub"] = [t["sub"]]
             mp = p.get("mp") or ([w["msPage"], w["msY"]] if "msPage" in w else None)
             if mp:
                 pi.update(msPage=mp[0], msY=mp[1])
@@ -271,11 +278,12 @@ def main_9701(d, tags, path):
                 pi["pa"] = pa
             items.append(pi)
     d["items"] = items
-    names = json.load(open(os.path.join(HERE, "lo_names_9701.json")))
-    put_subs(d, items, names, {g: "" for g, _ in d["groups"]})
+    if code == "9701":
+        names = json.load(open(os.path.join(HERE, "lo_names_9701.json")))
+        put_subs(d, items, names, {g: "" for g, _ in d["groups"]})
     json.dump(d, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
     n_parts = sum(1 for it in items if it.get("part"))
-    print(f"9701: {len(items)} items ({len(items) - n_parts} questions, {n_parts} parts listed under earlier topics); untagged: {missing}")
+    print(f"{code}: {len(items)} items ({len(items) - n_parts} questions, {n_parts} parts listed under earlier topics); untagged: {missing}")
 
 
 def put_subs(d, items, names, pre):
